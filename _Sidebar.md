@@ -1,5 +1,5 @@
+* [Home](https://github.com/appfeel/admob-google-cordova/wiki)
 * [Index](https://github.com/appfeel/admob-google-cordova/wiki/Index)
-* [About Cordova AdMob plugin](https://github.com/appfeel/admob-google-cordova/wiki/About-Cordova-AdMob-plugin)
 * [Change Log](https://github.com/appfeel/admob-google-cordova/wiki/Change-Log)
 * [Testimonials](https://github.com/appfeel/admob-google-cordova/wiki/Testimonials)
 * [Setup](https://github.com/appfeel/admob-google-cordova/wiki/Setup)
