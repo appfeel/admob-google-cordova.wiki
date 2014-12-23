@@ -1,0 +1,20 @@
+* [About Cordova AdMob plugin](https://github.com/appfeel/admob-google-cordova/wiki/About-Cordova-AdMob-plugin)
+* [Change Log](https://github.com/appfeel/admob-google-cordova/wiki/Change-Log)
+* [Testimonials](https://github.com/appfeel/admob-google-cordova/wiki/Testimonials)
+* [Setup](https://github.com/appfeel/admob-google-cordova/wiki/Setup)
+* [Javascript API](https://github.com/appfeel/admob-google-cordova/wiki/Javascript-API)
+  * [setOptions](https://github.com/appfeel/admob-google-cordova/wiki/setOptions)
+  * Banners
+    * [createBannerView](https://github.com/appfeel/admob-google-cordova/wiki/createBannerView)
+    * [showAd](https://github.com/appfeel/admob-google-cordova/wiki/showAd)
+    * [destroyBannerView](https://github.com/appfeel/admob-google-cordova/wiki/destroyBannerView)
+  * Interstitials
+    * [requestInterstitialAd](https://github.com/appfeel/admob-google-cordova/wiki/requestInterstitialAd)
+    * [showInterstitialAd](https://github.com/appfeel/admob-google-cordova/wiki/showInterstitialAd)
+  * In app purchase
+    * [recordResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordResolution)
+    * [recordPlayBillingResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordPlayBillingResolution)
+* [Complete example code](https://github.com/appfeel/admob-google-cordova/wiki/Complete-example-code)
+* [Contributing](https://github.com/appfeel/admob-google-cordova/wiki/Contributing)
+* [Screenshots](https://github.com/appfeel/admob-google-cordova/wiki/Screenshots)
+* [Angular.js, Ionic apps](https://github.com/appfeel/admob-google-cordova/wiki/Angular.js,-Ionic-apps)
