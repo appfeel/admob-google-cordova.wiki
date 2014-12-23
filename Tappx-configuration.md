@@ -11,11 +11,11 @@ For example, to let the plugin request Tappx ads 80% of the available impression
       
       // Set AdMobAds options:
       admob.setOptions({
-        publisherId:          "ca-app-pub-8440343014846849/3119840614",  // Required
-        interstitialAdId:     "ca-app-pub-8440343014846849/4596573817",  // Optional
-        tappxIdiOs:           "/120940746/Pub-2702-iOS-8226",            // Optional
-        tappxIdAndroid:       "/120940746/Pub-2700-Android-8171",        // Optional
-        tappxShare:           0.8                                        // Optional
+        publisherId:          "YOUR_ADMOB_PUBLISHER_ID",      // Required
+        interstitialAdId:     "YOUR_ADMOB_INTERSTITIAL_ID",   // Optional
+        tappxIdiOs:           "YOUR_TAPPX_IOS_ID",            // Optional
+        tappxIdAndroid:       "YOUR_TAPPX_ANDROID_ID",        // Optional
+        tappxShare:           0.8                             // Optional
       });
       
       // Start showing banners (atomatic when autoShowBanner is set to true)
