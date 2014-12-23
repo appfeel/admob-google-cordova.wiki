@@ -4,7 +4,7 @@ This wiki is the main source of documentation for **developers** working with (o
 
 In this wiki you can read about the following topics:
 
-* [About Cordova AdMob plugin](https://github.com/appfeel/admob-google-cordova/wiki)
+* [Home](https://github.com/appfeel/admob-google-cordova/wiki)
 * [Change Log](https://github.com/appfeel/admob-google-cordova/wiki/Change-Log)
 * [Testimonials](https://github.com/appfeel/admob-google-cordova/wiki/Testimonials)
 * [Setup](https://github.com/appfeel/admob-google-cordova/wiki/Setup)
