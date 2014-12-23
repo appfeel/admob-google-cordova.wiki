@@ -2,10 +2,10 @@ Request an interstitial ad.
  
 *Note:* If `options.autoShowInterstitial` is set to true, the ad will automatically be displayed. Otherwise you need to call `showInterstitialAd()` when `admob.events.onAdLoaded` event is raised.
 
-If you already called `requestInterstitialAd()` but the interstitial has never been shown, the following calls to `requestInterstitialAd()` will result in the ad being inmediately available (the one that was obtained in the first call).
+If you already called `admob.requestInterstitialAd()` but the interstitial has never been shown, the following calls to `admob.requestInterstitialAd()` will result in the ad being inmediately available (the one that was obtained in the first call).
 
 ```javascript
-requestInterstitialAd(options, success, fail);
+admob.requestInterstitialAd(options, success, fail);
 ```
 
 * options: setup options (see [options](https://github.com/appfeel/admob-google-cordova/wiki/setOptions#options)).
