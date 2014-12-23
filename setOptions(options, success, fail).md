@@ -1,5 +1,6 @@
+Set the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other_ways) how can you optionally configure AdMob plugin.
+
 setOptions(options, success, fail);
-Set the options to start displaying ads:
 
 * options: setup options (see [options](#options)).
 * success: success callback.
@@ -45,4 +46,21 @@ Available values are (see [Google Docs](https://developers.google.com/mobile-ads
   autoShowBanner:       true,
   autoShowInterstitial: true
 }
+```
+
+## Other ways
+
+You can optionally configure AdMob plugin with `createBannerView(options)` and `requestInterstitialAd(options)` methods:
+
+```javascript
+createBannerView({
+  publisherId:          "ca-app-pub-8440343014846849/3119840614"
+});
+
+requestInterstitialAd({
+  publisherId:          "ca-app-pub-8440343014846849/3119840614",
+  interstitialAdId:     "ca-app-pub-8440343014846849/4596573817",
+  autoShowInterstitial: true
+});
+  
 ```
