@@ -1,7 +1,7 @@
 Records the purchase status and conversion events.
 
 ```javascript
-recordResolution(purchaseId, resolution, success, fail);
+admob.recordResolution(purchaseId, resolution, success, fail);
 ```
 
 * purchaseId: The id of the purchase (you will get it when `admob.events.onInAppPurchase` event is called).
