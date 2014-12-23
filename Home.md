@@ -8,3 +8,15 @@ Or
     admob.requestInterstitialAd({interstitialAdId: "ca-app-pub-8440343014846849/4596573817", autoShowInterstitial: true});
 
 ![Integrate cordova admob plugin](https://github.com/appfeel/admob-google-cordova/blob/master/demo/integrate-admob-cordova.gif)
+
+---
+## Platform SDK supported ##
+
+* iOS, using AdMob SDK for iOS, v6.12.2
+* Android, using Google Play Service for Android, v6.1
+
+---
+## Demo projects: ##
+- [Intel XDK](https://github.com/appfeel/admob-google-xdk)
+- [Cordova/PhoneGap CLI](https://github.com/appfeel/admob-google-demo)
+- [PhoneGap Build](https://github.com/appfeel/admob-phonegap-build-demo)
