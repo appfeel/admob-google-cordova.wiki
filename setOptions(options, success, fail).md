@@ -1,4 +1,4 @@
-#### setOptions(options, success, fail);
+setOptions(options, success, fail);
 Set the options to start displaying ads:
 
 * options: setup options (see [options](#options)).
