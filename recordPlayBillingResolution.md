@@ -1,7 +1,7 @@
 Records the purchase status and conversion events for a play billing purchase.
 
 ```javascript
-recordPlayBillingResolution(purchaseId, billingResponseCode, success, fail);
+admob.recordPlayBillingResolution(purchaseId, billingResponseCode, success, fail);
 ```
 
 * purchaseId: The id of the purchase (you will get it when `admob.events.onInAppPurchase` event is called).
