@@ -1,6 +1,8 @@
 Set the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
 
-setOptions(options, success, fail);
+```javascript
+admob.setOptions(options, success, fail);
+```
 
 * options: setup options (see [options](#options)).
 * success: success callback.
