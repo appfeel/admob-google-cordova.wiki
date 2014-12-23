@@ -2,7 +2,7 @@ Welcome to Google AdMob Cordova and Phonegap plugin. This plugin allows you to *
 
 Wiki table of contents:
 
-* [Index](https://github.com/appfeel/admob-google-cordova/wiki/Index)
+* [Table of contents](https://github.com/appfeel/admob-google-cordova/wiki/Index)
 * [Change Log](https://github.com/appfeel/admob-google-cordova/wiki/Change-Log)
 * [Testimonials](https://github.com/appfeel/admob-google-cordova/wiki/Testimonials)
 * [Setup](https://github.com/appfeel/admob-google-cordova/wiki/Setup)
