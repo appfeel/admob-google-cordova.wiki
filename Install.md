@@ -1,4 +1,4 @@
-To install this plugin, follow the [Command-line Interface Guide](http://cordova.apache.org/docs/en/edge/guide_cli_index.md.html#The%20Command-line%20Interface). You can use one of the following command lines:
+To install this plugin [Cordova CLI (Command-line Interface)](http://cordova.apache.org/docs/en/edge/guide_cli_index.md.html#The%20Command-line%20Interface), use one of the following command lines:
 
 * `cordova plugin add com.admob.google`
 * `cordova plugin add https://github.com/appfeel/admob-google-cordova.git`
