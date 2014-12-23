@@ -1,0 +1,1 @@
+Hide and destroy banner view. Call this method when you want to destroy banner view. It is not necessary to call this method when the app closed, as it will be automatically called by the plugin.
