@@ -4,7 +4,7 @@ If this method is called before [requestInterstitialAd](https://github.com/appfe
 This method must be called when `admob.events.onAdLoaded` event is raised. If there is no ad available it calls fail callback.
 
 ```javascript
-showInterstitialAd(success, fail);
+admob.showInterstitialAd(success, fail);
 ```
 
 * success: success callback.
