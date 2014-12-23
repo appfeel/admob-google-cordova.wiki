@@ -1,0 +1,16 @@
+
+#### Dec-2014: ####
+
+* **Ionic, Angular.js**: Add support for [Angular.js](https://angularjs.org) based apps, for example [Ionic](http://ionicframework.com).
+
+#### Nov-2014: ####
+* **Connectivity detection**: When a new connection to WiFi or 3G/GPRS is detected, the ads are automatically shown if you asked to show them before and there was no connection.
+
+* **[Integration with tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6)**: the developers community that exchanges advertisement to promote their apps. You can advertise your app for **FREE**. You can decide how much inventory you divert to Tappx.
+
+* **Back-filling**: your lost inventory is delivered to [tappx (you must have a free account)](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6).
+
+#### Oct-2014: ####
+* **Google Libraries externalitzation**: The libraries are fetched from external repository, to help it keeping updated.
+
+* **Intel XDK**: Added support to Intel XDK platform and uploaded examples on how to integrate it.
