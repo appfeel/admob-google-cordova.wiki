@@ -7,6 +7,8 @@ Wiki table of contents:
 * [Change Log](https://github.com/appfeel/admob-google-cordova/wiki/Change-Log)
 * [Testimonials](https://github.com/appfeel/admob-google-cordova/wiki/Testimonials)
 * [Setup](https://github.com/appfeel/admob-google-cordova/wiki/Setup)
+* [Angular.js, Ionic apps](https://github.com/appfeel/admob-google-cordova/wiki/Angular.js,-Ionic-apps)
+* [Tappx configuration](https://github.com/appfeel/admob-google-cordova/wiki/Tappx-configuration)
 * [Javascript API](https://github.com/appfeel/admob-google-cordova/wiki/Javascript-API)
   * [setOptions](https://github.com/appfeel/admob-google-cordova/wiki/setOptions)
   * Banners
@@ -22,7 +24,6 @@ Wiki table of contents:
 * [Complete example code](https://github.com/appfeel/admob-google-cordova/wiki/Complete-example-code)
 * [Contributing](https://github.com/appfeel/admob-google-cordova/wiki/Contributing)
 * [Screenshots](https://github.com/appfeel/admob-google-cordova/wiki/Screenshots)
-* [Angular.js, Ionic apps](https://github.com/appfeel/admob-google-cordova/wiki/Angular.js,-Ionic-apps)
 
 With this plugin you can show AdMob ads as easy as:
 
