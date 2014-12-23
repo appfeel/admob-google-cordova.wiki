@@ -1,1 +1,1 @@
-*<p style="font-size: small;" align="right"><a color="#232323;" href>Made in Barcelona with <span color="#FCB">Love</span> and <span color="#BBCCFF">Code</span></a></p>*
+[Index](https://github.com/appfeel/admob-google-cordova/wiki/Index) | [Setup](https://github.com/appfeel/admob-google-cordova/wiki/Setup) | [JS.API](https://github.com/appfeel/admob-google-cordova/wiki/Javascript-API) *<p style="font-size: small;" align="right"><a color="#232323;" href>Made in Barcelona with <span color="#FCB">Love</span> and <span color="#BBCCFF">Code</span></a></p>*
