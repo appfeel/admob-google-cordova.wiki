@@ -8,6 +8,6 @@ If you already called `requestInterstitialAd()` but the interstitial has never b
 requestInterstitialAd(options, success, fail);
 ```
 
-* options: setup options (see [options](#options)).
+* options: setup options (see [options](https://github.com/appfeel/admob-google-cordova/wiki/setOptions#options)).
 * success: success callback.
 * failure: failure callback.
