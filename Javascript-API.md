@@ -12,7 +12,7 @@ In this section you will find the detailed documentation on how to use the Javas
   * [recordResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordResolution)
   * [recordPlayBillingResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordPlayBillingResolution)
 * [Events](https://github.com/appfeel/admob-google-cordova/wiki/Events)
-  * [onAdLoaded] (https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadloaded)
+  * [onAdLoaded](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadloaded)
   * [onAdFailedToLoad](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadfailedtoload)
   * [onAdOpened](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadopened)
   * [onAdClosed](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadclosed)
