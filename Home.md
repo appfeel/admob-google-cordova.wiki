@@ -1,4 +1,28 @@
-Welcome to Google AdMob Cordova and Phonegap plugin. Visit [Index](https://github.com/appfeel/admob-google-cordova/wiki/Index) to see the wiki table of contents.
+Welcome to Google AdMob Cordova and Phonegap plugin.
+
+Wiki table of contents:
+
+* [Index](https://github.com/appfeel/admob-google-cordova/wiki/Index)
+* [About Cordova AdMob plugin](https://github.com/appfeel/admob-google-cordova/wiki/About-Cordova-AdMob-plugin)
+* [Change Log](https://github.com/appfeel/admob-google-cordova/wiki/Change-Log)
+* [Testimonials](https://github.com/appfeel/admob-google-cordova/wiki/Testimonials)
+* [Setup](https://github.com/appfeel/admob-google-cordova/wiki/Setup)
+* [Javascript API](https://github.com/appfeel/admob-google-cordova/wiki/Javascript-API)
+  * [setOptions](https://github.com/appfeel/admob-google-cordova/wiki/setOptions)
+  * Banners
+    * [createBannerView](https://github.com/appfeel/admob-google-cordova/wiki/createBannerView)
+    * [showAd](https://github.com/appfeel/admob-google-cordova/wiki/showAd)
+    * [destroyBannerView](https://github.com/appfeel/admob-google-cordova/wiki/destroyBannerView)
+  * Interstitials
+    * [requestInterstitialAd](https://github.com/appfeel/admob-google-cordova/wiki/requestInterstitialAd)
+    * [showInterstitialAd](https://github.com/appfeel/admob-google-cordova/wiki/showInterstitialAd)
+  * In app purchase
+    * [recordResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordResolution)
+    * [recordPlayBillingResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordPlayBillingResolution)
+* [Complete example code](https://github.com/appfeel/admob-google-cordova/wiki/Complete-example-code)
+* [Contributing](https://github.com/appfeel/admob-google-cordova/wiki/Contributing)
+* [Screenshots](https://github.com/appfeel/admob-google-cordova/wiki/Screenshots)
+* [Angular.js, Ionic apps](https://github.com/appfeel/admob-google-cordova/wiki/Angular.js,-Ionic-apps)
 
 This plugin allows you to **monetize** your Cordova, Phonegap, Intel XDK or Ionic apps with AdMob ads, using latest Google AdMob SDK. With this plugin you can show AdMob ads as easy as:
 
