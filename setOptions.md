@@ -1,4 +1,4 @@
-Set the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) how can you optionally configure AdMob plugin.
+Set the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
 
 setOptions(options, success, fail);
 
