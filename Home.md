@@ -21,3 +21,8 @@ Or
 - [Intel XDK](https://github.com/appfeel/admob-google-xdk)
 - [Cordova/PhoneGap CLI](https://github.com/appfeel/admob-google-demo)
 - [PhoneGap Build](https://github.com/appfeel/admob-phonegap-build-demo)
+
+---
+You can support this project by sharing 2% Ad traffic (it's not mandatory: if you are unwilling to share, please fork and remove the donation code).
+
+Love the project? Wanna buy me a coffee (or a beer :D)? [Click here](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ELWJTK68B9A54&item_name=AppFeel+admob+for+cordova&item_number=com%2eadmob%2egoogle)
