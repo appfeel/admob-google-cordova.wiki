@@ -17,6 +17,13 @@
   * In app purchase
     * [recordResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordResolution)
     * [recordPlayBillingResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordPlayBillingResolution)
+  * [Events](https://github.com/appfeel/admob-google-cordova/wiki/Events)
+    * [admob.events.onAdLoaded] (https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadloaded)
+    * [admob.events.onAdFailedToLoad](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadfailedtoload)
+    * [admob.events.onAdOpened](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadopened)
+    * [admob.events.onAdClosed](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadclosed)
+    * [admob.events.onAdLeftApplication](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadleftapplication)
+    * [admob.events.onInAppPurchaseRequested](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsoninapppurchaserequested)
 * [Complete example code](https://github.com/appfeel/admob-google-cordova/wiki/Complete-example-code)
 * [Contributing](https://github.com/appfeel/admob-google-cordova/wiki/Contributing)
 * [Screenshots](https://github.com/appfeel/admob-google-cordova/wiki/Screenshots)
