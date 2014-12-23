@@ -1,6 +1,3 @@
-Cordova AdMob plugin
-====================
-
 Monetize your Cordova/Phonegap/XDK apps with AdMob ads, **using latest Google AdMob SDK**.
 With this Cordova/Phonegap/XDK plugin you can show AdMob ads as easy as:
 
