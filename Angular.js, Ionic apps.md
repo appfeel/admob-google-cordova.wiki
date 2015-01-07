@@ -35,7 +35,7 @@ Here is a quick example on how to use Admob plugin with Angular.js based apps, f
 
 
       // Handle events:
-      $rootScope.$on('myTag~' + admobSvc.events.onAdOpened, function onAdLeftApplication(evt, e) {
+      $rootScope.$on('myTag~' + admobSvc.events.onAdOpened, function onAdOpened(evt, e) {
         console.log('adOpened: type of ad:' + e.adType);
       });
 
