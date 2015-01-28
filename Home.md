@@ -40,8 +40,7 @@ Or
 ```javascript
     admob.requestInterstitialAd({
       publisherId: "ca-app-pub-8440343014846849/3119840614",
-      interstitialAdId: "ca-app-pub-8440343014846849/4596573817",
-      autoShowInterstitial: true
+      interstitialAdId: "ca-app-pub-8440343014846849/4596573817"
     });
 ````
 

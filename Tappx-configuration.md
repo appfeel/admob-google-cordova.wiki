@@ -18,10 +18,10 @@ For example, to let the plugin request Tappx ads 80% of the available impression
         tappxShare:           0.8                             // Optional
       });
       
-      // Start showing banners (atomatic when autoShowBanner is set to true)
+      // Start showing banners (will show atomatically as autoShowBanner is set to true by default)
       admob.createBannerView();
       
-      // Request interstitial (will present automatically when autoShowInterstitial is set to true)
+      // Request interstitial (will present automatically as autoShowInterstitial is set to true by default)
       admob.requestInterstitial();
     }
     
