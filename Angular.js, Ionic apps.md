@@ -1,12 +1,18 @@
-This plugin is designed to support Ionic apps, which are based in Angular.js.
+This plugin is designed to support Ionic apps (which are based in Angular.js) in three simple steps:
 
-Include the following script in your `index.html` (just it, no need to copy any file: the plugin is in charge to copy the script when the app is prepared):
+- Install the plugin as usual ([see here](https://github.com/appfeel/admob-google-cordova/wiki/Setup)):
+
+```
+    ionic plugin add com.admob.google
+```
+
+- Include the following script in your `index.html` (just it, no need to copy any file: the plugin is in charge to copy the script when the app is prepared):
 
 ```html
     <script src="lib/angular-admob/angular-admob.js"></script>
 ```
 
-Here is a quick example on how to use Admob plugin with Angular.js based apps, for example Ionic:
+- Call AdMob from your Ionic app. Here is a quick example:
 
 ```javascript
     var app = angular.module('myApp', ['admobModule']);
