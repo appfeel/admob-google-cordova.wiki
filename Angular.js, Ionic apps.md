@@ -1,4 +1,4 @@
-This plugin is designed to support Ionic apps (which are based in Angular.js) in three simple steps:
+This plugin is designed to support Ionic apps (which are based in Angular.js) in three simple steps (doesn't need ngCordova):
 
 - Install the plugin as usual ([see here](https://github.com/appfeel/admob-google-cordova/wiki/Setup)):
 
