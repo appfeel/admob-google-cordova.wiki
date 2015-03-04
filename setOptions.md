@@ -39,7 +39,7 @@ Available values are (see [Google Docs](https://developers.google.com/mobile-ads
   tappxIdiOs:           "/120940746/Pub-2702-iOS-8226",
   tappxIdAndroid:       "/120940746/Pub-2700-Android-8171",
   tappxShare:           0.5,
-  adSize:               tappx.AD_SIZE.SMART_BANNER,
+  adSize:               admob.AD_SIZE.SMART_BANNER,
   bannerAtTop:          false,
   overlap:              false,
   offsetStatusBar:      false,
