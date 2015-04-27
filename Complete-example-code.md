@@ -6,12 +6,12 @@ Note that the admob ads are configured inside `onDeviceReady()`. This is because
       if (admob) {
         var adPublisherIds = {
           ios : {
-            banner : "ca-app-pub-8440343014846849/3119840614",
-            interstitial : "ca-app-pub-8440343014846849/4596573817"
+            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+            interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
           },
           android : {
-            banner : "ca-app-pub-8440343014846849/3119840614",
-            interstitial : "ca-app-pub-8440343014846849/4596573817"
+            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+            interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
           }
         };
     	  
@@ -20,8 +20,8 @@ Note that the admob ads are configured inside `onDeviceReady()`. This is because
         admob.setOptions({
           publisherId:      admobid.banner,
           interstitialAdId: admobid.interstitial,
-          tappxIdiOs:       "/120940746/Pub-2702-iOS-8226",
-          tappxIdAndroid:   "/120940746/Pub-2700-Android-8171",
+          tappxIdiOs:       "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
+          tappxIdAndroid:   "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
           tappxShare:       0.5
         });
 

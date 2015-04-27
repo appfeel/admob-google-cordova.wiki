@@ -20,10 +20,10 @@ This plugin is designed to support Ionic apps (which are based in Angular.js) in
     app.config(['admobSvcProvider', function (admobSvcProvider) {
       // Optionally you can configure the options here:
       admobSvcProvider.setOptions({
-        publisherId:          "ca-app-pub-8440343014846849/3119840614",  // Required
-        interstitialAdId:     "ca-app-pub-8440343014846849/4596573817",  // Optional
-        tappxIdiOs:           "/120940746/Pub-2702-iOS-8226",            // Optional
-        tappxIdAndroid:       "/120940746/Pub-2700-Android-8171",        // Optional
+        publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
+        interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
+        tappxIdiOs:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",            // Optional
+        tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",        // Optional
         tappxShare:           0.5                                        // Optional
       });
 

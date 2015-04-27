@@ -33,14 +33,14 @@ Wiki table of contents:
 
 With this plugin you can show AdMob ads as easy as:
 
-    admob.createBannerView({publisherId: "ca-app-pub-8440343014846849/3119840614"});
+    admob.createBannerView({publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"});
 
 Or
 
 ```javascript
     admob.requestInterstitialAd({
-      publisherId: "ca-app-pub-8440343014846849/3119840614",
-      interstitialAdId: "ca-app-pub-8440343014846849/4596573817"
+      publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+      interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
     });
 ````
 
@@ -50,7 +50,7 @@ Or
 ## Platform SDK supported ##
 
 * iOS, using AdMob SDK for iOS, v7.0.0
-* Android, using Google Play Service for Android, v6.5
+* Android, using Google Play Service for Android, v7.0
 
 ---
 ## Demo projects: ##
