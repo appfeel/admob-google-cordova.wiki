@@ -1,3 +1,13 @@
+#### June-2015 ####
+
+* Support for cordova >= 4.0.0
+* Support for cordova < 4.0.0
+* Update Google Play Services (externally located)
+* Remove unused dependencies
+
+#### May-2015 ####
+
+* Set maximum cordova version supported to < 4.0.0
 
 #### Dec-2014: ####
 
