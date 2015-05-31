@@ -41,11 +41,30 @@ This plugin is designed to support Ionic apps (which are based in Angular.js) in
 
 
       // Handle events:
-      $rootScope.$on('myTag~' + admobSvc.events.onAdOpened, function onAdOpened(evt, e) {
+      $rootScope.$on(admobSvc.events.onAdOpened, function onAdOpened(evt, e) {
+        console.log('adOpened: type of ad:' + e.adType);
+      });
+    }]);
+```
+
+For events handling you could also use the `'mytag' + eventName` format (note the change from `admobSvc.events` to `'myTag~' + admob.events`):
+
+```javascript
+    var app = angular.module('myApp', ['admobModule']);
+
+    app.config(['admobSvcProvider', function (admobSvcProvider) {
+      // Optionally configure the events prefix (by default set to 'admob:')
+      admobSvcProvider.setPrefix('myTag~');
+    }]);
+
+
+    app.run(['admobSvc', function (admobSvc) {
+      // Handle events:
+      $rootScope.$on('myTag~' + admob.events.onAdOpened, function onAdOpened(evt, e) {
         console.log('adOpened: type of ad:' + e.adType);
       });
 
       // The default prefix for events is 'admob:'
-      // $rootScope.$on('admob:' + admobSvc.events...
+      // $rootScope.$on('admob:' + admob.events...
     }]);
 ```
