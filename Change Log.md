@@ -1,5 +1,7 @@
 #### June-2015 ####
 
+* Remove demo folder, which was needlessly increasing plugin size
+* Update to iOS sdk v7.3.1
 * Support for cordova >= 4.0.0
 * Support for cordova < 4.0.0
 * Update Google Play Services (externally located)

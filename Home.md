@@ -49,8 +49,8 @@ Or
 ---
 ## Platform SDK supported ##
 
-* iOS, using AdMob SDK for iOS, v7.0.0
-* Android, using Google Play Service for Android, v7.0
+* iOS, using AdMob SDK for iOS, v7.3.1
+* Android, using Google Play Service for Android, v7.5
 
 ---
 ## Demo projects: ##
