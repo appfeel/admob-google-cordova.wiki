@@ -3,7 +3,7 @@ This plugin is designed to support Ionic apps (which are based in Angular.js) in
 - Install the plugin as usual ([see here](https://github.com/appfeel/admob-google-cordova/wiki/Setup)):
 
 ```
-    ionic plugin add com.admob.google
+    ionic plugin add cordova-admob
 ```
 
 - Include the following script in your `index.html` (just it, no need to copy any file: the plugin is in charge to copy the script when the app is prepared):

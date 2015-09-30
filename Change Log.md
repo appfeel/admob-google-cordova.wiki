@@ -1,3 +1,12 @@
+#### Sept-2015 ####
+
+* Move to npm registry
+* Support all cordova versions
+
+#### July-2015 ####
+
+* Update to iOS sdk v7.3.5
+
 #### June-2015 ####
 
 * Remove demo folder, which was needlessly increasing plugin size
