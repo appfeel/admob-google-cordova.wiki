@@ -13,7 +13,7 @@ For example, to let the plugin request Tappx ads 80% of the available impression
       admob.setOptions({
         publisherId:          "YOUR_ADMOB_PUBLISHER_ID",      // Required
         interstitialAdId:     "YOUR_ADMOB_INTERSTITIAL_ID",   // Optional
-        tappxIdiOs:           "YOUR_TAPPX_IOS_ID",            // Optional
+        tappxIdiOS:           "YOUR_TAPPX_IOS_ID",            // Optional
         tappxIdAndroid:       "YOUR_TAPPX_ANDROID_ID",        // Optional
         tappxShare:           0.8                             // Optional
       });

@@ -20,7 +20,7 @@ Note that the admob ads are configured inside `onDeviceReady()`. This is because
         admob.setOptions({
           publisherId:      admobid.banner,
           interstitialAdId: admobid.interstitial,
-          tappxIdiOs:       "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
+          tappxIdiOS:       "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
           tappxIdAndroid:   "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
           tappxShare:       0.5
         });

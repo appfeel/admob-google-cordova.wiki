@@ -36,7 +36,7 @@ Available values are (see [Google Docs](https://developers.google.com/mobile-ads
 {
   publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
   interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
-  tappxIdiOs:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
+  tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
   tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
   tappxShare:           0.5,
   adSize:               admob.AD_SIZE.SMART_BANNER,
