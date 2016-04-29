@@ -11,7 +11,7 @@ If you are using the Phonegap CLI, you should use one of the following command l
 To use in [Phonegap Build](https://build.phonegap.com), place the following tag in your `config.xml` file:
 
 ```xml
-<gap:plugin name="cordova-admob" source="npm" />
+<gap:plugin name="phonegap-admob" source="npm"/>
 ```
 
 To use with [Ionic Framework](http://ionicframework.com/), use one of the following command lines:
