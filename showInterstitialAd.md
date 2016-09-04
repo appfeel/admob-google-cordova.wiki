@@ -10,7 +10,7 @@ admob.showInterstitialAd(success, fail);
 * success: success callback.
 * failure: failure callback.
 
-
+----
 **Note:** Interstitials may be shown even if the android app is in background. For this reason it is recommended to stop banners and reload then when `onPause` and `onResume` events are detected.
 This is an example on how to show interstitials every 2 minutes preventing to show them if the app is in background:
 
