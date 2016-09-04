@@ -11,40 +11,12 @@ admob.showInterstitialAd(success, fail);
 * failure: failure callback.
 
 ----
-**Note:** Interstitials may be shown even if the android app is in background. For this reason it is recommended to stop banners and reload then when `onPause` and `onResume` events are detected.
-This is an example on how to show interstitials every 2 minutes preventing to show them if the app is in background:
+**Note:** Interstitials may be shown even if the android app is in background. For this reason it is recommended to stop banners and interstitials and reload then when `onPause` and `onResume` events are detected.
+This is an example on how to show interstitials every 2 minutes preventing to show them when the app is in background:
 
 
 ```javascript
 var isAppForeground = true;
-
-function initAds() {
-  if (admob) {
-    var adPublisherIds = {
-      ios : {
-        banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-        interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
-      },
-      android : {
-        banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-        interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
-      }
-    };
-
-    var admobid = (/(android)/i.test(navigator.userAgent)) ? adPublisherIds.android : adPublisherIds.ios;
-
-    admob.setOptions({
-      publisherId:          admobid.banner,
-      interstitialAdId:     admobid.interstitial,
-      autoShowInterstitial: false
-    });
-
-    registerAdEvents();
-
-  } else {
-    alert('AdMobAds plugin not ready');
-  }
-}
 
 function onAdLoaded(e) {
   if (isAppForeground) {
@@ -84,6 +56,34 @@ function registerAdEvents() {
 
   document.addEventListener("pause", onPause, false);
   document.addEventListener("resume", onResume, false);
+}
+
+function initAds() {
+  if (admob) {
+    var adPublisherIds = {
+      ios : {
+        banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+        interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
+      },
+      android : {
+        banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+        interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
+      }
+    };
+
+    var admobid = (/(android)/i.test(navigator.userAgent)) ? adPublisherIds.android : adPublisherIds.ios;
+
+    admob.setOptions({
+      publisherId:          admobid.banner,
+      interstitialAdId:     admobid.interstitial,
+      autoShowInterstitial: false
+    });
+
+    registerAdEvents();
+
+  } else {
+    alert('AdMobAds plugin not ready');
+  }
 }
 
 function onDeviceReady() {
