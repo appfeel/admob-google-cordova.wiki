@@ -68,3 +68,68 @@ For events handling you could also use the `'mytag' + eventName` format (note th
       // $rootScope.$on('admob:' + admob.events...
     }]);
 ```
+
+And here it goes an example on how to manage interstitials:
+
+```js
+angular.module('myApp', ['admobModule'])
+
+    .constant('AdmobConfig', {
+        bannerId: /(android)/i.test(navigator.userAgent) ? "ca-app-pub-XXXXXXXXXXXXXXXX/ANDROID_BANNER_ID" : "ca-app-pub-XXXXXXXXXXXXXXXX/IOS_BANNER_ID",
+        interstitialId: /(android)/i.test(navigator.userAgent) ? "ca-app-pub-XXXXXXXXXXXXXXXX/ANDROID_INTERSTITIAL_ID" : "ca-app-pub-XXXXXXXXXXXXXXXX/IOS_INTERSTITIAL_ID",
+    })
+
+    .config(function (admobSvcProvider, AdmobConfig) {
+        admobSvcProvider.setOptions({
+            publisherId: AdmobConfig.bannerId,
+            interstitialAdId: AdmobConfig.interstitialId,
+            autoShowInterstitial: false,
+        });
+    })
+
+    .run(function ($rootScope, $ionicPlatform, $timeout, admobSvc) {
+        admobSvc.requestInterstitialAd();
+
+        $rootScope.isInterstitialAvailable = false;
+        $rootScope.isAppForeground = false;
+
+        $rootScope.$on(admobSvc.events.onAdLoaded, function onAdLoaded(evt, e) {
+            if ($rootScope.isAppForeground) {
+                if (e.adType === admobSvc.AD_TYPE.INTERSTITIAL) {
+                    $rootScope.isInterstitialAvailable = true;
+                }
+            }
+        });
+
+        $rootScope.$on(admobSvc.events.onAdOpened, function onAdOpened(evt, e) {
+            if ($rootScope.isAppForeground) {
+                if (e.adType === admobSvc.AD_TYPE.INTERSTITIAL) {
+                    $rootScope.isInterstitialAvailable = false;
+                    $timeout(admobSvc.requestInterstitialAd, 1); // Immediately request next interstitial
+                }
+            }
+        });
+
+        $ionicPlatform.on('pause', function onPause() {
+            if ($rootScope.isAppForeground) {
+                $rootScope.isAppForeground = false;
+            }
+        });
+        $ionicPlatform.on('resume', function onResume() {
+            if (!$rootScope.isAppForeground) {
+                $timeout(admobSvc.requestInterstitialAd, 1);
+                $rootScope.isAppForeground = true;
+            }
+        });
+    })
+
+    .controller('YourController', function ($rootScope, admobSvc) {
+        var vm = this;
+
+        vm.pleaseShowInterstitial = function () {
+            if ($rootScope.isInterstitialAvailable) {
+                admobSvc.showInterstitialAd();
+            }
+        };
+    });
+```
