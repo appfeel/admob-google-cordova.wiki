@@ -1,3 +1,19 @@
+#### Jan-2019 ####
+
+* Add rewarded ads support
+* Publish to ionic native
+* Update docs
+
+#### Nov-2018 ####
+
+* Remove InAppPurchase
+* Fix Google Play Services Version
+
+#### May-2016 ####
+
+* Fix angular install
+* Update docs
+
 #### Sept-2015 ####
 
 * Move to npm registry

@@ -1,19 +1,49 @@
-*<p style="font-size: small;" align="right"><a color="#232323;" href>Made in Barcelona with <span color="#FCB">Love</span> and <span color="#BBCCFF">Code</span></a></p>*
+*<p style="font-size: small;" align="right"><a style="color:#232323" color="#232323" href="http://appfeel.com">Made in Barcelona with <span color="#FCB">Love</span> and <span color="#BBCCFF">Code</span></a></p>*
 
-Cordova AdMob plugin
+Cordova AdMob plugin<br>[![License][license]][npm-url] [![NPM version][npm-version]][npm-url] [![NPM downloads][npm-downloads]][npm-url]
 ====================
 
-Monetize your Cordova/Phonegap/XDK apps with AdMob ads, **using latest Google AdMob SDK**.
+[npm-url]: https://www.npmjs.com/package/cordova-admob
+[license]: http://img.shields.io/badge/license-MIT-blue.svg?style=flat
+[npm-version]: https://img.shields.io/npm/v/cordova-admob.svg?style=flat
+[npm-downloads]: https://img.shields.io/npm/dm/cordova-admob.svg?style=flat
+
+## It simply works :)
+Monetize your Cordova/Phonegap/XDK HTML5 hybrid apps and games with AdMob ads, **using latest Google AdMob SDK**.
+- Now available with Ionic Native too
+- Supports banner, interstitials and rewarded
+- Optional [Tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6) backfill
+
 With this Cordova/Phonegap/XDK plugin you can show AdMob ads as easy as:
 
+```js
     admob.createBannerView({publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"});
-
-Or
-
-    admob.requestInterstitialAd({publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB", interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"});
+```
 
 ![Integrate cordova admob plugin](https://github.com/appfeel/admob-google-cordova/wiki/demo/integrate-admob-cordova.gif)
 
+---
+## Plugin update (phonegap/cordova cli) ##
+
+`cordova-admob~4.1.15` and later are now updated to latest SDK's (ios 7.13.1 and later, android managed by gradle)
+
+To update the plugin you should remove the plugin and add it again:
+
+```
+$ cordova plugin rm cordova-admob
+$ npm cache clear
+$ cordova plugin add cordova-admob
+```
+
+Sometimes removing the plugin causes an error (it's been reported to cordova https://issues.apache.org/jira/browse/CB-12083). If that happens, remove first `cordova-libgoogleadmobads` manually:
+
+
+```
+$ rm plugins/cordova-libgoogleadmobads/ -rf
+$ cordova plugin rm cordova-admob
+$ npm cache clear
+$ cordova plugin add cordova-admob
+```
 
 ---
 ## Testimonials ##
@@ -34,7 +64,7 @@ Or
 ## Platform SDK supported ##
 
 * iOS, using AdMob SDK for iOS, v7.13.1
-* Android, using latest Google Play Service for Android (via gradle)
+* Android, using latest Google Play Services for Android (managed by gradle)
 
 
 ---
@@ -69,18 +99,24 @@ To start showing ads, place the following code in your `onDeviceReady` callback.
       
       // Set AdMobAds options:
       admob.setOptions({
-        publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
-        interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
-        tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",            // Optional
-        tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",        // Optional
-        tappxShare:           0.5                                        // Optional
+        publisherId:           "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
+        interstitialAdId:      "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
+        autoShowBanner:        true,                                      // Optional
+        autoShowRInterstitial: false,                                     // Optional
+        autoShowRewarded:      false,                                     // Optional
+        tappxIdiOS:            "/XXXXXXXXX/Pub-XXXX-iOS-IIII",            // Optional
+        tappxIdAndroid:        "/XXXXXXXXX/Pub-XXXX-Android-AAAA",        // Optional
+        tappxShare:            0.5                                        // Optional
       });
       
       // Start showing banners (atomatic when autoShowBanner is set to true)
       admob.createBannerView();
       
-      // Request interstitial (will present automatically when autoShowInterstitial is set to true)
+      // Request interstitial ad (will present automatically when autoShowInterstitial is set to true)
       admob.requestInterstitialAd();
+
+      // Request rewarded ad (will present automatically when autoShowRewarded is set to true)
+      admob.requestRewardedAd();
     }
     
     document.addEventListener("deviceready", onDeviceReady, false);
@@ -88,3 +124,4 @@ To start showing ads, place the following code in your `onDeviceReady` callback.
 
 If you don't specify tappxId, no tappx requests will be placed (even if you specify a tappxShare). [See Tappx configuration](https://github.com/appfeel/admob-google-cordova/wiki/Tappx-configuration) for more detailed info.
 
+:warning: Be sure to start ads on "deviceready" event otherwise, the plugin would not work.

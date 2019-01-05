@@ -17,6 +17,9 @@ Wiki table of contents:
   * Interstitials
     * [requestInterstitialAd](https://github.com/appfeel/admob-google-cordova/wiki/requestInterstitialAd)
     * [showInterstitialAd](https://github.com/appfeel/admob-google-cordova/wiki/showInterstitialAd)
+  * Rewarded
+    * [requestRewardedAd](https://github.com/appfeel/admob-google-cordova/wiki/requestRewardedAd)
+    * [showRewardedAd](https://github.com/appfeel/admob-google-cordova/wiki/showRewardedAd)
   * In app purchase
     * [recordResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordResolution)
     * [recordPlayBillingResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordPlayBillingResolution)
