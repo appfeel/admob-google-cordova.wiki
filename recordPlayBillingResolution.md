@@ -1,3 +1,13 @@
+---
+title: Record play billing resolution
+description: Record play billing resolution
+url: /record-play-billing-resolution
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 Records the purchase status and conversion events for a play billing purchase.
 
 ```javascript

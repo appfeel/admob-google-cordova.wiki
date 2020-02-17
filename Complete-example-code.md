@@ -1,3 +1,13 @@
+---
+title: AdMob complete example code
+description: AdMob complete example code
+url: /complete-example-code
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 Note that the admob ads are configured inside `onDeviceReady()`. This is because only after device ready the AdMob Cordova plugin will be working.
 
 ```javascript

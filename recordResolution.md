@@ -1,3 +1,13 @@
+---
+title: Record resolution
+description: Record resolution
+url: /record-resolution
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 Records the purchase status and conversion events.
 
 ```javascript

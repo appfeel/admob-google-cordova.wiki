@@ -1,3 +1,13 @@
+---
+title: Request interstitial ad
+description: Request interstitial ad
+url: /request-interstitial-ad
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 Request an interstitial ad. 
  
 *Note:* If `options.autoShowInterstitial` is set to true (default), the ad will automatically be displayed. Otherwise you need to call `showInterstitialAd()` when `admob.events.onAdLoaded` event is raised.
