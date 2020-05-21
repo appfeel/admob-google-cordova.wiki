@@ -3,6 +3,7 @@
 * [Change Log](https://github.com/appfeel/admob-google-cordova/wiki/Change-Log)
 * [Testimonials](https://github.com/appfeel/admob-google-cordova/wiki/Testimonials)
 * [Setup](https://github.com/appfeel/admob-google-cordova/wiki/Setup)
+* [Ionic^2 apps](https://github.com/appfeel/admob-google-cordova/wiki/Ionic2)
 * [Angular.js, Ionic apps](https://github.com/appfeel/admob-google-cordova/wiki/Angular.js,-Ionic-apps)
 * [Tappx configuration](https://github.com/appfeel/admob-google-cordova/wiki/Tappx-configuration)
 * [Javascript API](https://github.com/appfeel/admob-google-cordova/wiki/Javascript-API)
@@ -14,16 +15,14 @@
   * Interstitials
     * [requestInterstitialAd](https://github.com/appfeel/admob-google-cordova/wiki/requestInterstitialAd)
     * [showInterstitialAd](https://github.com/appfeel/admob-google-cordova/wiki/showInterstitialAd)
-  * In app purchase
-    * [recordResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordResolution)
-    * [recordPlayBillingResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordPlayBillingResolution)
+  * Rewarded
+    * [requestRewardedAd](https://github.com/appfeel/admob-google-cordova/wiki/requestRewardedAd)
+    * [showRewardedAd](https://github.com/appfeel/admob-google-cordova/wiki/showRewardedAd)
   * [Events](https://github.com/appfeel/admob-google-cordova/wiki/Events)
     * [onAdLoaded](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadloaded)
     * [onAdFailedToLoad](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadfailedtoload)
     * [onAdOpened](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadopened)
     * [onAdClosed](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadclosed)
-    * [onAdLeftApplication](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadleftapplication)
-    * [onInAppPurchaseRequested](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsoninapppurchaserequested)
 * [Complete example code](https://github.com/appfeel/admob-google-cordova/wiki/Complete-example-code)
 * [Contributing](https://github.com/appfeel/admob-google-cordova/wiki/Contributing)
 * [Screenshots](https://github.com/appfeel/admob-google-cordova/wiki/Screenshots)

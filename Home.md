@@ -2,10 +2,12 @@ Welcome to Google AdMob Cordova and Phonegap plugin. This plugin allows you to *
 
 Wiki table of contents:
 
+* [Home](https://github.com/appfeel/admob-google-cordova/wiki)
 * [Table of contents](https://github.com/appfeel/admob-google-cordova/wiki/Table-of-contents)
 * [Change Log](https://github.com/appfeel/admob-google-cordova/wiki/Change-Log)
 * [Testimonials](https://github.com/appfeel/admob-google-cordova/wiki/Testimonials)
 * [Setup](https://github.com/appfeel/admob-google-cordova/wiki/Setup)
+* [Ionic^2 apps](https://github.com/appfeel/admob-google-cordova/wiki/Ionic2)
 * [Angular.js, Ionic apps](https://github.com/appfeel/admob-google-cordova/wiki/Angular.js,-Ionic-apps)
 * [Tappx configuration](https://github.com/appfeel/admob-google-cordova/wiki/Tappx-configuration)
 * [Javascript API](https://github.com/appfeel/admob-google-cordova/wiki/Javascript-API)
@@ -20,40 +22,34 @@ Wiki table of contents:
   * Rewarded
     * [requestRewardedAd](https://github.com/appfeel/admob-google-cordova/wiki/requestRewardedAd)
     * [showRewardedAd](https://github.com/appfeel/admob-google-cordova/wiki/showRewardedAd)
-  * In app purchase
-    * [recordResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordResolution)
-    * [recordPlayBillingResolution](https://github.com/appfeel/admob-google-cordova/wiki/recordPlayBillingResolution)
   * [Events](https://github.com/appfeel/admob-google-cordova/wiki/Events)
-    * [onAdLoaded] (https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadloaded)
+    * [onAdLoaded](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadloaded)
     * [onAdFailedToLoad](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadfailedtoload)
     * [onAdOpened](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadopened)
     * [onAdClosed](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadclosed)
-    * [onAdLeftApplication](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsonadleftapplication)
-    * [onInAppPurchaseRequested](https://github.com/appfeel/admob-google-cordova/wiki/Events#admobeventsoninapppurchaserequested)
 * [Complete example code](https://github.com/appfeel/admob-google-cordova/wiki/Complete-example-code)
 * [Contributing](https://github.com/appfeel/admob-google-cordova/wiki/Contributing)
 * [Screenshots](https://github.com/appfeel/admob-google-cordova/wiki/Screenshots)
 
 With this plugin you can show AdMob ads as easy as:
 
-    admob.createBannerView({publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"});
-
-Or
-
-```javascript
-    admob.requestInterstitialAd({
-      publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-      interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
-    });
-````
+```js
+admob.setOptions({
+    publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+    interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
+});
+admob.createBannerView();
+admob.requestInterstitialAd();
+admob.requestRewardedAd();
+```
 
 ![Integrate cordova admob plugin](https://github.com/appfeel/admob-google-cordova/wiki/demo/integrate-admob-cordova.gif)
 
 ---
 ## Platform SDK supported ##
 
-* iOS, using AdMob SDK for iOS, v7.13.1
-* Android, using latest Google Play Service for Android (via gradle)
+* **iOS**: using latest AdMob SDK for iOS (via CocoaPods)
+* **Android**: using latest Google Play Service for Android (via gradle)
 
 ---
 ## Demo projects: ##

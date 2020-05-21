@@ -17,7 +17,13 @@ Monetize your Cordova/Phonegap/XDK HTML5 hybrid apps and games with AdMob ads, *
 With this Cordova/Phonegap/XDK plugin you can show AdMob ads as easy as:
 
 ```js
-    admob.createBannerView({publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"});
+admob.setOptions({
+    publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+    interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
+});
+admob.createBannerView();
+admob.requestInterstitialAd();
+admob.requestRewardedAd();
 ```
 
 ![Integrate cordova admob plugin](https://github.com/appfeel/admob-google-cordova/wiki/demo/integrate-admob-cordova.gif)
@@ -25,7 +31,7 @@ With this Cordova/Phonegap/XDK plugin you can show AdMob ads as easy as:
 ---
 ## Plugin update (phonegap/cordova cli) ##
 
-`cordova-admob~4.1.15` and later are now updated to latest SDK's (ios 7.13.1 and later, android managed by gradle)
+`cordova-admob~4.1.15` and later are now updated to latest SDK's (ios managed by CocoaPods, android managed by gradle)
 
 To update the plugin you should remove the plugin and add it again:
 
@@ -63,8 +69,8 @@ $ cordova plugin add cordova-admob
 ---
 ## Platform SDK supported ##
 
-* iOS, using AdMob SDK for iOS, v7.13.1
-* Android, using latest Google Play Services for Android (managed by gradle)
+* **iOS**: using latest AdMob SDK for iOS (via CocoaPods)
+* **Android**: using latest Google Play Service for Android (via gradle)
 
 
 ---
