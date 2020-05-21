@@ -1,3 +1,13 @@
+---
+title: Show interstitial ad
+description: Show interstitial ad
+url: /show-interstitial-ad
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 Show an interstitial ad.  
 
 If this method is called before [requestInterstitialAd](https://github.com/appfeel/admob-google-cordova/wiki/requestInterstitialAd), failure callback will be called.

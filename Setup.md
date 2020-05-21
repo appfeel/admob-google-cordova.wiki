@@ -1,3 +1,13 @@
+---
+title: Setup
+description: Setup
+url: /setup
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 To install this plugin with [Cordova CLI (Command-line Interface)](http://cordova.apache.org/docs/en/edge/guide_cli_index.md.html#The%20Command-line%20Interface), use one of the following command lines:
 
 * `cordova plugin add cordova-admob`

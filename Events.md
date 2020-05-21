@@ -1,3 +1,13 @@
+---
+title: Events
+description: Events
+url: /Events
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 AdMobAds Cordova library will use the same events for Android as for iOS (the iOS ones are mapped to the Android ones). See [Google Docs](https://developers.google.com/mobile-ads-sdk/docs/admob/android/banner#adlistener) for more info.  
 
 To listen to any of those events you can use:
@@ -37,20 +47,6 @@ Please note that `onPause` event is raised when an interstitial is shown.
 #### admob.events.onAdClosed
 Called when the user is about to return to the application after clicking on an ad.
 Please note that `onResume` event is raised when an interstitial is closed.
-
-* e: JSON object.  
-*Example:* `{ adType : "banner" }`  
-  * adType can be `admob.AD_TYPE.BANNER` or `admob.AD_TYPE.INTERSTITIAL`
-      
-#### admob.events.onAdLeftApplication
-Called when an ad leaves the application (e.g., to go to the browser).
-
-* e: JSON object.  
-*Example:* `{ adType : "banner" }`  
-  * adType can be `admob.AD_TYPE.BANNER` or `admob.AD_TYPE.INTERSTITIAL`
-      
-#### admob.events.onInAppPurchaseRequested
-Called when the user clicks the buy button of an in-app purchase ad. You shoud complete the transaction by calling `admob.recordResolution(...)` or `admob.recordPlayBillingResolution(...)`.
 
 * e: JSON object.  
 *Example:* `{ adType : "banner" }`  

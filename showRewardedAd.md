@@ -1,3 +1,13 @@
+---
+title: Show rewarded ad
+description: Show rewarded ad
+url: /show-rewarded-ad
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 Show a rewarded ad.  
 
 If this method is called before [requestRewardedAd](https://github.com/appfeel/admob-google-cordova/wiki/requestRewardedAd), failure callback will be called.

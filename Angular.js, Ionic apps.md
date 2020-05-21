@@ -1,6 +1,16 @@
+---
+title: Angular.js & Ionic apps
+description: Angular.js, Ionic apps
+url: /angular-ionic
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 This plugin is designed to support Ionic apps (which are based in Angular.js) in three simple steps (doesn't need ngCordova):
 
-- Install the plugin as usual ([see here](https://github.com/appfeel/admob-google-cordova/wiki/Setup)):
+- Install the plugin as usual ([see here](./Setup)):
 
 ```
     ionic plugin add cordova-admob

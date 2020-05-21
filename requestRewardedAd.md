@@ -1,3 +1,13 @@
+---
+title: Request rewarded ad
+description: Request rewarded ad
+url: /request-rewarded-ad
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 Request a rewarded ad. 
  
 *Note:* If `options.autoRewarded` is set to true (default), the ad will automatically be displayed. Otherwise you need to call `showRewardedAd()` when `admob.events.onAdLoaded` event is raised.
@@ -8,6 +18,6 @@ If you already called `admob.requestRewardedAd()` but the rewarded ad has never 
 admob.requestRewardedAd(options, success, fail);
 ```
 
-* options: setup options (see [options](https://github.com/appfeel/admob-google-cordova/wiki/setOptions#options)).
+* options: setup options (see [options](./setOptions)).
 * success: success callback.
 * failure: failure callback.

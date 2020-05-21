@@ -1,3 +1,13 @@
+---
+title: Contributing
+description: Contributing
+url: /contributing
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 You can use this cordova plugin for free. You can contribute to this project in many ways:
 
 * Testimonials of apps that are using this plugin gives your app free marketing and will be especially helpful. [Open an issue](https://github.com/appfeel/admob-google-cordova/issues).

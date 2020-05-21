@@ -1,3 +1,13 @@
+---
+title: Change Log 2
+description: Change Log 2
+url: /change-log
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
 #### Jan-2019 ####
 
 * Update ios SDK to use CocoaPods
