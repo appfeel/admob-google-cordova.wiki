@@ -16,5 +16,3 @@ In this section you will find the detailed documentation on how to use the Javas
   * [onAdFailedToLoad](./Events#admobeventsonadfailedtoload)
   * [onAdOpened](./Events#admobeventsonadopened)
   * [onAdClosed](./Events#admobeventsonadclosed)
-  * [onAdLeftApplication](./Events#admobeventsonadleftapplication)
-  * [onInAppPurchaseRequested](./Events#admobeventsoninapppurchaserequested)

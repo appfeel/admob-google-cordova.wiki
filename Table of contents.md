@@ -24,8 +24,6 @@ In this wiki you can read about the following topics:
     * [onAdFailedToLoad](./Events#admobeventsonadfailedtoload)
     * [onAdOpened](./Events#admobeventsonadopened)
     * [onAdClosed](./Events#admobeventsonadclosed)
-    * [onAdLeftApplication](./Events#admobeventsonadleftapplication)
-    * [onInAppPurchaseRequested](./Events#admobeventsoninapppurchaserequested)
 * [Complete example code](./Complete-example-code)
 * [Contributing](./Contributing)
 * [Screenshots](./Screenshots)

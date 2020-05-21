@@ -18,8 +18,6 @@
     * [onAdFailedToLoad](./Events#admobeventsonadfailedtoload)
     * [onAdOpened](./Events)
     * [onAdClosed](./Events#admobeventsonadclosed)
-    * [onAdLeftApplication](./Events#admobeventsonadleftapplication)
-    * [onInAppPurchaseRequested](./Events#admobeventsoninapppurchaserequested)
 * Testimonials
     * [Screenshots](./Screenshots)
     * [Testimonials](./Testimonials)

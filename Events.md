@@ -51,10 +51,3 @@ Please note that `onResume` event is raised when an interstitial is closed.
 * e: JSON object.  
 *Example:* `{ adType : "banner" }`  
   * adType can be `admob.AD_TYPE.BANNER` or `admob.AD_TYPE.INTERSTITIAL`
-      
-#### admob.events.onAdLeftApplication
-Called when an ad leaves the application (e.g., to go to the browser).
-
-* e: JSON object.  
-*Example:* `{ adType : "banner" }`  
-  * adType can be `admob.AD_TYPE.BANNER` or `admob.AD_TYPE.INTERSTITIAL`

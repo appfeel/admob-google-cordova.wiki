@@ -57,8 +57,6 @@ Note that the admob ads are configured inside `onDeviceReady()`. This is because
       document.addEventListener(admob.events.onAdFailedToLoad, function (e) {});
       document.addEventListener(admob.events.onAdOpened, function (e) {});
       document.addEventListener(admob.events.onAdClosed, function (e) {});
-      document.addEventListener(admob.events.onAdLeftApplication, function (e) {});
-      document.addEventListener(admob.events.onInAppPurchaseRequested, function (e) {});
     }
         
     function onDeviceReady() {
