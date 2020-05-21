@@ -58,10 +58,3 @@ Called when an ad leaves the application (e.g., to go to the browser).
 * e: JSON object.  
 *Example:* `{ adType : "banner" }`  
   * adType can be `admob.AD_TYPE.BANNER` or `admob.AD_TYPE.INTERSTITIAL`
-      
-#### admob.events.onInAppPurchaseRequested
-Called when the user clicks the buy button of an in-app purchase ad. You shoud complete the transaction by calling `admob.recordResolution(...)` or `admob.recordPlayBillingResolution(...)`.
-
-* e: JSON object.  
-*Example:* `{ adType : "banner" }`  
-  * adType can be `admob.AD_TYPE.BANNER` or `admob.AD_TYPE.INTERSTITIAL`

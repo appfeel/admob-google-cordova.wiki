@@ -13,9 +13,6 @@
 * Interstitial
     * [requestInterstitialAd](./requestInterstitialAd)
     * [showInterstitialAd](./showInterstitialAd)
-* In app purchase
-    * [recordResolution](./recordResolution)
-    * [recordPlayBillingResolution](./recordPlayBillingResolution)
 * Events
     * [onAdLoaded](./Events#admobeventsonadloaded)
     * [onAdFailedToLoad](./Events#admobeventsonadfailedtoload)

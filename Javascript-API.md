@@ -11,9 +11,6 @@ In this section you will find the detailed documentation on how to use the Javas
 * Rewarded
   * [requestRewardedAd](./requestRewardedAd)
   * [showRewardedAd](./showRewardedAd)
-* In app purchase
-  * [recordResolution](./recordResolution)
-  * [recordPlayBillingResolution](./recordPlayBillingResolution)
 * [Events](./Events)
   * [onAdLoaded](./Events#admobeventsonadloaded)
   * [onAdFailedToLoad](./Events#admobeventsonadfailedtoload)

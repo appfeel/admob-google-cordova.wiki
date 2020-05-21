@@ -19,9 +19,6 @@ In this wiki you can read about the following topics:
   * Interstitials
     * [requestInterstitialAd](./requestInterstitialAd)
     * [showInterstitialAd](./showInterstitialAd)
-  * In app purchase
-    * [recordResolution](./recordResolution)
-    * [recordPlayBillingResolution](./recordPlayBillingResolution)
   * [Events](./Events)
     * [onAdLoaded](./Events#admobeventsonadloaded)
     * [onAdFailedToLoad](./Events#admobeventsonadfailedtoload)
