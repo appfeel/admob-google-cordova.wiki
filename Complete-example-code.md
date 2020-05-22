@@ -54,9 +54,9 @@ function onAdLoaded(e) {
 // optional, in case respond to events
 function registerAdEvents() {
     document.addEventListener(admob.events.onAdLoaded, onAdLoaded);
-    document.addEventListener(admob.events.onAdFailedToLoad, function (e) {});
-    document.addEventListener(admob.events.onAdOpened, function (e) {});
-    document.addEventListener(admob.events.onAdClosed, function (e) {});
+    document.addEventListener(admob.events.onAdFailedToLoad, function (event) {});
+    document.addEventListener(admob.events.onAdOpened, function (event) {});
+    document.addEventListener(admob.events.onAdClosed, function (event) {});
 }
     
 function onDeviceReady() {

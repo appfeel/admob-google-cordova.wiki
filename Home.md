@@ -8,7 +8,7 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
-Welcome to Google AdMob Cordova and Phonegap plugin. This plugin allows you to **monetize** your Cordova, Phonegap, Intel XDK or Ionic apps with AdMob ads, using latest Google AdMob SDK.
+Welcome to Google AdMob plugin. This plugin allows you to **monetize** your Capacitor, Cordova, Phonegap, Intel XDK or Ionic apps with AdMob ads, using latest Google AdMob SDK.
 
 With this plugin you can show AdMob ads as easy as:
 

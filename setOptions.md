@@ -15,7 +15,7 @@ This function requires an AdmobOptions object as a first parameter and returns a
 Set the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
 
 ```typescript
-await admob.setOptions(options, success, fail);
+admob.setOptions(options, success, fail);
 ```
 
 * options: setup options (see [options](#options)).
@@ -25,7 +25,7 @@ await admob.setOptions(options, success, fail);
 ## Capacitor ## 
 
 ```typescript
-await AdMobAds.setOptions(options);
+AdMobAds.setOptions(options);
 ```
 
 #### AdmobOptions object

@@ -37,13 +37,6 @@ ionic plugin add cordova-admob
 ionic plugin add https://github.com/appfeel/admob-google-cordova.git
 ```
 
-### Angular ###
-
-Using Cordova and Angular you can alternatively get the plugin through the class constructor:
-```typescript
-constructor(private admob: Admob) { }
-```
-
 ## Capacitor ##
 
 To install this plugin with Capacitor follow the command lines:
@@ -51,13 +44,3 @@ To install this plugin with Capacitor follow the command lines:
 npm install admob-capacitor
 ionic cap sync
 ```
-
-Now it is ready to import the plugins object and extract the AdMobAds plugin:
-
-```typescript
-import { Plugins } from '@capacitor/core';
-
-const { AdMobAds } = Plugins;
-```
-
-![Integrate capacitor admob plugin](https://github.com/appfeel/admob-google-cordova/wiki/demo/integrate-admob-capacitor.gif)

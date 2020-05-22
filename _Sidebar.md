@@ -2,8 +2,9 @@
     * [Home](./Home)
     * [Table of contents](./Table%20of%20contents)
     * [Setup](./Setup)
-    * [Tappx configuration](./Tappx-configuration)
+    * [First steps](./First%20steps)
     * [setOptions](./setOptions)
+    * [Tappx configuration](./Tappx-configuration)
     * [Complete example code](./Complete-example-code)
 * Banner
     * [createBannerView](./createBannerView)
@@ -20,6 +21,10 @@
     * [onAdFailedToLoad](./Events#admobeventsonadfailedtoload)
     * [onAdOpened](./Events#admobeventsonadopened)
     * [onAdClosed](./Events#admobeventsonadclosed)
+    * [onAdLeftApplication](./Events#admobeventsonadleftapplication)
+    * [onRewardedAd](./Events#admobeventsonrewardedad)
+    * [onRewardedAdVideoStarted](./Events#admobeventsonrewardedadvideostarted)
+    * [onRewardedAdVideoCompleted](./Events#admobeventsonrewardedadvideocompleted)
 * Testimonials
     * [Screenshots](./Screenshots)
     * [Testimonials](./Testimonials)
