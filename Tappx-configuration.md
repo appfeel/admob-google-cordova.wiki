@@ -14,28 +14,28 @@ Optionally, this plugin allows you to make requests to Tappx ads.
 
 For example, to let the plugin request Tappx ads 80% of the available impression requests, specify the following options (the remaining 20% impression requests will be sent to AdMob):
 
-```javascript
+```typescript
     
-    function onDeviceReady() {
-      document.removeEventListener('deviceready', onDeviceReady, false);
-      
-      // Set AdMobAds options:
-      admob.setOptions({
+function onDeviceReady() {
+    document.removeEventListener('deviceready', onDeviceReady, false);
+
+    // Set AdMobAds options:
+    admob.setOptions({
         publisherId:          "YOUR_ADMOB_PUBLISHER_ID",      // Required
         interstitialAdId:     "YOUR_ADMOB_INTERSTITIAL_ID",   // Optional
         tappxIdiOS:           "YOUR_TAPPX_IOS_ID",            // Optional
         tappxIdAndroid:       "YOUR_TAPPX_ANDROID_ID",        // Optional
         tappxShare:           0.8                             // Optional
-      });
-      
-      // Start showing banners (will show atomatically as autoShowBanner is set to true by default)
-      admob.createBannerView();
-      
-      // Request interstitial (will present automatically as autoShowInterstitial is set to true by default)
-      admob.requestInterstitial();
-    }
-    
-    document.addEventListener("deviceready", onDeviceReady, false);
+    });
+
+    // Start showing banners (will show atomatically as autoShowBanner is set to true by default)
+    admob.createBannerView();
+
+    // Request interstitial (will present automatically as autoShowInterstitial is set to true by default)
+    admob.requestInterstitial();
+}
+
+document.addEventListener("deviceready", onDeviceReady, false);
 ```
 
 If you don't specify tappxId, no tappx ad requests will be placed (even if you specify a tappxShare).

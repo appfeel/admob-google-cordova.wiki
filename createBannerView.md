@@ -10,10 +10,10 @@ contributors:
 ---
 Creates a new banner view. Call this method in order to be able to start showing banners.
 
-```javascript
+```typescript
 admob.createBannerView(options, success, fail);
 ```
 
-* options: setup options (see [setOptions](./setOptions#options)).
+* options: setup options (see [setOptions](./setOptions)).
 * success: success callback.
 * failure: failure callback.

@@ -12,8 +12,8 @@ AdMobAds Cordova library will use the same events for Android as for iOS (the iO
 
 To listen to any of those events you can use:
 
-```javascript
-    document.addEventListener(admob.events.onAdLoaded, function (e) { });
+```typescript
+document.addEventListener(admob.events.onAdLoaded, function (e) { });
 ```
     
 #### admob.events.onAdLoaded

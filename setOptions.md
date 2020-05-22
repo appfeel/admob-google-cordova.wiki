@@ -8,17 +8,27 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
+link to [options](#AdmobOptions-object)
+This function requires an AdmobOptions object as a first parameter and returns a promise.
+
+## Cordova ##
 Set the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
 
-```javascript
-admob.setOptions(options, success, fail);
+```typescript
+await admob.setOptions(options, success, fail);
 ```
 
 * options: setup options (see [options](#options)).
 * success: success callback.
 * failure: failure callback.
 
-#### Options
+## Capacitor ## 
+
+```typescript
+await AdMobAds.setOptions(options);
+```
+
+#### AdmobOptions object
 A JSON object whith the following fields:
 
 * ***publisherId***: (Required) Your publisher id code from your AdMob account. [You can get it from AdMob](https://apps.admob.com/admob/signup). Set it to `"NONE"` (or whatever non blank) if you don't want to request AdMob ads.
@@ -42,37 +52,41 @@ Available values are (see [Google Docs](https://developers.google.com/mobile-ads
 * **autoShowInterstitial**: (Optional) Auto show interstitials ad when available (`admob.events.onAdLoaded` event is called). Default `true`.
 
 *Example (those are also the default options, except tappxId's, which are empty by default):*
-```javascript
+```typescript
 {
-  publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-  interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
-  tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
-  tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
-  tappxShare:           0.5,
-  adSize:               admob.AD_SIZE.SMART_BANNER,
-  bannerAtTop:          false,
-  overlap:              false,
-  offsetStatusBar:      false,
-  isTesting:            false,
-  adExtras :            {},
-  autoShowBanner:       true,
-  autoShowInterstitial: true
+	publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+	interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+	tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
+	tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
+	tappxShare:           0.5,
+	adSize:               admob.AD_SIZE.SMART_BANNER,
+	bannerAtTop:          false,
+	overlap:              false,
+	offsetStatusBar:      false,
+	isTesting:            false,
+	adExtras :            {},
+	autoShowBanner:       true,
+	autoShowInterstitial: true
 }
 ```
 
 ## Other ways
 
-You can optionally configure AdMob plugin with `createBannerView(options)` and `requestInterstitialAd(options)` methods:
+Using either Cordova or Capacitor, you can optionally configure AdMob plugin with `createBannerView(options)` and `requestInterstitialAd(options)` methods:
 
-```javascript
-admob.createBannerView({
-  publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"
-});
+```typescript
+const bannerOptions = {
+	publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"
+};
 
-admob.requestInterstitialAd({
-  publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-  interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
-  autoShowInterstitial: true
-});
-  
+admob.createBannerView();
+```
+```typescript
+const interstitialOptions = {
+	publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+	interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+	autoShowInterstitial: true
+};
+
+admob.requestInterstitialAd(interstitialOptions);
 ```

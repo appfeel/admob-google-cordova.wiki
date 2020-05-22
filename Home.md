@@ -12,7 +12,7 @@ Welcome to Google AdMob Cordova and Phonegap plugin. This plugin allows you to *
 
 With this plugin you can show AdMob ads as easy as:
 
-```js
+```typescript
 admob.setOptions({
     publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
     interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"

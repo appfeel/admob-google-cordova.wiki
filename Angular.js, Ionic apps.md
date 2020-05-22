@@ -13,75 +13,74 @@ This plugin is designed to support Ionic apps (which are based in Angular.js) in
 - Install the plugin as usual ([see here](./Setup)):
 
 ```
-    ionic plugin add cordova-admob
+ionic plugin add cordova-admob
 ```
 
 - Include the following script in your `index.html` (just it, no need to copy any file: the plugin is in charge to copy the script when the app is prepared):
 
 ```html
-    <script src="lib/angular-admob/angular-admob.js"></script>
+<script src="lib/angular-admob/angular-admob.js"></script>
 ```
 
 - Call AdMob from your Ionic app. Here is a quick example:
 
-```javascript
-    var app = angular.module('myApp', ['admobModule']);
+```typescript
+var app = angular.module('myApp', ['admobModule']);
 
-    app.config(['admobSvcProvider', function (admobSvcProvider) {
-      // Optionally you can configure the options here:
-      admobSvcProvider.setOptions({
-        publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
-        interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
-        tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",            // Optional
-        tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",        // Optional
-        tappxShare:           0.5                                        // Optional
-      });
+app.config(['admobSvcProvider', function (admobSvcProvider) {
+    // Optionally you can configure the options here:
+    admobSvcProvider.setOptions({
+    publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
+    interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
+    tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",            // Optional
+    tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",        // Optional
+    tappxShare:           0.5                                        // Optional
+    });
 
-      // Optionally configure the events prefix (by default set to 'admob:')
-      admobSvcProvider.setPrefix('myTag~');
-    }]);
-
-
-    app.run(['admobSvc', function (admobSvc) {
-      // Also you could configure the options here (or in any controller):
-      // admobSvcProvider.setOptions({ ... });
-
-      admobSvc.createBannerView();
-      // You could also call admobSvc.createBannerView(options);
+    // Optionally configure the events prefix (by default set to 'admob:')
+    admobSvcProvider.setPrefix('myTag~');
+}]);
 
 
-      // Handle events:
-      $rootScope.$on(admobSvc.events.onAdOpened, function onAdOpened(evt, e) {
-        console.log('adOpened: type of ad:' + e.adType);
-      });
-    }]);
+app.run(['admobSvc', function (admobSvc) {
+    // Also you could configure the options here (or in any controller):
+    // admobSvcProvider.setOptions({ ... });
+
+    admobSvc.createBannerView();
+    // You could also call admobSvc.createBannerView(options);
+
+    // Handle events:
+    $rootScope.$on(admobSvc.events.onAdOpened, function onAdOpened(evt, e) {
+    console.log('adOpened: type of ad:' + e.adType);
+    });
+}]);
 ```
 
 For events handling you could also use the `'mytag' + eventName` format (note the change from `admobSvc.events` to `'myTag~' + admob.events`):
 
-```javascript
-    var app = angular.module('myApp', ['admobModule']);
+```typescript
+var app = angular.module('myApp', ['admobModule']);
 
-    app.config(['admobSvcProvider', function (admobSvcProvider) {
-      // Optionally configure the events prefix (by default set to 'admob:')
-      admobSvcProvider.setPrefix('myTag~');
-    }]);
+app.config(['admobSvcProvider', function (admobSvcProvider) {
+    // Optionally configure the events prefix (by default set to 'admob:')
+    admobSvcProvider.setPrefix('myTag~');
+}]);
 
 
-    app.run(['admobSvc', function (admobSvc) {
-      // Handle events:
-      $rootScope.$on('myTag~' + admob.events.onAdOpened, function onAdOpened(evt, e) {
-        console.log('adOpened: type of ad:' + e.adType);
-      });
+app.run(['admobSvc', function (admobSvc) {
+    // Handle events:
+    $rootScope.$on('myTag~' + admob.events.onAdOpened, function onAdOpened(evt, e) {
+    console.log('adOpened: type of ad:' + e.adType);
+    });
 
-      // The default prefix for events is 'admob:'
-      // $rootScope.$on('admob:' + admob.events...
-    }]);
+    // The default prefix for events is 'admob:'
+    // $rootScope.$on('admob:' + admob.events...
+}]);
 ```
 
 And here it goes an example on how to manage interstitials:
 
-```js
+```typescript
 angular.module('myApp', ['admobModule'])
 
     .constant('AdmobConfig', {

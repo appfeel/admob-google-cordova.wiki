@@ -1,6 +1,6 @@
 ---
-title: Change Log 2
-description: Change Log 2
+title: Change Log
+description: Change Log
 url: /change-log
 contributors:
   - appfeel

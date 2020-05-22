@@ -2,12 +2,9 @@
     * [Home](./Home)
     * [Table of contents](./Table%20of%20contents)
     * [Setup](./Setup)
-    * [Ionic^2 apps](./[Ionic^2%20apps])
-    * [Angular.js, Ionic apps](./Angular.js,%20Ionic%20apps)
     * [Tappx configuration](./Tappx-configuration)
     * [setOptions](./setOptions)
     * [Complete example code](./Complete-example-code)
-    * [Contributing](./Contributing)
 * Banner
     * [createBannerView](./createBannerView)
     * [showBannerAd](./showBannerAd)
@@ -19,12 +16,15 @@
     * [requestRewardedAd](./requestRewardedAd)
     * [showRewardedAd](./showRewardedAd)
 * Events
-    * [onAdLoaded](./Events#admobeventsonadloaded)
+    * [onAdLoaded](./Events)
     * [onAdFailedToLoad](./Events#admobeventsonadfailedtoload)
     * [onAdOpened](./Events#admobeventsonadopened)
     * [onAdClosed](./Events#admobeventsonadclosed)
 * Testimonials
     * [Screenshots](./Screenshots)
     * [Testimonials](./Testimonials)
-* Version
-    * [Change Log](./Change%20Log)
+* Other resources
+    * [Contribution Log](./Change%20Log)
+    * [Ionic^2 apps](./Ionic^2%20apps)
+    * [Angular.js, Ionic apps](./Angular.js,%20Ionic%20apps)
+    * [Contributing](./Contributing)

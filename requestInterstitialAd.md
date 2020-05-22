@@ -14,7 +14,7 @@ Request an interstitial ad.
 
 If you already called `admob.requestInterstitialAd()` but the interstitial has never been shown, the following calls to `admob.requestInterstitialAd()` will result in the ad being inmediately available (the one that was obtained in the first call).
 
-```javascript
+```typescript
 admob.requestInterstitialAd(options, success, fail);
 ```
 

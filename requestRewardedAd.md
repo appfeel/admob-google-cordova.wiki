@@ -14,7 +14,7 @@ Request a rewarded ad.
 
 If you already called `admob.requestRewardedAd()` but the rewarded ad has never been shown, the following calls to `admob.requestRewardedAd()` will result in the ad being inmediately available (the one that was obtained in the first call).
 
-```javascript
+```typescript
 admob.requestRewardedAd(options, success, fail);
 ```
 
