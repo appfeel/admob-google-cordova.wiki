@@ -10,7 +10,7 @@ contributors:
 ---
 AdMobAds Cordova library will use the same events for Android as for iOS (the iOS ones are mapped to the Android ones). See [Google Docs](https://developers.google.com/mobile-ads-sdk/docs/admob/android/banner#adlistener) for more info.  
     
-## admob.events.onAdLoaded
+## onAdLoaded
 Called when an ad is received.
 
 * event: JSON object.  
@@ -33,7 +33,7 @@ this.admob.onAdLoaded().subscribe(event => { });
 AdMobAds.addListener('onAdLoaded', event => { });
 ```
 
-## admob.events.onAdFailedToLoad
+## onAdFailedToLoad
 Called when an ad request failed.
 
 * event: JSON object.  
@@ -62,7 +62,7 @@ this.admob.onAdFailedToLoad().subscribe(event => { });
 AdMobAds.addListener('onAdFailedToLoad', event => { });
 ```
 
-## admob.events.onAdOpened
+## onAdOpened
 Called when an ad opens an overlay that covers the screen.
 Please note that `onPause` event is raised when an interstitial is shown.
 
@@ -86,7 +86,7 @@ this.admob.onAdOpened().subscribe(event => { });
 AdMobAds.addListener('onAdOpened', event => { });
 ```
 
-## admob.events.onAdClosed
+## onAdClosed
 Called when the user is about to return to the application after clicking on an ad.
 Please note that `onResume` event is raised when an interstitial is closed.
 
@@ -110,7 +110,7 @@ this.admob.onAdClosed().subscribe(event => { });
 AdMobAds.addListener('onAdClosed', event => { });
 ```
 
-## admob.events.onAdLeftApplication
+## onAdLeftApplication
 Called when the user has clicked an ad and lefts the current application.
 
 * event: JSON object.  
@@ -133,7 +133,7 @@ this.admob.onAdLeftApplication().subscribe(event => { });
 AdMobAds.addListener('onAdLeftApplication', event => { });
 ```
 
-## admob.events.onRewardedAd
+## onRewardedAd
 Called when the user has earn the reward from a rewarded ad.
 
 * event: JSON object.  
@@ -156,7 +156,7 @@ this.admob.onRewardedAd().subscribe(event => { });
 AdMobAds.addListener('onRewardedAd', event => { });
 ```
 
-## admob.events.onRewardedAdVideoStarted
+## onRewardedAdVideoStarted
 Called when the rewarded video ad has started.
 
 * event: JSON object.  
@@ -179,7 +179,7 @@ this.admob.onRewardedAdVideoStarted().subscribe(event => { });
 AdMobAds.addListener('onRewardedAdVideoStarted', event => { });
 ```
 
-## admob.events.onRewardedAdVideoCompleted
+## onRewardedAdVideoCompleted
 Called when the rewarded video ad has been completed.
 
 * event: JSON object.  

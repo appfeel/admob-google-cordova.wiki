@@ -14,13 +14,11 @@ This wiki is the main source of documentation for **developers** working with (o
 
 In this wiki you can read about the following topics:
 
-* [Change Log](./Change-Log)
-* [Testimonials](./Testimonials)
-* [Setup](./Setup)
-* [First steps](./first-steps)
-* [Ionic^2 apps](./Ionic2%20apps)
-* [Angular.js, Ionic apps](./Angular.js,-Ionic-apps)
-* [Tappx configuration](./Tappx-configuration)
+* Getting Started
+  * [Setup](./Setup)
+  * [First steps](./First%20steps)
+  * [Tappx configuration](./Tappx-configuration)
+  * [Complete example code](./Complete-example-code)
 * API
   * [setOptions](./setOptions)
   * Banners
@@ -34,10 +32,18 @@ In this wiki you can read about the following topics:
     * [requestRewardedAd](./requestRewardedAd)
     * [showRewardedAd](./showRewardedAd)
   * [Events](./Events)
-    * [onAdLoaded](./Events#admobeventsonadloaded)
-    * [onAdFailedToLoad](./Events#admobeventsonadfailedtoload)
-    * [onAdOpened](./Events#admobeventsonadopened)
-    * [onAdClosed](./Events#admobeventsonadclosed)
-* [Complete example code](./Complete-example-code)
-* [Contributing](./Contributing)
-* [Screenshots](./Screenshots)
+    * [onAdLoaded](./Events#onadloaded)
+    * [onAdFailedToLoad](./Events#onadfailedtoload)
+    * [onAdOpened](./Events#onadopened)
+    * [onAdClosed](./Events#onadclosed)
+    * [onAdLeftApplication](./Events#onadleftapplication)
+    * [onRewardedAd](./Events#onrewardedad)
+    * [onRewardedAdVideoStarted](./Events#onrewardedadvideostarted)
+    * [onRewardedAdVideoCompleted](./Events#onrewardedadvideocompleted)
+* Testimonials
+  * [Screenshots](./Screenshots)
+  * [Testimonials](./Testimonials)
+* Other resources
+  * [Change Log](./Change%20Log)
+  * [Angular.js, Ionic apps](./Angular.js,%20Ionic%20apps)
+  * [Contribution log](./Contributing)
