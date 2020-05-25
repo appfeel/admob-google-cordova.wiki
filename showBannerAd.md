@@ -8,9 +8,9 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
-Show banner ads. You must call [createBannerView](https://github.com/appfeel/admob-google-cordova/wiki/createBannerView) first, otherwise it will result in failure callback and no ads will be shown.
+Show banner ads. You must call [createBannerView](./createBannerView) first, otherwise it will result in failure callback and no ads will be shown.
 
-*Note:* It is not necessary to call this method if `autoShowBanner` was set to true when calling [setOptions](https://github.com/appfeel/admob-google-cordova/wiki/setOptions) or [createBannerView](https://github.com/appfeel/admob-google-cordova/wiki/createBannerView) (if you didn't specified `autoShowBanner`, it is true by default).
+*Note:* It is not necessary to call this method if `autoShowBanner` was set to true when calling [setOptions](./setOptions) or [createBannerView](./createBannerView) (if you didn't specified `autoShowBanner`, it is true by default).
 
 ```typescript
 admob.showBannerAd(show, success, fail); 

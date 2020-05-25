@@ -18,6 +18,6 @@ If you already called `admob.requestInterstitialAd()` but the interstitial has n
 admob.requestInterstitialAd(options, success, fail);
 ```
 
-* options: setup options (see [options](https://github.com/appfeel/admob-google-cordova/wiki/setOptions#options)).
+* options: setup options (see [options](./setOptions#admoboptions)).
 * success: success callback.
 * failure: failure callback.

@@ -8,7 +8,7 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
-link to [options](#AdmobOptions-object)
+link to [options](#admoboptions)
 This function requires an AdmobOptions object as a first parameter and returns a promise.
 
 ## Cordova ##
@@ -18,7 +18,7 @@ Set the options to start displaying ads. Although it is not required to call thi
 admob.setOptions(options, success, fail);
 ```
 
-* options: setup options (see [options](#options)).
+* options: setup options (see [options](#admoboptions)).
 * success: success callback.
 * failure: failure callback.
 
@@ -28,7 +28,7 @@ admob.setOptions(options, success, fail);
 AdMobAds.setOptions(options);
 ```
 
-#### AdmobOptions object
+#### AdmobOptions
 A JSON object whith the following fields:
 
 * ***publisherId***: (Required) Your publisher id code from your AdMob account. [You can get it from AdMob](https://apps.admob.com/admob/signup). Set it to `"NONE"` (or whatever non blank) if you don't want to request AdMob ads.

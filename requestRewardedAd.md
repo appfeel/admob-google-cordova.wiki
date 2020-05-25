@@ -18,6 +18,6 @@ If you already called `admob.requestRewardedAd()` but the rewarded ad has never 
 admob.requestRewardedAd(options, success, fail);
 ```
 
-* options: setup options (see [options](./setOptions)).
+* options: setup options (see [options](./setOptions#admoboptions)).
 * success: success callback.
 * failure: failure callback.

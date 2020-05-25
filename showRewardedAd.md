@@ -10,7 +10,7 @@ contributors:
 ---
 Show a rewarded ad.  
 
-If this method is called before [requestRewardedAd](https://github.com/appfeel/admob-google-cordova/wiki/requestRewardedAd), failure callback will be called.
+If this method is called before [requestRewardedAd](./requestRewardedAd), failure callback will be called.
 This method must be called when `admob.events.onAdLoaded` event is raised. If there is no ad available it calls fail callback.
 
 ```typescript
