@@ -38,16 +38,16 @@ A JSON object whith the following fields:
 * **tappxShare**: (Optional) If any of tappxId is present, it tells the percentage of traffic diverted to tappx. Defaults to 50% (0.5).
 * **bannerAtTop**: (Optional) Indicates whether to put banner ads at top when set to true or at bottom when set to false. Default `false`.
 * **adSize**: (Optional) Indicates the size of banner ads.
-Available values are (see [Google Docs](https://developers.google.com/mobile-ads-sdk/docs/admob/android/banner#size) for more info):
+Available values are (see [Google Docs](https://developers.google.com/mobile%2Dads%2Dsdk/docs/admob/android/banner#size) for more info):
   * admob.AD_SIZE.BANNER: 320x50. Standard Banner (Phones and Tablets).
   * admob.AD_SIZE.IAB_MRECT: 300x250. IAB Medium Rectangle (Phones and Tablets).
   * admob.AD_SIZE.IAB_BANNER: 468x60. IAB Full-Size Banner (Tablets).
   * admob.AD_SIZE.IAB_LEADERBOARD: 728x90. IAB Leaderboard (Tablets).
-  * admob.AD_SIZE.SMART_BANNER: ([See table](https://developers.google.com/mobile-ads-sdk/docs/admob/android/banner#smart)) Smart Banner (Phones and Tablets).
+  * admob.AD_SIZE.SMART_BANNER: ([See table](https://developers.google.com/mobile%2Dads%2Dsdk/docs/admob/android/banner#smart)) Smart Banner (Phones and Tablets).
 * **overlap**: (Optional) Allow banner overlap webview. Default `false`.
 * **offsetStatusBar**: (Optional) Set to true to avoid ios7 status bar overlap. Default `false`.
 * **isTesting**: (Optional) Set to true for receiving test ads (do not test with real ads as your account will be banned). Default `false`.
-* **adExtras**: (Options) A JSON object with additional {key: value} pairs (see [Google Docs](https://developers.google.com/mobile-ads-sdk/docs/admob/android/banner#color) for more info).
+* **adExtras**: (Options) A JSON object with additional {key: value} pairs (see [Google Docs](https://developers.google.com/mobile%2Dads%2Dsdk/docs/admob/android/banner#color) for more info).
 * **autoShowBanner**: (Optional) Auto show banners ad when available (`admob.events.onAdLoaded` event is called). Default `true`.
 * **autoShowInterstitial**: (Optional) Auto show interstitials ad when available (`admob.events.onAdLoaded` event is called). Default `true`.
 

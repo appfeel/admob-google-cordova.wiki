@@ -42,7 +42,7 @@ You can support this project by sharing 2% Ad traffic (it's not mandatory: if yo
 Love the project? Wanna buy me a coffee (or a beer :D)? [Click here](https://www.paypal.com/cgi%2Dbin/webscr?cmd=_s%2Dxclick&hosted_button_id=ELWJTK68B9A54&item_name=AppFeel+admob+for+cordova&item_number=com%2eadmob%2egoogle)
 
 ## Source code ##
-Check here the source code for the [cordova plugin](https://github.com/appfeel/admob-google-cordova), and the [capacitor plugin](https://github.com/appfeel/admob-capacitor).
+Check here the source code for the [cordova plugin](https://github.com/appfeel/admob%2Dgoogle%2Dcordova), and the [capacitor plugin](https://github.com/appfeel/admob%2Dcapacitor).
 
 ## Docs and Wiki ##
 <!--TODO: change https://api.control-live.bitgenoma.com/ for the real domain -->

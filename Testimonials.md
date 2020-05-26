@@ -13,4 +13,4 @@ contributors:
 > It was really easy to integrate, thanks.
 
 <br><br>
-**[Place your testimonial here](https://github.com/appfeel/admob-google-cordova/issues)**
+**[Place your testimonial here](https://github.com/appfeel/admob%2Dgoogle%2Dcordova/issues)**

@@ -8,7 +8,7 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
-AdMobAds Cordova library will use the same events for Android as for iOS (the iOS ones are mapped to the Android ones). See [Google Docs](https://developers.google.com/mobile-ads-sdk/docs/admob/android/banner#adlistener) for more info.  
+AdMobAds Cordova library will use the same events for Android as for iOS (the iOS ones are mapped to the Android ones). See [Google Docs](https://developers.google.com/mobile%2Dads%2Dsdk/docs/admob/android/banner#adlistener) for more info.  
     
 ## onAdLoaded
 Called when an ad is received.
