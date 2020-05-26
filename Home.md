@@ -32,11 +32,18 @@ admob.requestRewardedAd();
 
 ---
 ## Demo projects: ##
-- [Intel XDK](https://github.com/appfeel/admob-google-xdk)
-- [Cordova/PhoneGap CLI](https://github.com/appfeel/admob-google-demo)
-- [PhoneGap Build](https://github.com/appfeel/admob-phonegap-build-demo)
+- [Intel XDK](https://github.com/appfeel/admob%2Dgoogle%2Dxdk)
+- [Cordova/PhoneGap CLI](https://github.com/appfeel/admob%2Dgoogle%2Ddemo)
+- [PhoneGap Build](https://github.com/appfeel/admob-phonegap%2Dbuild%2Ddemo)
 
 ---
 You can support this project by sharing 2% Ad traffic (it's not mandatory: if you are unwilling to share, please fork and remove the donation code).
 
-Love the project? Wanna buy me a coffee (or a beer :D)? [Click here](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ELWJTK68B9A54&item_name=AppFeel+admob+for+cordova&item_number=com%2eadmob%2egoogle)
+Love the project? Wanna buy me a coffee (or a beer :D)? [Click here](https://www.paypal.com/cgi%2Dbin/webscr?cmd=_s%2Dxclick&hosted_button_id=ELWJTK68B9A54&item_name=AppFeel+admob+for+cordova&item_number=com%2eadmob%2egoogle)
+
+## Source code ##
+Check here the source code for the [cordova plugin](https://github.com/appfeel/admob-google-cordova), and the [capacitor plugin](https://github.com/appfeel/admob-capacitor).
+
+## Docs and Wiki ##
+<!--TODO: change https://api.control-live.bitgenoma.com/ for the real domain -->
+Check our plugin docs at [github wiki](https://github.com/appfeel/admob%2Dgoogle%2Dcordova/wiki) and [AdMobAds Plugin website](https://api.control%2Dlive.bitgenoma.com/).
