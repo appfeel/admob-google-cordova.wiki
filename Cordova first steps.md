@@ -1,0 +1,52 @@
+---
+title: Cordova-Phonegap first steps
+description: First steps
+url: /cordova-first-steps
+contributors:
+  - appfeel
+  - bitgenoma
+  - marcpascualsanchez
+  - miqmago
+---
+
+When working on a device, keep in mind the plugin will be available after the device is ready. Always wait for this event called 'deviceready'.
+The plugin can be always be found inside the window object.
+<!--CODE-TABS:["javascript","angular"]ID:"cordovafirststeps"-->
+<div class="code-sample" id="cordovafirststeps">
+    <h3 class="hidden">Javascript</h3>
+    <div class="code javascript hidden">
+
+```typescript
+document.addEventListener('deviceready', this.onDeviceReady, false);
+
+async function onDeviceReady() {
+    await admob.createBannerView({ bannerId: 'ca-app-pub-3940256099942544/6300978111' });
+}
+```
+</div>
+<h3 class="hidden">Angular</h3>
+<div class="code angular hidden">
+
+```typescript
+import { Component } from '@angular/core';
+import { Admob } from '@ionic-native/admob';
+
+@Component({
+    selector: 'app-home',
+    templateUrl: 'home.page.html',
+    styleUrls: ['home.page.scss'],
+})
+export class HomePage {
+    constructor(private admob: Admob) {
+        document.addEventListener('deviceready', this.onDeviceReady, false);
+    }
+
+    async onDeviceReady() {
+        await admob.createBannerView({ bannerId: 'ca-app-pub-3940256099942544/6300978111' });
+    }
+}
+```
+</div>
+</div>
+
+*"Angular" is referring to Angular2 version and up, for AngularJS (Angular1) see [this example](./Angular.js,%20Ionic%20apps)

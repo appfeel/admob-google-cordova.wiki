@@ -31,8 +31,8 @@ AdMobAds.setOptions(options);
 #### AdmobOptions
 A JSON object whith the following fields:
 
-* ***publisherId***: (Required) Your publisher id code from your AdMob account. [You can get it from AdMob](https://apps.admob.com/admob/signup). Set it to `"NONE"` (or whatever non blank) if you don't want to request AdMob ads.
-* **interstitialAdId**: (Optional) Your interstitial id code from your AdMob account. Defaults to `publisherId`.
+* ***bannerId***: (Required) Your publisher id code from your AdMob account. [You can get it from AdMob](https://apps.admob.com/admob/signup). Set it to `"NONE"` (or whatever non blank) if you don't want to request AdMob ads. In previous versions this was called 'publisherId', which is deprecated.
+* **interstitialAdId**: (Optional) Your interstitial id code from your AdMob account. Defaults to `bannerId`.
 * **tappxIdiOS**: (Optional) Your tappx id for iOS apps. **[You can get it from tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6)**. If Admob is configured, it is also used to backfill your lost inventory (when there are no Admob ads available).
 * **tappxIdAndroid**: (Optional) Your tappx id for Android apps. **[You can get it from tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6)**. If Admob is configured, it is also used to backfill your lost inventory (when there are no Admob ads available).
 * **tappxShare**: (Optional) If any of tappxId is present, it tells the percentage of traffic diverted to tappx. Defaults to 50% (0.5).
@@ -54,7 +54,7 @@ Available values are (see [Google Docs](https://developers.google.com/mobile%2Da
 *Example (those are also the default options, except tappxId's, which are empty by default):*
 ```typescript
 {
-	publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+	bannerId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
 	interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
 	tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
 	tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
@@ -76,14 +76,14 @@ Using either Cordova or Capacitor, you can optionally configure AdMob plugin wit
 
 ```typescript
 const bannerOptions = {
-	publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"
+	bannerId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"
 };
 
 admob.createBannerView();
 ```
 ```typescript
 const interstitialOptions = {
-	publisherId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+	bannerId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
 	interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
 	autoShowInterstitial: true
 };

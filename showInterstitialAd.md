@@ -69,7 +69,7 @@ function registerAdEvents() {
 
 function initAds() {
     if (admob) {
-        var adPublisherIds = {
+        var adIds = {
             ios : {
             banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
             interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
@@ -80,10 +80,10 @@ function initAds() {
         }
     };
 
-    var admobid = (/(android)/i.test(navigator.userAgent)) ? adPublisherIds.android : adPublisherIds.ios;
+    var admobid = (/(android)/i.test(navigator.userAgent)) ? adIds.android : adIds.ios;
 
     admob.setOptions({
-        publisherId:          admobid.banner,
+        bannerId:          admobid.banner,
         interstitialAdId:     admobid.interstitial,
         autoShowInterstitial: false
     });

@@ -22,7 +22,7 @@ constructor(private admob: Admob) { }
 
 // Admob options config
 const admobOptions: AdmobOptions = {
-    publisherId: 'XXX-XXXX-XXXX',
+    bannerId: 'XXX-XXXX-XXXX',
     interstitialAdId: 'XXX-XXXX-XXXX',
     rewardedAdId: 'XXX-XXXX-XXXX',
     isTesting: true,

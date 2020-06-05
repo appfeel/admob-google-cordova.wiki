@@ -8,13 +8,19 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
-Welcome to Google AdMob plugin. This plugin allows you to **monetize** your Capacitor, Cordova, Phonegap, Intel XDK or Ionic apps with AdMob ads, using latest Google AdMob SDK.
+Welcome to Google AdMob plugin. This plugin allows you to **monetize** your APPs.
 
+# Compatibility
+This plugin is compatible with either [Capacitor](./capacitor-first-steps), [Cordova & Phonegap](./cordova-first-steps) and [Intel XDK](https://github.com/appfeel/admob-google-xdk).
+It is available for Android, IOS and web apps, using the same methods in every platform.
+You can use it with plain Javascript, or along with frameworks like Angular, React, Stencil, Vue and any other you can name!
+
+# Easy to use
 With this plugin you can show AdMob ads as easy as:
 
 ```typescript
 admob.setOptions({
-    publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+    bannerId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
     interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
 });
 admob.createBannerView();
@@ -46,4 +52,4 @@ Check here the source code for the [cordova plugin](https://github.com/appfeel/a
 
 ## Docs and Wiki ##
 <!--TODO: change https://api.control-live.bitgenoma.com/ for the real domain -->
-Check our plugin docs at [github wiki](https://github.com/appfeel/admob%2Dgoogle%2Dcordova/wiki) and [AdMobAds Plugin website](https://api.control%2Dlive.bitgenoma.com/).
+Check our plugin docs at [github wiki](https://github.com/appfeel/admob%2Dgoogle%2Dcordova/wiki) and [AdMobAds plugin website](https://api.control%2Dlive.bitgenoma.com/).

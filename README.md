@@ -18,7 +18,7 @@ With this Cordova/Phonegap/XDK plugin you can show AdMob ads as easy as:
 
 ```js
 admob.setOptions({
-    publisherId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+    bannerId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
     interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
 });
 admob.createBannerView();
@@ -96,7 +96,7 @@ To use in [Phonegap Build](https://build.phonegap.com), place the following tag 
 
 To start showing ads, place the following code in your `onDeviceReady` callback. Replace corresponding id's with yours:
 
-*Note: ensure you have a proper [AdMob](https://apps.admob.com/admob/signup) and [tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6) accounts and get your publisher id's*.
+*Note: ensure you have a proper [AdMob](https://apps.admob.com/admob/signup) and [tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6) accounts and get your banner id's*.
 
 ```javascript
     
@@ -105,7 +105,7 @@ To start showing ads, place the following code in your `onDeviceReady` callback.
       
       // Set AdMobAds options:
       admob.setOptions({
-        publisherId:           "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
+        bannerId:           "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
         interstitialAdId:      "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
         autoShowBanner:        true,                                      // Optional
         autoShowRInterstitial: false,                                     // Optional

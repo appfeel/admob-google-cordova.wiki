@@ -1,14 +1,13 @@
 ---
-title: Setup
-description: Setup
-url: /setup
+title: Cordova - Phonegap Setup
+description: Cordova - Phonegap Setup
+url: /cordova-setup
 contributors:
   - appfeel
   - bitgenoma
   - marcpascualsanchez
   - miqmago
 ---
-## Cordova - Phonegap ##
 
 To install this plugin with [Cordova CLI (Command-line Interface)](http://cordova.apache.org/docs/en/edge/guide_cli_index.md.html#The%20Command%2Dline%20Interface), use one of the following command lines:
 
@@ -35,12 +34,4 @@ To use with [Ionic Framework](http://ionicframework.com/), use one of the follow
 ```sh
 ionic plugin add cordova-admob
 ionic plugin add https://github.com/appfeel/admob-google-cordova.git
-```
-
-## Capacitor ##
-
-To install this plugin with Capacitor follow the command lines:
-```sh
-npm install admob-capacitor
-ionic cap sync
 ```

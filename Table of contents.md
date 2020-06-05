@@ -16,7 +16,8 @@ In this wiki you can read about the following topics:
 
 * Getting Started
   * [Setup](./Setup)
-  * [First steps](./First%20steps)
+  * [Capacitor first steps](./Capacitor%20first%20steps)
+  * [Cordova-Phonegap first steps](./Cordova%20first%20steps)
   * [Tappx configuration](./Tappx-configuration)
   * [Complete example code](./Complete-example-code)
 * API

@@ -95,7 +95,7 @@ function registerAdEvents() {
 
 function initAds() {
     if (admob) {
-    var adPublisherIds = {
+    var adIds = {
         ios : {
             banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
             rewarded: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
@@ -106,10 +106,10 @@ function initAds() {
         }
     };
 
-    var admobid = (/(android)/i.test(navigator.userAgent)) ? adPublisherIds.android : adPublisherIds.ios;
+    var admobid = (/(android)/i.test(navigator.userAgent)) ? adIds.android : adIds.ios;
 
     admob.setOptions({
-        publisherId:      admobid.banner,
+        bannerId:      admobid.banner,
         rewardedId:       admobid.rewarded,
         autoShowRewarded: false,
     });
