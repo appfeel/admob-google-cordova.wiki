@@ -141,21 +141,21 @@ import { AdMobAds } from 'admob-capacitor';
 })
 export class HomePage implements OnInit {
 
-private adMobAdsPlugin: AdMobAdsPlugin | any;
-private device: any;
+    private adMobAdsPlugin: AdMobAdsPlugin | any;
 
-constructor(private platform: Platform) { }
+    constructor(private platform: Platform) { }
 
     async ngOnInit() {
-        this.isDevice = this.platform.is('ios') || this.platform.is('android');
-        if (this.isDevice) {
+        if (this.platform.is('ios') || this.platform.is('android')) {
+            // Running on a mobile device
             this.adMobAdsPlugin = Plugins.AdMobAds;
-            document.addEventListener('deviceready', async () => await this.showBanner(), false);
+            await this.platform.ready();
         } else {
+            // Running on a web browser
             registerWebPlugin(AdMobAds);
             this.adMobAdsPlugin = Plugins.AdMobAds;
-            await this.showBanner();
         }
+        await this.showBanner();
     }
 
     async showBanner() {

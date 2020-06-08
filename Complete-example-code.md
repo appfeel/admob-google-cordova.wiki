@@ -134,21 +134,18 @@ export class HomePage implements OnInit {
     ) { }
 
     async ngOnInit() {
+        await this.platform.ready();
+
+        // Select corresponding ads configuration depending on platform
         if (this.platform.is('ios')) {
-            this.isDevice = true;
             this.currentAdIds = adIds.ios;
         } else if (this.platform.is('android')) {
-            this.isDevice = true;
             this.currentAdIds = adIds.android;
         } else {
-            this.isDevice = false;
             this.currentAdIds = adIds.web;
         }
-        if (this.isDevice) {
-            document.addEventListener('deviceready', async () => await this.showBanner(), false);
-        } else {
-            await this.showBanner();
-        }
+
+        await this.showBanner();
     }
 
     async showBanner() {

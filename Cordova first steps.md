@@ -28,25 +28,25 @@ async function onDeviceReady() {
 <div class="code angular hidden">
 
 ```typescript
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'app-home',
+    selector: 'app-home-page',
     templateUrl: 'home.page.html',
     styleUrls: ['home.page.scss'],
 })
-export class HomePage {
-    constructor(private admob: Admob) {
-        document.addEventListener('deviceready', this.onDeviceReady, false);
-    }
+export class HomePage implements OnInit {
+    constructor(private admob: Admob, private platform: Platform) { }
 
-    async onDeviceReady() {
-        await admob.createBannerView({ bannerId: 'ca-app-pub-3940256099942544/6300978111' });
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
+        await this.admob.createBannerView({ bannerId: 'ca-app-pub-3940256099942544/6300978111' });
     }
 }
 ```
 </div>
 </div>
 
-*"Angular" is referring to Angular2 version and up, for AngularJS (Angular1) see [this example](./Angular.js,%20Ionic%20apps)
+*Angular* is referring to Angular2 version and up, for AngularJS (Angular1) see [this example](./Angular.js,%20Ionic%20apps)

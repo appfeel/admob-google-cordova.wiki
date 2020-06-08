@@ -35,19 +35,20 @@ document.addEventListener(window.admob.events.onAdLoaded, (ad) => {
 <div class="code angular hidden">
 
 ```typescript
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
+    styleUrls: ['home.page.scss'],
 })
-export class HomePage {
-    constructor(private admob: Admob) {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private admob: Admob, private platform: Platform) { }
 
-    onDeviceReady() {
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
         this.admob.onAdLoaded().subscribe((ad) => {
             if (ad.adType === this.admob.AD_TYPE.BANNER) {
                 this.admob.showBannerAd();
@@ -92,8 +93,8 @@ import { Plugins } from '@capacitor/core';
 const { AdMobAds } = Plugins;
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
 })
 export class HomePage {
     constructor() {
@@ -139,19 +140,20 @@ document.addEventListener(window.admob.events.onAdFailedToLoad, event => { });
 <div class="code angular hidden">
 
 ```typescript
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
+    styleUrls: ['home.page.scss'],
 })
-export class HomePage {
-    constructor(private admob: Admob) {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private admob: Admob, private platform: Platform) { }
 
-    onDeviceReady() {
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
         this.admob.onAdFailedToLoad().subscribe(() => { });
     }
 }
@@ -188,8 +190,8 @@ import { Plugins } from '@capacitor/core';
 const { AdMobAds } = Plugins;
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
 })
 export class HomePage {
     constructor() {
@@ -226,19 +228,20 @@ document.addEventListener(window.admob.events.onAdOpened, event => { });
 <div class="code angular hidden">
 
 ```typescript
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
+    styleUrls: ['home.page.scss'],
 })
-export class HomePage {
-    constructor(private admob: Admob) {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private admob: Admob, private platform: Platform) { }
 
-    onDeviceReady() {
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
         this.admob.onAdOpened().subscribe(() => { });
     }
 }
@@ -275,8 +278,8 @@ import { Plugins } from '@capacitor/core';
 const { AdMobAds } = Plugins;
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
 })
 export class HomePage {
     constructor() {
@@ -313,19 +316,20 @@ document.addEventListener(window.admob.events.onAdClosed, event => { });
 <div class="code angular hidden">
 
 ```typescript
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
+    styleUrls: ['home.page.scss'],
 })
-export class HomePage {
-    constructor(private admob: Admob) {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private admob: Admob, private platform: Platform) { }
 
-    onDeviceReady() {
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
         this.admob.onAdClosed().subscribe(() => { });
     }
 }
@@ -362,8 +366,8 @@ import { Plugins } from '@capacitor/core';
 const { AdMobAds } = Plugins;
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
 })
 export class HomePage {
     constructor() {
@@ -399,19 +403,20 @@ document.addEventListener(window.admob.events.onAdLeftApplication, event => { })
 <div class="code angular hidden">
 
 ```typescript
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
+    styleUrls: ['home.page.scss'],
 })
-export class HomePage {
-    constructor(private admob: Admob) {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private admob: Admob, private platform: Platform) { }
 
-    onDeviceReady() {
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
         this.admob.onAdLeftApplication().subscribe(() => { });
     }
 }
@@ -448,8 +453,8 @@ import { Plugins } from '@capacitor/core';
 const { AdMobAds } = Plugins;
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
 })
 export class HomePage {
     constructor() {
@@ -485,19 +490,20 @@ document.addEventListener(window.admob.events.onRewardedAd, event => { });
 <div class="code angular hidden">
 
 ```typescript
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
+    styleUrls: ['home.page.scss'],
 })
-export class HomePage {
-    constructor(private admob: Admob) {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private admob: Admob, private platform: Platform) { }
 
-    onDeviceReady() {
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
         this.admob.onRewardedAd().subscribe(() => { });
     }
 }
@@ -534,8 +540,8 @@ import { Plugins } from '@capacitor/core';
 const { AdMobAds } = Plugins;
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
 })
 export class HomePage {
     constructor() {
@@ -571,19 +577,20 @@ document.addEventListener(window.admob.events.onRewardedAdVideoStarted, event =>
 <div class="code angular hidden">
 
 ```typescript
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
+    styleUrls: ['home.page.scss'],
 })
-export class HomePage {
-    constructor(private admob: Admob) {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private admob: Admob, private platform: Platform) { }
 
-    onDeviceReady() {
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
         this.admob.onRewardedAdVideoStarted().subscribe(() => { });
     }
 }
@@ -620,8 +627,8 @@ import { Plugins } from '@capacitor/core';
 const { AdMobAds } = Plugins;
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
 })
 export class HomePage {
     constructor() {
@@ -657,19 +664,20 @@ document.addEventListener(window.admob.events.onRewardedAdVideoCompleted, event 
 <div class="code angular hidden">
 
 ```typescript
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
+    styleUrls: ['home.page.scss'],
 })
-export class HomePage {
-    constructor(private admob: Admob) {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private admob: Admob, private platform: Platform) { }
 
-    onDeviceReady() {
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
         this.admob.onRewardedAdVideoCompleted().subscribe(() => { });
     }
 }
@@ -706,8 +714,8 @@ import { Plugins } from '@capacitor/core';
 const { AdMobAds } = Plugins;
 
 @Component({
-    selector: 'page-home',
-    templateUrl: 'home.html',
+    selector: 'app-home-page',
+    templateUrl: 'home.page.html',
 })
 export class HomePage {
     constructor() {
