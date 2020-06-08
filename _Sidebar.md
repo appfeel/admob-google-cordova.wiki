@@ -1,10 +1,10 @@
 * Getting Started
     * [Home](./Home)
     * [Table of contents](./Table%20of%20contents)
-    * [Capacitor setup](./Capacitor%20setup)
-    * [Capacitor first steps](./Capacitor%20first%20steps)
     * [Cordova-Phonegap setup](./Cordova%20setup)
     * [Cordova-Phonegap first steps](./Cordova%20first%20steps)
+    * [Capacitor setup](./Capacitor%20setup)
+    * [Capacitor first steps](./Capacitor%20first%20steps)
     * [setOptions](./setOptions)
     * [Tappx configuration](./Tappx-configuration)
     * [Complete example code](./Complete-example-code)
