@@ -15,9 +15,10 @@ This wiki is the main source of documentation for **developers** working with (o
 In this wiki you can read about the following topics:
 
 * Getting Started
-  * [Setup](./Setup)
-  * [Capacitor first steps](./Capacitor%20first%20steps)
+  * [Cordova-Phonegap setup](./Cordova%20setup)
   * [Cordova-Phonegap first steps](./Cordova%20first%20steps)
+  * [Capacitor setup](./Capacitor%20setup)
+  * [Capacitor first steps](./Capacitor%20first%20steps)
   * [Tappx configuration](./Tappx-configuration)
   * [Complete example code](./Complete-example-code)
 * API
