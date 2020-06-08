@@ -11,9 +11,9 @@ contributors:
 Welcome to Google AdMob plugin. This plugin allows you to **monetize** your APPs.
 
 # Compatibility
-This plugin is compatible with either [Capacitor](./capacitor-first-steps), [Cordova & Phonegap](./cordova-first-steps) and [Intel XDK](https://github.com/appfeel/admob-google-xdk).
-It is available for Android, IOS and web apps, using the same methods in every platform.
-You can use it with plain Javascript, or along with frameworks like Angular, React, Stencil, Vue and any other you can name!
+This plugin is compatible with either [**Capacitor**](./capacitor-first-steps), [**Cordova & Phonegap**](./cordova-first-steps) and [**Intel XDK**](https://github.com/appfeel/admob%2Dgoogle%2Dxdk).
+It is available for **Android**, **IOS** and **web apps**, using the same methods in every platform.
+You can use it with plain Javascript, or along with frameworks like **Angular**, **React**, **Stencil**, **Vue** and any other you can name!
 
 # Easy to use
 With this plugin you can show AdMob ads as easy as:
