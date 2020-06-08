@@ -31,6 +31,7 @@
     * [Screenshots](./Screenshots)
     * [Testimonials](./Testimonials)
 * Other resources
+    * [Promise VS Callback](./Promise%20vs%20Callback)
     * [Contribution Log](./Change%20Log)
     * [Angular.js, Ionic apps](./Angular.js,%20Ionic%20apps)
     * [Contributing](./Contributing)

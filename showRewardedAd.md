@@ -14,11 +14,12 @@ If this method is called before [requestRewardedAd](./requestRewardedAd), failur
 This method must be called when `admob.events.onAdLoaded` event is raised. If there is no ad available it calls fail callback.
 
 ```typescript
-admob.showRewardedAd(success, fail);
+try {
+    await admob.showRewardedAd();
+} catch (err) {
+    console.log('Error showing/hiding rewarded ad:', err);
+}
 ```
-
-* success: success callback.
-* failure: failure callback.
 
 ----
 **Note:** Rewardeds may be shown even if the android app is in background. For this reason it is recommended to stop rewarded ads and reload them when `onPause` and `onResume` events are detected.
@@ -28,10 +29,14 @@ This is an example on how to show rewarded ads every 2 minutes preventing to sho
 ```typescript
 var isAppForeground = true;
 
-function onAdLoaded(e) {
+async function onAdLoaded(e) {
     if (isAppForeground) {
         if (e.adType === admob.AD_TYPE.REWARDED) {
-            admob.showRewardedAd();
+            try {
+                await admob.showRewardedAd();
+            } catch (err) {
+                console.log('Error showing/hiding rewarded ad:', err);
+            }
         }
     }
 }
@@ -67,9 +72,13 @@ function onAdClosed(e) {
     }
 }
 
-function onPause() {
+async function onPause() {
     if (isAppForeground) {
-        admob.destroyBannerView();
+        try {
+            await admob.destroyBannerView();
+        } catch (err) {
+            console.log('Error destroying banner:', err);
+        }
         isAppForeground = false;
     }
 }
@@ -93,40 +102,47 @@ function registerAdEvents() {
     document.addEventListener("resume", onResume, false);
 }
 
-function initAds() {
+async function initAds() {
     if (admob) {
-    var adIds = {
-        ios : {
-            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-            rewarded: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
-        },
-        android : {
-            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-            rewarded: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+        var adIds = {
+            ios : {
+                banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+                rewarded: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+            },
+            android : {
+                banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+                rewarded: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+            }
+        };
+
+        var admobid = (/(android)/i.test(navigator.userAgent)) ? adIds.android : adIds.ios;
+
+        try {
+            await admob.setOptions({
+                bannerId:      admobid.banner,
+                rewardedId:       admobid.rewarded,
+                autoShowRewarded: false,
+            });
+        } catch (err) {
+            console.log('Error setting options:', err);
         }
-    };
 
-    var admobid = (/(android)/i.test(navigator.userAgent)) ? adIds.android : adIds.ios;
-
-    admob.setOptions({
-        bannerId:      admobid.banner,
-        rewardedId:       admobid.rewarded,
-        autoShowRewarded: false,
-    });
-
-    registerAdEvents();
-
+        registerAdEvents();
     } else {
         alert('AdMobAds plugin not ready');
     }
 }
 
-function onDeviceReady() {
-  document.removeEventListener('deviceready', onDeviceReady, false);
-  initAds();
+async function onDeviceReady() {
+    document.removeEventListener('deviceready', onDeviceReady, false);
+    await initAds();
 
   // request a rewarded ad
-  admob.requestRewardedAd();
+    try {
+        await admob.requestRewardedAd();
+    } catch (err) {
+        console.log('Error destroying banner:', err);
+    }
 }
 
 document.addEventListener("deviceready", onDeviceReady, false);

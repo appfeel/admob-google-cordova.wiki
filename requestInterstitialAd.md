@@ -15,9 +15,11 @@ Request an interstitial ad.
 If you already called `admob.requestInterstitialAd()` but the interstitial has never been shown, the following calls to `admob.requestInterstitialAd()` will result in the ad being inmediately available (the one that was obtained in the first call).
 
 ```typescript
-admob.requestInterstitialAd(options, success, fail);
+try {
+    await admob.requestInterstitialAd(options);
+} catch (err) {
+    console.log('Error requesting interstitial ad:', err);
+}
 ```
 
 * options: setup options (see [options](./setOptions#admoboptions)).
-* success: success callback.
-* failure: failure callback.

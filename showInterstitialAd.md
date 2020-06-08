@@ -14,11 +14,13 @@ If this method is called before [requestInterstitialAd](./requestInterstitialAd)
 This method must be called when `admob.events.onAdLoaded` event is raised. If there is no ad available it calls fail callback.
 
 ```typescript
-admob.showInterstitialAd(success, fail);
+try {
+    await admob.showInterstitialAd();
+} catch (err) {
+    console.log('Error showing/hiding interstitial ad:', err);
+}
 ```
 
-* success: success callback.
-* failure: failure callback.
 
 ----
 **Note:** Interstitials may be shown even if the android app is in background. For this reason it is recommended to stop interstitials and reload them when `onPause` and `onResume` events are detected.
@@ -30,9 +32,14 @@ var isAppForeground = true;
 
 function onAdLoaded(e) {
     if (isAppForeground) {
-    if (e.adType === admob.AD_TYPE.INTERSTITIAL) {
-        admob.showInterstitialAd();
-    }
+        if (e.adType === admob.AD_TYPE.INTERSTITIAL) {
+            admob.showInterstitialAd();
+            try {
+                await admob.showInterstitialAd();
+            } catch (err) {
+                console.log('Error showing/hiding interstitial ad:', err);
+            }
+        }
     }
 }
 
@@ -44,9 +51,13 @@ function onAdClosed(e) {
     }
 }
 
-function onPause() {
+async function onPause() {
     if (isAppForeground) {
-        admob.destroyBannerView();
+        try {
+            await admob.destroyBannerView();
+        } catch (err) {
+            console.log('Error destroying banner view:', err);
+        }
         isAppForeground = false;
     }
 }
@@ -67,40 +78,43 @@ function registerAdEvents() {
     document.addEventListener("resume", onResume, false);
 }
 
-function initAds() {
+async function initAds() {
     if (admob) {
         var adIds = {
             ios : {
-            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-            interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
+                banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+                interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
             },
             android : {
-            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-            interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
-        }
-    };
+                banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+                interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
+            }
+        };
 
-    var admobid = (/(android)/i.test(navigator.userAgent)) ? adIds.android : adIds.ios;
+        var admobid = (/(android)/i.test(navigator.userAgent)) ? adIds.android : adIds.ios;
 
-    admob.setOptions({
-        bannerId:          admobid.banner,
-        interstitialAdId:     admobid.interstitial,
-        autoShowInterstitial: false
-    });
+        await admob.setOptions({
+            bannerId:          admobid.banner,
+            interstitialAdId:     admobid.interstitial,
+            autoShowInterstitial: false
+        });
 
-    registerAdEvents();
-
+        registerAdEvents();
     } else {
         alert('AdMobAds plugin not ready');
     }
 }
 
-function onDeviceReady() {
+async function onDeviceReady() {
     document.removeEventListener('deviceready', onDeviceReady, false);
-    initAds();
+    await initAds();
 
     // request an interstitial
-    admob.requestInterstitialAd();
+    try {
+        await admob.requestInterstitialAd();
+    } catch (err) {
+        console.log('Error requesting interstitial ad:', err);
+    }
 }
 
 document.addEventListener("deviceready", onDeviceReady, false);
