@@ -17,7 +17,6 @@ To use the plugin see the implementations:
 
 ```typescript
 import { Plugins } from '@capacitor/core';
-import { AdMobAds } from 'admob-capacitor';
 
 const { AdMobAds } = Plugins;
 
