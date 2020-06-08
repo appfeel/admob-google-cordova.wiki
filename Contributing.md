@@ -18,4 +18,4 @@ You can use this cordova plugin for free. You can contribute to this project in 
 
 You can also support this project by sharing 2% Ad traffic (it's not mandatory: if you are unwilling to share, please fork and remove the donation code).
 
-Love the project? Wanna buy me a coffee (or a beer :D)? [Click here](https://www.paypal.com/cgi%2Dbin/webscr?cmd=_s-xclick&hosted_button_id=ELWJTK68B9A54&item_name=AppFeel+admob+for+cordova&item_number=com%2eadmob%2egoogle)
+Love the project? Wanna buy me a coffee (or a beer :D)? [Click here](https://www.paypal.com/cgi%2Dbin/webscr?cmd=_s%2Dxclick&hosted_button_id=ELWJTK68B9A54&item_name=AppFeel+admob+for+cordova&item_number=com%2eadmob%2egoogle)

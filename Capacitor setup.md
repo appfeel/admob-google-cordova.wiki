@@ -13,12 +13,17 @@ contributors:
 To install the plugin with Capacitor follow the next command lines:
 ```sh
 npm install admob-capacitor
+```
+
+*Note that depending on how you installed capacitor, you will access it by using one of the following commands:
+```
+npx cap sync
 ionic cap sync
 ```
 
 # Android
 ## Register to Capacitor
-Register plugin to your capacitor APP by editing your MainAcitivity.java (at path yourProject/android/app/src/main/java) to look like the following ([see official docs](https://capacitor.ionicframework.com/docs/plugins/android#export-to-capacitor)):
+Register plugin to your capacitor APP by editing your MainAcitivity.java (at path yourProject/android/app/src/main/java) to look like the following ([see official docs](https://capacitor.ionicframework.com/docs/plugins/android#export%2Dto%2Dcapacitor)):
 ```java
 package io.ionic.starter;
 import app.xplatform.capacitor.plugins.AdMob;
@@ -41,7 +46,7 @@ public class MainActivity extends BridgeActivity {
 ```
 
 ## Google AdMob configuration
-Add your application id from AdMob in your AndroidManifest.xml (at path yourApp/android/app/src) inside the manifest tag ([see official docs](https://developers.google.com/admob/android/quick-start#update_your_androidmanifestxml)):
+Add your application id from AdMob in your AndroidManifest.xml (at path yourApp/android/app/src) inside the manifest tag ([see official docs](https://developers.google.com/admob/android/quick%2Dstart#update_your_androidmanifestxml)):
 ```xml
 <meta-data
     android:name="com.google.android.gms.ads.APPLICATION_ID"
@@ -79,7 +84,7 @@ Therefore AndroidManifest.xml should look more or less like this:
 # IOS
 ## Update your Info.plist
 In your app's Info.plist file, add a GADApplicationIdentifier key with a string value of your AdMob app ID (identified in the AdMob UI)
-([see the official docs](https://developers.google.com/admob/ios/quick-start)):
+([see the official docs](https://developers.google.com/admob/ios/quick%2Dstart)):
 ```xml
 <key>GADApplicationIdentifier</key>
 <string>ca-app-pub-3940256099942544~1458002511</string>
