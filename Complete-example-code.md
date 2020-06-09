@@ -8,9 +8,10 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
-Note that in case we are working on a device platform (Android, IOS...) admob ads are configured inside `onDeviceReady()`. This is because only after device ready the AdMob Cordova plugin will be working.
 
-# Cordova #
+# Example code
+## Cordova
+Note that in case we are working on a device platform (Android, IOS...) admob ads are configured inside `onDeviceReady()`. This is because only after device ready the AdMob Cordova plugin will be working.
 <!--CODE-TABS:["javascript","angular"]ID:"cordovacompleteexamplecode"-->
 <div class="code-sample" id="cordovacompleteexamplecode">
     <h3 class="hidden">Javascript</h3>
@@ -95,6 +96,7 @@ if (isDevice) {
 }
 ```
 </div>
+
 <h3 class="hidden">Angular</h3>
 <div class="code angular hidden">
 
@@ -111,7 +113,6 @@ import { Admob } from '@ionic-native/admob';
 export class HomePage implements OnInit {
 
     private adMobAdsPlugin: AdMobAdsPlugin | any;
-    private device: any;
     private currentAdIds: any;
     private adIds = {
         ios: {
@@ -164,7 +165,7 @@ export class HomePage implements OnInit {
 </div>
 </div>
 
-# Capacitor
+## Capacitor
 <!--CODE-TABS:["javascript","angular"]ID:"capacitorcompleteexamplecode"-->
 <div class="code-sample" id="capacitorcompleteexamplecode">
     <h3 class="hidden">Javascript</h3>
@@ -177,17 +178,17 @@ import { AdMobAds } from 'admob-capacitor';
 var admob;
 var isDevice = true;
 var adIds = {
-    ios : {
-        banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-        interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+    ios: {
+        banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+        interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
     },
-    android : {
-        banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-        interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+    android: {
+        banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+        interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
     },
-    web : {
-        banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-        interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+    web: {
+        banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+        interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
     }
 };
 
@@ -205,11 +206,11 @@ function setIsDevice() {
 
 function initAds() {
     admob.setOptions({
-        bannerId:      admobid.banner,
+        bannerId: admobid.banner,
         interstitialAdId: admobid.interstitial,
-        tappxIdiOS:       "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
-        tappxIdAndroid:   "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
-        tappxShare:       0.5
+        tappxIdiOS: "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
+        tappxIdAndroid: "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
+        tappxShare: 0.5,
     });
     registerAdEvents();
 }
@@ -264,20 +265,20 @@ import { AdMobAdsPlugin, AdMobAds } from 'admob-capacitor';
 export class HomePage implements OnInit {
 
     private adMobAdsPlugin: AdMobAdsPlugin | any;
-    private device: any;
+    private isDevice: any;
     private currentAdIds: any;
     private adIds = {
         ios: {
-            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-            interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+            banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+            interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
         },
         android: {
-            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-            interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+            banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+            interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
         },
         web: {
-            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-            interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+            banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+            interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
         }
     };
 

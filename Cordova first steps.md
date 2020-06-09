@@ -9,6 +9,7 @@ contributors:
   - miqmago
 ---
 
+# First steps
 When working on a device, keep in mind the plugin will be available after the device is ready. Always wait for this event called 'deviceready'.
 The plugin can be always be found inside the window object.
 <!--CODE-TABS:["javascript","angular"]ID:"cordovafirststeps"-->

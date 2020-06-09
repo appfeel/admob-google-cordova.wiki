@@ -8,6 +8,7 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
+# showRewardedAd()
 Show a rewarded ad.  
 
 If this method is called before [requestRewardedAd](./requestRewardedAd), failure callback will be called.
@@ -22,7 +23,7 @@ try {
 ```
 
 ----
-**Note:** Rewardeds may be shown even if the android app is in background. For this reason it is recommended to stop rewarded ads and reload them when `onPause` and `onResume` events are detected.
+**Note:** Rewarded ads may be shown even if the android app is in background. For this reason it is recommended to stop rewarded ads and reload them when `onPause` and `onResume` events are detected.
 This is an example on how to show rewarded ads every 2 minutes preventing to show them when the app is in background:
 
 

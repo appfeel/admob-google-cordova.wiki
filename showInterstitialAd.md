@@ -8,6 +8,7 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
+# showInterstitialAd()
 Show an interstitial ad.  
 
 If this method is called before [requestInterstitialAd](./requestInterstitialAd), failure callback will be called.
@@ -30,7 +31,7 @@ This is an example on how to show interstitials every 2 minutes preventing to sh
 ```typescript
 var isAppForeground = true;
 
-function onAdLoaded(e) {
+async function onAdLoaded(e) {
     if (isAppForeground) {
         if (e.adType === admob.AD_TYPE.INTERSTITIAL) {
             admob.showInterstitialAd();

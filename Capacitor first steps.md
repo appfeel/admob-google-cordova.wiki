@@ -9,6 +9,7 @@ contributors:
   - miqmago
 ---
 
+# First steps
 To use the plugin see the implementations:
 <!--CODE-TABS:["javascript","angular"]ID:"capacitorfirststeps"-->
 <div class="code-sample" id="capacitorfirststeps">

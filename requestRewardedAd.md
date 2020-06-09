@@ -8,6 +8,7 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
+# requestRewardedAd()
 Request a rewarded ad. 
  
 *Note:* If `options.autoRewarded` is set to true (default), the ad will automatically be displayed. Otherwise you need to call `showRewardedAd()` when `admob.events.onAdLoaded` event is raised.

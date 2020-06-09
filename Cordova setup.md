@@ -9,6 +9,8 @@ contributors:
   - miqmago
 ---
 
+# Setup
+## Install
 To install this plugin with [Cordova CLI (Command-line Interface)](http://cordova.apache.org/docs/en/edge/guide_cli_index.md.html#The%20Command%2Dline%20Interface), use one of the following command lines:
 
 ```sh
@@ -21,12 +23,14 @@ If you are using the Phonegap CLI, you should use one of the following command l
 phonegap local plugin add cordova-admob
 ```
 
+## Phonegap puild
 To use in [Phonegap Build](https://build.phonegap.com), place the following tag in your `config.xml` file:
 
 ```xml
 <gap:plugin name="phonegap-admob" source="npm"/>
 ```
 
+## Ionic
 To use with [Ionic Framework](http://ionicframework.com/), use one of the following command lines:
 
 ```sh

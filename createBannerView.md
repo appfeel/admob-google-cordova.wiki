@@ -8,6 +8,7 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
+# createBannerView()
 Creates a new banner view. Call this method in order to be able to start create a banner. Returns a promise.
 
 ```typescript

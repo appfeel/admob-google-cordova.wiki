@@ -8,6 +8,7 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
+# Tappx configuration
 Optionally, this plugin allows you to make requests to Tappx ads.
 
 [Tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6) is a **FREE** ad exchange community that enables you to exchange ads between community apps. With this plugin it's possible to configure how much traffic is diverted to Tappx.

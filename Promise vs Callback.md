@@ -8,6 +8,7 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
+# Promise vs Callback
 All methods in this plugin return promises, both for **Capacitor** and **Cordova** versions, which are resolved when the plugin has done the asked action. However, **Cordova** also allows passing callback functions as parameters, which will be called after the plugin has done that same asked action.
 <br>
 <br>
