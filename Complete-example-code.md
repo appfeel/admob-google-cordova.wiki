@@ -21,17 +21,17 @@ Note that in case we are working on a device platform (Android, IOS...) admob ad
 var admob = window.admob;
 var isDevice = true;
 var adIds = {
-    ios : {
-        banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-        interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+    ios: {
+        banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+        interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
     },
-    android : {
-        banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-        interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+    android: {
+        banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+        interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
     },
-    web : {
-        banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-        interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+    web: {
+        banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+        interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
     }
 };
 
@@ -116,16 +116,16 @@ export class HomePage implements OnInit {
     private currentAdIds: any;
     private adIds = {
         ios: {
-            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-            interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+            banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+            interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
         },
         android: {
-            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-            interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+            banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+            interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
         },
         web: {
-            banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-            interstitial : "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+            banner: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+            interstitial: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
         }
     };
 
