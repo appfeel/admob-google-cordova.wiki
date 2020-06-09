@@ -1,6 +1,6 @@
 ---
-title: Cordova - Phonegap Setup
-description: Cordova - Phonegap Setup
+title: Capacitor Setup
+description: Capacitor Setup
 url: /capacitor-setup
 contributors:
   - appfeel
@@ -9,43 +9,45 @@ contributors:
   - miqmago
 ---
 
-# Install
+# Setup
+## Install
 To install the plugin with Capacitor follow the next command lines:
 ```sh
 npm install admob-capacitor
 ```
 
 *Note that depending on how you installed capacitor, you will access it by using one of the following commands:
-```
+```sh
 npx cap sync
 ionic cap sync
 ```
 
-# Android
-## Register to Capacitor
+## Android
+### Register to Capacitor
 Register plugin to your capacitor APP by editing your MainAcitivity.java (at path yourProject/android/app/src/main/java) to look like the following ([see official docs](https://capacitor.ionicframework.com/docs/plugins/android#export%2Dto%2Dcapacitor)):
 ```java
-package io.ionic.starter;
-import app.xplatform.capacitor.plugins.AdMob;
+package io.ionic.starter; // Mantain your own package here
+
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.Plugin;
 import java.util.ArrayList;
+import com.appfeel.ionic.plugin.capacitor.admob.AdMobAds;
 
 public class MainActivity extends BridgeActivity {
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+  @Override
+  public void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
 
-        // Initializes the Bridge
-        this.init(savedInstanceState, new ArrayList<Class<? extends Plugin>>() {{
-            add(AdMob.class);  // Add AdMob as a Capacitor Plugin
-        }});
-    }
+// Initializes the Bridge
+    this.init(savedInstanceState, new ArrayList<Class<? extends Plugin>>() {{
+      add(AdMobAds.class); // Add AdMobAds as a Capacitor Plugin
+    }});
+  }
 }
 ```
 
-## Google AdMob configuration
+### Google AdMob configuration
 Add your application id from AdMob in your AndroidManifest.xml (at path yourApp/android/app/src) inside the manifest tag ([see official docs](https://developers.google.com/admob/android/quick%2Dstart#update_your_androidmanifestxml)):
 ```xml
 <meta-data
@@ -81,8 +83,8 @@ Therefore AndroidManifest.xml should look more or less like this:
 </application>
 ```
 
-# IOS
-## Update your Info.plist
+## IOS
+### Update your Info.plist
 In your app's Info.plist file, add a GADApplicationIdentifier key with a string value of your AdMob app ID (identified in the AdMob UI)
 ([see the official docs](https://developers.google.com/admob/ios/quick%2Dstart)):
 ```xml
