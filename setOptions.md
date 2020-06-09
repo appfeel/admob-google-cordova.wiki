@@ -8,19 +8,17 @@ contributors:
   - marcpascualsanchez
   - miqmago
 ---
-link to [options](#admoboptions)
-This function requires an AdmobOptions object as a first parameter and returns a promise.
+# Ads Configuration
+This function requires an `AdmobOptions` object as a first parameter and returns a promise.
 
 ## Cordova ##
 Set the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
 
 ```typescript
-admob.setOptions(options, success, fail);
+admob.setOptions(options);
 ```
 
 * options: setup options (see [options](#admoboptions)).
-* success: success callback.
-* failure: failure callback.
 
 ## Capacitor ## 
 
@@ -28,7 +26,7 @@ admob.setOptions(options, success, fail);
 AdMobAds.setOptions(options);
 ```
 
-#### AdmobOptions
+### AdmobOptions
 A JSON object whith the following fields:
 
 * ***bannerId***: (Required) Your publisher id code from your AdMob account. [You can get it from AdMob](https://apps.admob.com/admob/signup). Set it to `"NONE"` (or whatever non blank) if you don't want to request AdMob ads. In previous versions this was called 'publisherId', which is deprecated.
@@ -54,7 +52,7 @@ Available values are (see [Google Docs](https://developers.google.com/mobile%2Da
 *Example (those are also the default options, except tappxId's, which are empty by default):*
 ```typescript
 {
-	bannerId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+	bannerId:			  "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
 	interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
 	tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
 	tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
@@ -76,15 +74,15 @@ Using either Cordova or Capacitor, you can optionally configure AdMob plugin wit
 
 ```typescript
 const bannerOptions = {
-	bannerId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"
+	bannerId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"
 };
 
 admob.createBannerView();
 ```
 ```typescript
 const interstitialOptions = {
-	bannerId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-	interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+	bannerId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+	interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
 	autoShowInterstitial: true
 };
 
