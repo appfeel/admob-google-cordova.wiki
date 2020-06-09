@@ -92,7 +92,7 @@ In your app's Info.plist file, add a GADApplicationIdentifier key with a string 
 <string>ca-app-pub-3940256099942544~1458002511</string>
 ```
 
-# Web
+## Web
 If you are willing to use this plugin in browser using Capacitor, make sure you register the plugin as a web plugin using '**registerWebPlugin()**'.
 Note that working on web, the '**deviceready**' event will not fire, therefore the functionality can be used from the beginning.
 
