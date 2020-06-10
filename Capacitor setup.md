@@ -10,6 +10,9 @@ contributors:
 ---
 
 # Setup
+## Requirements
+Before following the setup make sure you have (Capacitor)[https://capacitor.ionicframework.com/] in your project and you have added the corresponding platform (check the (official docs)[https://capacitor.ionicframework.com/docs/getting%2Dstarted]).
+
 ## Install
 To install the plugin with Capacitor follow the next command lines:
 ```sh
