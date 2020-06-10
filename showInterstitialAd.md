@@ -95,7 +95,7 @@ async function initAds() {
         var admobid = (/(android)/i.test(navigator.userAgent)) ? adIds.android : adIds.ios;
 
         await admob.setOptions({
-            bannerId:          admobid.banner,
+            bannerAdId:          admobid.banner,
             interstitialAdId:     admobid.interstitial,
             autoShowInterstitial: false
         });

@@ -22,7 +22,7 @@ function onDeviceReady() {
 
     // Set AdMobAds options:
     admob.setOptions({
-        bannerId:          "YOUR_ADMOB_BANNER_ID",      // Required
+        bannerAdId:          "YOUR_ADMOB_BANNER_ID",      // Required
         interstitialAdId:     "YOUR_ADMOB_INTERSTITIAL_ID",   // Optional
         tappxIdiOS:           "YOUR_TAPPX_IOS_ID",            // Optional
         tappxIdAndroid:       "YOUR_TAPPX_ANDROID_ID",        // Optional

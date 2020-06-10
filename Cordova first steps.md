@@ -21,7 +21,7 @@ The plugin can be always be found inside the window object.
 document.addEventListener('deviceready', this.onDeviceReady, false);
 
 async function onDeviceReady() {
-    await admob.createBannerView({ bannerId: 'ca-app-pub-3940256099942544/6300978111' });
+    await admob.createBannerView({ bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
 }
 ```
 </div>
@@ -43,7 +43,7 @@ export class HomePage implements OnInit {
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        await this.admob.createBannerView({ bannerId: 'ca-app-pub-3940256099942544/6300978111' });
+        await this.admob.createBannerView({ bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
     }
 }
 ```

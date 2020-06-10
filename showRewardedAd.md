@@ -107,11 +107,11 @@ async function initAds() {
     if (admob) {
         var adIds = {
             ios : {
-                banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+                bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
                 rewarded: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
             },
             android : {
-                banner : "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+                bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
                 rewarded: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
             }
         };
@@ -120,7 +120,7 @@ async function initAds() {
 
         try {
             await admob.setOptions({
-                bannerId:      admobid.banner,
+                bannerAdId:      admobid.bannerAdId,
                 rewardedId:       admobid.rewarded,
                 autoShowRewarded: false,
             });
