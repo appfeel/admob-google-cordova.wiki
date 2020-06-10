@@ -74,7 +74,7 @@ $ cordova plugin add cordova-admob
 
 
 ---
-## Demo projects: ##
+## Demo projects ##
 - [Intel XDK](https://github.com/appfeel/admob-google-xdk)
 - [Cordova/PhoneGap CLI](https://github.com/appfeel/admob-google-demo)
 - [PhoneGap Build](https://github.com/appfeel/admob-phonegap-build-demo)

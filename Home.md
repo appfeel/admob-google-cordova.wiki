@@ -24,16 +24,6 @@ You can use it with plain Javascript, or along with frameworks like **Angular**,
 ## Easy to use
 With this plugin you can show AdMob ads as easy as:
 
-```typescript
-admob.setOptions({
-    bannerId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-    interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII"
-});
-admob.createBannerView();
-admob.requestInterstitialAd();
-admob.requestRewardedAd();
-```
-
 ![Integrate cordova admob plugin](https://github.com/appfeel/admob-google-cordova/wiki/demo/integrate-admob-cordova.gif)
 
 ---
@@ -43,7 +33,7 @@ admob.requestRewardedAd();
 * **Android**: using latest Google Play Service for Android (via gradle)
 
 ---
-## Demo projects:
+## Demo projects
 - [Intel XDK](https://github.com/appfeel/admob%2Dgoogle%2Dxdk)
 - [Cordova/PhoneGap CLI](https://github.com/appfeel/admob%2Dgoogle%2Ddemo)
 - [PhoneGap Build](https://github.com/appfeel/admob-phonegap%2Dbuild%2Ddemo)

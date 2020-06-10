@@ -26,7 +26,7 @@ admob.setOptions(options);
 AdMobAds.setOptions(options);
 ```
 
-### AdmobOptions
+## Options object
 A JSON object whith the following fields:
 
 * ***bannerId***: (Required) Your publisher id code from your AdMob account. [You can get it from AdMob](https://apps.admob.com/admob/signup). Set it to `"NONE"` (or whatever non blank) if you don't want to request AdMob ads. In previous versions this was called 'publisherId', which is deprecated.
