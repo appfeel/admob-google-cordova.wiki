@@ -28,6 +28,7 @@ Called when an ad is received.
 ```typescript
 document.addEventListener(window.admob.events.onAdLoaded, async (ad) => {
     if (ad.adType === window.admob.AD_TYPE.BANNER) {
+        await window.admob.createBannerView( { bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
         await window.admob.showBannerAd();
     }
 });
@@ -42,7 +43,7 @@ import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'app-home-page',
+    selector: 'app-home',
     templateUrl: 'home.page.html',
     styleUrls: ['home.page.scss'],
 })
@@ -51,6 +52,7 @@ export class HomePage implements OnInit {
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
+        await this.admob.createBannerView( { bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
         this.admob.onAdLoaded().subscribe((ad) => {
             if (ad.adType === this.admob.AD_TYPE.BANNER) {
                 await this.admob.showBannerAd();
@@ -63,24 +65,37 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["javascript","angular"]ID:"capacitoronadloaded"-->
+<!--CODE-TABS:["stencil","angular"]ID:"capacitoronadloaded"-->
 <div class="code-sample" id="capacitoronadloaded">
-    <h4 class="hidden">Javascript</h4>
-    <div class="code javascript hidden">
+<h4 class="hidden">Stencil</h4>
+<div class="code stencil hidden">
 
 ```typescript
+import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin } from 'admob-capacitor';
 
-const { AdMobAds } = Plugins;
+@Component({
+    tag: 'app-home',
+    styleUrl: 'app-home.css',
+    shadow: false,
+})
+export class HomePage {
 
-document.addEventListener('deviceready', this.onDeviceReady(), false);
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
-function onDeviceReady() { 
-    AdMobAds.addListener('onAdLoaded', async (ad) => {
-        if (ad.adType === AdMobAds.AD_TYPE.BANNER) {
-            await AdMobAds.showBannerAd();
-        }
-    });
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        await this.adMobAdsPlugin.createBannerView({
+            bannerAdId: 'ca-app-pub-3940256099942544/6300978111',
+            autoShowBanner: false,
+        });
+        this.adMobAdsPlugin.addListener('onAdLoaded', async (ad) => {
+            if (ad.adType === 'banner') {
+                await this.adMobAdsPlugin.showBannerAd();
+            }
+        });
+    }
 }
 ```
 </div>
@@ -88,22 +103,25 @@ function onDeviceReady() {
 <div class="code angular hidden">
 
 ```typescript
-import { Admob } from '@ionic-native/admob';
 import { Component } from '@angular/core';
 import { Plugins } from '@capacitor/core';
 
 const { AdMobAds } = Plugins;
 
 @Component({
-    selector: 'app-home-page',
+    selector: 'app-home',
     templateUrl: 'home.page.html',
 })
 export class HomePage implements OnInit {
     constructor() { }
 
     async ngOnInit(): Promise<void> {
+        await AdMobAds.createBannerView({
+            bannerAdId: 'ca-app-pub-3940256099942544/6300978111',
+            autoShowBanner: false,
+        });
         AdMobAds.addListener('onAdLoaded', async (ad) => {
-            if (ad.adType === AdMobAds.AD_TYPE.BANNER) {
+            if (ad.adType === 'banner') {
                 await AdMobAds.showBannerAd();
             }
         });
@@ -133,7 +151,7 @@ Called when an ad request failed.
     <div class="code javascript hidden">
 
 ```typescript
-document.addEventListener(window.admob.events.onAdFailedToLoad, event => { });
+document.addEventListener(window.admob.events.onAdFailedToLoad, ad => { });
 ```
 </div>
 <h4 class="hidden">Angular</h4>
@@ -162,20 +180,29 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["javascript","angular"]ID:"capacitoronadfailedtoload"-->
+<!--CODE-TABS:["stencil","angular"]ID:"capacitoronadfailedtoload"-->
 <div class="code-sample" id="capacitoronadfailedtoload">
-<h4 class="hidden">Javascript</h4>
-  <div class="code javascript hidden">
+<h4 class="hidden">Stencil</h4>
+<div class="code stencil hidden">
 
 ```typescript
+import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin } from 'admob-capacitor';
 
-const { AdMobAds } = Plugins;
+@Component({
+    tag: 'app-home',
+    styleUrl: 'app-home.css',
+    shadow: false,
+})
+export class HomePage {
 
-document.addEventListener('deviceready', this.onDeviceReady(), false);
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
-function onDeviceReady() { 
-    AdMobAds.addListener('onAdFailedToLoad', event => { });
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onAdFailedToLoad', ad => {});
+    }
 }
 ```
 </div>
@@ -198,7 +225,7 @@ export class HomePage implements OnInit {
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        AdMobAds.addListener('onAdFailedToLoad', event => {});
+        AdMobAds.addListener('onAdFailedToLoad', ad => {});
     }
 }
 ```
@@ -220,7 +247,7 @@ Please note that `onPause` event is raised when an interstitial is shown.
     <div class="code javascript hidden">
 
 ```typescript
-document.addEventListener(window.admob.events.onAdOpened, event => { });
+document.addEventListener(window.admob.events.onAdOpened, ad => { });
 ```
 </div>
 <h4 class="hidden">Angular</h4>
@@ -249,20 +276,29 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["javascript","angular"]ID:"capacitoronadopened"-->
+<!--CODE-TABS:["stencil","angular"]ID:"capacitoronadopened"-->
 <div class="code-sample" id="capacitoronadopened">
-<h4 class="hidden">Javascript</h4>
-  <div class="code javascript hidden">
+<h4 class="hidden">Stencil</h4>
+<div class="code stencil hidden">
 
 ```typescript
+import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin } from 'admob-capacitor';
 
-const { AdMobAds } = Plugins;
+@Component({
+    tag: 'app-home',
+    styleUrl: 'app-home.css',
+    shadow: false,
+})
+export class HomePage {
 
-document.addEventListener('deviceready', this.onDeviceReady(), false);
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
-function onDeviceReady() { 
-    AdMobAds.addListener('onAdOpened', event => { });
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onAdOpened', ad => {});
+    }
 }
 ```
 </div>
@@ -280,13 +316,12 @@ const { AdMobAds } = Plugins;
     selector: 'app-home-page',
     templateUrl: 'home.page.html',
 })
-export class HomePage {
-    constructor() {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private platform: Platform) { }
 
-    onDeviceReady() {
-        AdMobAds.addListener('onAdOpened', event => {});
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
+        AdMobAds.addListener('onAdOpened', ad => {});
     }
 }
 ```
@@ -308,7 +343,7 @@ Please note that `onResume` event is raised when an interstitial is closed.
     <div class="code javascript hidden">
 
 ```typescript
-document.addEventListener(window.admob.events.onAdClosed, event => { });
+document.addEventListener(window.admob.events.onAdClosed, ad => { });
 ```
 </div>
 <h4 class="hidden">Angular</h4>
@@ -337,20 +372,29 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["javascript","angular"]ID:"capacitoronadclosed"-->
+<!--CODE-TABS:["stencil","angular"]ID:"capacitoronadclosed"-->
 <div class="code-sample" id="capacitoronadclosed">
-<h4 class="hidden">Javascript</h4>
-  <div class="code javascript hidden">
+<h4 class="hidden">Stencil</h4>
+<div class="code stencil hidden">
 
 ```typescript
+import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin } from 'admob-capacitor';
 
-const { AdMobAds } = Plugins;
+@Component({
+    tag: 'app-home',
+    styleUrl: 'app-home.css',
+    shadow: false,
+})
+export class HomePage {
 
-document.addEventListener('deviceready', this.onDeviceReady(), false);
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
-function onDeviceReady() { 
-    AdMobAds.addListener('onAdClosed', event => { });
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onAdClosed', ad => {});
+    }
 }
 ```
 </div>
@@ -368,13 +412,12 @@ const { AdMobAds } = Plugins;
     selector: 'app-home-page',
     templateUrl: 'home.page.html',
 })
-export class HomePage {
-    constructor() {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private platform: Platform) { }
 
-    onDeviceReady() {
-        AdMobAds.addListener('onAdClosed', event => {});
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
+        AdMobAds.addListener('onAdClosed', ad => {});
     }
 }
 ```
@@ -395,7 +438,7 @@ Called when the user has clicked an ad and lefts the current application.
     <div class="code javascript hidden">
 
 ```typescript
-document.addEventListener(window.admob.events.onAdLeftApplication, event => { });
+document.addEventListener(window.admob.events.onAdLeftApplication, ad => { });
 ```
 </div>
 <h4 class="hidden">Angular</h4>
@@ -424,23 +467,31 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["javascript","angular"]ID:"capacitoronadleftapplication"-->
+<!--CODE-TABS:["stencil","angular"]ID:"capacitoronadleftapplication"-->
 <div class="code-sample" id="capacitoronadleftapplication">
-<h4 class="hidden">Javascript</h4>
-  <div class="code javascript hidden">
+<h4 class="hidden">Stencil</h4>
+<div class="code stencil hidden">
 
 ```typescript
+import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin } from 'admob-capacitor';
 
-const { AdMobAds } = Plugins;
+@Component({
+    tag: 'app-home',
+    styleUrl: 'app-home.css',
+    shadow: false,
+})
+export class HomePage {
 
-document.addEventListener('deviceready', this.onDeviceReady(), false);
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
-function onDeviceReady() { 
-    AdMobAds.addListener('onAdLeftApplication', event => { });
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onAdLeftApplication', ad => {});
+    }
 }
 ```
-</div>
 <h4 class="hidden">Angular</h4>
 <div class="code angular hidden">
 
@@ -459,7 +510,7 @@ export class HomePage implements OnInit {
     constructor(private platform: Platform) { }
 
     async ngOnInit(): Promise<void> {
-        AdMobAds.addListener('onAdLeftApplication', event => {});
+        AdMobAds.addListener('onAdLeftApplication', ad => {});
     }
 }
 ```
@@ -480,7 +531,7 @@ Called when the user has earn the reward from a rewarded ad.
     <div class="code javascript hidden">
 
 ```typescript
-document.addEventListener(window.admob.events.onRewardedAd, event => { });
+document.addEventListener(window.admob.events.onRewardedAd, ad => { });
 ```
 </div>
 <h4 class="hidden">Angular</h4>
@@ -509,23 +560,31 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["javascript","angular"]ID:"capacitoronrewardedad"-->
+<!--CODE-TABS:["stencil","angular"]ID:"capacitoronrewardedad"-->
 <div class="code-sample" id="capacitoronrewardedad">
-<h4 class="hidden">Javascript</h4>
-  <div class="code javascript hidden">
+<h4 class="hidden">Stencil</h4>
+<div class="code stencil hidden">
 
 ```typescript
+import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin } from 'admob-capacitor';
 
-const { AdMobAds } = Plugins;
+@Component({
+    tag: 'app-home',
+    styleUrl: 'app-home.css',
+    shadow: false,
+})
+export class HomePage {
 
-document.addEventListener('deviceready', this.onDeviceReady(), false);
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
-function onDeviceReady() { 
-    AdMobAds.addListener('onRewardedAd', event => { });
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onRewardedAd', ad => {});
+    }
 }
 ```
-</div>
 <h4 class="hidden">Angular</h4>
 <div class="code angular hidden">
 
@@ -545,7 +604,7 @@ export class HomePage implements OnInit {
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        AdMobAds.addListener('onRewardedAd', event => {});
+        AdMobAds.addListener('onRewardedAd', ad => {});
     }
 }
 ```
@@ -566,7 +625,7 @@ Called when the rewarded video ad has started.
     <div class="code javascript hidden">
 
 ```typescript
-document.addEventListener(window.admob.events.onRewardedAdVideoStarted, event => { });
+document.addEventListener(window.admob.events.onRewardedAdVideoStarted, ad => { });
 ```
 </div>
 <h4 class="hidden">Angular</h4>
@@ -595,23 +654,31 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["javascript","angular"]ID:"capacitoronrewardedadvideostarted"-->
+<!--CODE-TABS:["stencil","angular"]ID:"capacitoronrewardedadvideostarted"-->
 <div class="code-sample" id="capacitoronrewardedadvideostarted">
-<h4 class="hidden">Javascript</h4>
-  <div class="code javascript hidden">
+<h4 class="hidden">Stencil</h4>
+<div class="code stencil hidden">
 
 ```typescript
+import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin } from 'admob-capacitor';
 
-const { AdMobAds } = Plugins;
+@Component({
+    tag: 'app-home',
+    styleUrl: 'app-home.css',
+    shadow: false,
+})
+export class HomePage {
 
-document.addEventListener('deviceready', this.onDeviceReady(), false);
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
-function onDeviceReady() { 
-    AdMobAds.addListener('onRewardedAdVideoStarted', event => { });
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onRewardedAdVideoStarted', ad => {});
+    }
 }
 ```
-</div>
 <h4 class="hidden">Angular</h4>
 <div class="code angular hidden">
 
@@ -630,7 +697,7 @@ export class HomePage implements OnInit {
     constructor(private platform: Platform) { }
 
     ngOnInit(): Promise<void> {
-        AdMobAds.addListener('onRewardedAdVideoStarted', event => {});
+        AdMobAds.addListener('onRewardedAdVideoStarted', ad => {});
     }
 }
 ```
@@ -651,7 +718,7 @@ Called when the rewarded video ad has been completed.
     <div class="code javascript hidden">
 
 ```typescript
-document.addEventListener(window.admob.events.onRewardedAdVideoCompleted, event => { });
+document.addEventListener(window.admob.events.onRewardedAdVideoCompleted, ad => { });
 ```
 </div>
 <h4 class="hidden">Angular</h4>
@@ -680,23 +747,31 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["javascript","angular"]ID:"capacitoronrewardedadvideocompleted"-->
+<!--CODE-TABS:["stencil","angular"]ID:"capacitoronrewardedadvideocompleted"-->
 <div class="code-sample" id="capacitoronrewardedadvideocompleted">
-<h4 class="hidden">Javascript</h4>
-  <div class="code javascript hidden">
+<h4 class="hidden">Stencil</h4>
+<div class="code stencil hidden">
 
 ```typescript
+import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin } from 'admob-capacitor';
 
-const { AdMobAds } = Plugins;
+@Component({
+    tag: 'app-home',
+    styleUrl: 'app-home.css',
+    shadow: false,
+})
+export class HomePage {
 
-document.addEventListener('deviceready', this.onDeviceReady(), false);
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
-function onDeviceReady() { 
-    AdMobAds.addListener('onRewardedAdVideoCompleted', event => { });
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onRewardedAdVideoCompleted', ad => {});
+    }
 }
 ```
-</div>
 <h4 class="hidden">Angular</h4>
 <div class="code angular hidden">
 
@@ -711,13 +786,12 @@ const { AdMobAds } = Plugins;
     selector: 'app-home-page',
     templateUrl: 'home.page.html',
 })
-export class HomePage {
-    constructor() {
-        document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
-    }
+export class HomePage implements OnInit {
+    constructor(private platform: Platform) { }
 
-    onDeviceReady() {
-        AdMobAds.addListener('onRewardedAdVideoCompleted', event => {});
+    async ngOnInit(): Promise<void> {
+        await this.platform.ready();
+        AdMobAds.addListener('onRewardedAdVideoCompleted', ad => {});
     }
 }
 ```

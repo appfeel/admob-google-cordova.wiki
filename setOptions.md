@@ -15,7 +15,11 @@ This function requires an `AdmobOptions` object as a first parameter and returns
 Set the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
 
 ```typescript
-admob.setOptions(options);
+try {
+    await admob.setOptions(options);
+} catch (err) {
+    console.log('Error creating banner:', err);
+}
 ```
 
 * options: setup options (see [options](#admoboptions)).
