@@ -11,7 +11,7 @@ contributors:
 
 # Setup
 ## Requirements
-Before following the setup make sure you have (Capacitor)[https://cordova.apache.org/docs/en/latest/guide/cli/] in your project and you have added the corresponding platform (check the (official docs)[https://cordova.apache.org/docs/en/latest/guide/cli/#add%2Dplatforms]).
+Before following the setup make sure you have [Capacitor](https://cordova.apache.org/docs/en/latest/guide/cli/) in your project and you have added the corresponding platform (check the [official docs](https://cordova.apache.org/docs/en/latest/guide/cli/#add%2Dplatforms)).
 
 ## Install
 To install this plugin with [Cordova CLI (Command-line Interface)](http://cordova.apache.org/docs/en/edge/guide_cli_index.md.html#The%20Command%2Dline%20Interface), use one of the following command lines:

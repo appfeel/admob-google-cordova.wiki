@@ -32,11 +32,11 @@ var app = angular.module('myApp', ['admobModule']);
 app.config(['admobSvcProvider', function (admobSvcProvider) {
     // Optionally you can configure the options here:
     admobSvcProvider.setOptions({
-        bannerAdId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
-        interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
-        tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",            // Optional
-        tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",        // Optional
-        tappxShare:           0.5                                        // Optional
+        bannerAdId:         "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
+        interstitialAdId:   "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
+        tappxIdiOS:         "/XXXXXXXXX/Pub-XXXX-iOS-IIII",            // Optional
+        tappxIdAndroid:     "/XXXXXXXXX/Pub-XXXX-Android-AAAA",        // Optional
+        tappxShare:         0.5                                        // Optional
     });
 
     // Optionally configure the events prefix (by default set to 'admob:')

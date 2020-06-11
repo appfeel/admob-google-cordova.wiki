@@ -11,7 +11,9 @@ contributors:
 
 # First steps
 When working on a device, keep in mind the plugin will be available after the device is ready. Always wait for this event called 'deviceready'.
-The plugin can be always be found inside the window object.
+The plugin can be always be found inside the window object.<br>
+
+Keep in mind that the ids used in the example are for Android dev tests. If you do not replace them use the [isTest option](./setOptions#admoboptions).
 <!--CODE-TABS:["javascript","angular"]ID:"cordovafirststeps"-->
 <div class="code-sample" id="cordovafirststeps">
     <h3 class="hidden">Javascript</h3>
@@ -34,9 +36,8 @@ import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
-    selector: 'app-home-page',
+    selector: 'app-home',
     templateUrl: 'home.page.html',
-    styleUrls: ['home.page.scss'],
 })
 export class HomePage implements OnInit {
     constructor(private admob: Admob, private platform: Platform) { }

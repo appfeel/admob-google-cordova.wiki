@@ -11,8 +11,8 @@ contributors:
 # showRewardedAd()
 Show a rewarded ad.  
 
-If this method is called before [requestRewardedAd](./requestRewardedAd), failure callback will be called.
-This method must be called when `admob.events.onAdLoaded` event is raised. If there is no ad available it calls fail callback.
+If this method is called before [requestRewardedAd](./requestRewardedAd), an exception will be thrown.
+This method must be called when `admob.events.onAdLoaded` event is raised. If there is no ad available an exception will be thrown.
 
 ```typescript
 try {
@@ -120,8 +120,8 @@ async function initAds() {
 
         try {
             await admob.setOptions({
-                bannerAdId:      admobid.bannerAdId,
-                rewardedId:       admobid.rewarded,
+                bannerAdId: admobid.bannerAdId,
+                rewardedId: admobid.rewarded,
                 autoShowRewarded: false,
             });
         } catch (err) {
