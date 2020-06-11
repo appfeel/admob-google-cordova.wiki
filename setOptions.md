@@ -9,10 +9,7 @@ contributors:
   - miqmago
 ---
 # Ads Configuration
-This function requires an `AdmobOptions` object as a first parameter and returns a promise.
-
-## Cordova ##
-Set the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
+This function requires an `AdmobOptions` object as a first parameter and returns a promise. It sets the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
 
 ```typescript
 try {
@@ -23,12 +20,6 @@ try {
 ```
 
 * options: setup options (see [options](#admoboptions)).
-
-## Capacitor ## 
-
-```typescript
-AdMobAds.setOptions(options);
-```
 
 ## Options object
 A JSON object whith the following fields:
