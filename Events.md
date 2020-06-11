@@ -40,7 +40,7 @@ document.addEventListener(window.admob.events.onAdLoaded, async (ad) => {
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { Platform } from 'ionic-angular';
-import { Admob } from '@ionic-native/admob';
+import { Admob, IAdMobEvent } from '@ionic-native/admob';
 
 @Component({
     selector: 'app-home',
@@ -52,20 +52,21 @@ export class HomePage implements OnInit {
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        await this.admob.createBannerView( { bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
-        this.admob.onAdLoaded().subscribe((ad) => {
+        this.admob.onAdLoaded().subscribe(async (ad: IAdMobEvent) => {
             if (ad.adType === this.admob.AD_TYPE.BANNER) {
                 await this.admob.showBannerAd();
             }
         });
+        await this.admob.createBannerView({ bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
     }
 }
 ```
 </div>
 </div>
 
+
 ### Capacitor
-<!--CODE-TABS:["stencil","angular"]ID:"capacitoronadloaded"-->
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitoronadloaded"-->
 <div class="code-sample" id="capacitoronadloaded">
 <h4 class="hidden">Stencil</h4>
 <div class="code stencil hidden">
@@ -73,7 +74,7 @@ export class HomePage implements OnInit {
 ```typescript
 import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
-import { AdMobAdsPlugin } from 'admob-capacitor';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     tag: 'app-home',
@@ -86,14 +87,14 @@ export class HomePage {
 
     async componentWillLoad(): Promise<void> {
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        await this.adMobAdsPlugin.createBannerView({
-            bannerAdId: 'ca-app-pub-3940256099942544/6300978111',
-            autoShowBanner: false,
-        });
-        this.adMobAdsPlugin.addListener('onAdLoaded', async (ad) => {
+        this.adMobAdsPlugin.addListener('onAdLoaded', async (ad: IAdMobEvent) => {
             if (ad.adType === 'banner') {
                 await this.adMobAdsPlugin.showBannerAd();
             }
+        });
+        await this.adMobAdsPlugin.createBannerView({
+            bannerAdId: 'ca-app-pub-3940256099942544/6300978111',
+            autoShowBanner: false,
         });
     }
 }
@@ -105,26 +106,65 @@ export class HomePage {
 ```typescript
 import { Component } from '@angular/core';
 import { Plugins } from '@capacitor/core';
-
-const { AdMobAds } = Plugins;
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     selector: 'app-home',
     templateUrl: 'home.page.html',
 })
 export class HomePage implements OnInit {
-    constructor() { }
+
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
     async ngOnInit(): Promise<void> {
-        await AdMobAds.createBannerView({
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onAdLoaded', async (ad: IAdMobEvent) => {
+            if (ad.adType === 'banner') {
+                await this.adMobAdsPlugin.showBannerAd();
+            }
+        });
+        await this.adMobAdsPlugin.createBannerView({
             bannerAdId: 'ca-app-pub-3940256099942544/6300978111',
             autoShowBanner: false,
         });
-        AdMobAds.addListener('onAdLoaded', async (ad) => {
-            if (ad.adType === 'banner') {
-                await AdMobAds.showBannerAd();
-            }
-        });
+    }
+}
+```
+</div>
+<h4 class="hidden">React</h4>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
+import { Plugins } from '@capacitor/core';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+
+    constructor(props: any) {
+        super(props);
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    async componentDidMount() {
+        try {
+            this.adMobAdsPlugin.addListener!('onAdLoaded', async (ad: IAdMobEvent) => {
+                if (ad.adType === 'banner') {
+                    await this.adMobAdsPlugin.showBannerAd();
+                }
+            });
+            await this.adMobAdsPlugin.createBannerView({
+                bannerAdId: 'ca-app-pub-3940256099942544/6300978111',
+                autoShowBanner: false,
+            });
+        } catch (err) {
+            console.log('Error creating banner:', err);
+        }
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```
@@ -160,19 +200,18 @@ document.addEventListener(window.admob.events.onAdFailedToLoad, ad => { });
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { Platform } from 'ionic-angular';
-import { Admob } from '@ionic-native/admob';
+import { Admob, IAdMobEvent } from '@ionic-native/admob';
 
 @Component({
-    selector: 'app-home-page',
+    selector: 'app-home',
     templateUrl: 'home.page.html',
-    styleUrls: ['home.page.scss'],
 })
 export class HomePage implements OnInit {
     constructor(private admob: Admob, private platform: Platform) { }
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        this.admob.onAdFailedToLoad().subscribe(() => { });
+        this.admob.onAdFailedToLoad().subscribe((ad: IAdMobEvent) => { });
     }
 }
 ```
@@ -180,7 +219,7 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["stencil","angular"]ID:"capacitoronadfailedtoload"-->
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitoronadfailedtoload"-->
 <div class="code-sample" id="capacitoronadfailedtoload">
 <h4 class="hidden">Stencil</h4>
 <div class="code stencil hidden">
@@ -188,7 +227,7 @@ export class HomePage implements OnInit {
 ```typescript
 import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
-import { AdMobAdsPlugin } from 'admob-capacitor';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     tag: 'app-home',
@@ -201,7 +240,7 @@ export class HomePage {
 
     async componentWillLoad(): Promise<void> {
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        this.adMobAdsPlugin.addListener('onAdFailedToLoad', ad => {});
+        this.adMobAdsPlugin.addListener('onAdFailedToLoad', (ad: IAdMobEvent) => {});
     }
 }
 ```
@@ -210,22 +249,47 @@ export class HomePage {
 <div class="code angular hidden">
 
 ```typescript
-import { Admob } from '@ionic-native/admob';
 import { Component } from '@angular/core';
 import { Plugins } from '@capacitor/core';
-
-const { AdMobAds } = Plugins;
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     selector: 'app-home-page',
     templateUrl: 'home.page.html',
 })
 export class HomePage implements OnInit {
-    constructor(private platform: Platform) { }
+
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
     async ngOnInit(): Promise<void> {
-        await this.platform.ready();
-        AdMobAds.addListener('onAdFailedToLoad', ad => {});
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onAdFailedToLoad', (ad: IAdMobEvent) => {});
+    }
+}
+```
+</div>
+<h4 class="hidden">React</h4>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+
+    constructor(props: any) {
+        super(props);
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin.addListener!('onAdFailedToLoad', (ad: IAdMobEvent) => {});
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```
@@ -256,19 +320,18 @@ document.addEventListener(window.admob.events.onAdOpened, ad => { });
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { Platform } from 'ionic-angular';
-import { Admob } from '@ionic-native/admob';
+import { Admob, IAdMobEvent } from '@ionic-native/admob';
 
 @Component({
-    selector: 'app-home-page',
+    selector: 'app-home',
     templateUrl: 'home.page.html',
-    styleUrls: ['home.page.scss'],
 })
 export class HomePage implements OnInit {
     constructor(private admob: Admob, private platform: Platform) { }
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        this.admob.onAdOpened().subscribe(() => { });
+        this.admob.onAdOpened().subscribe((ad: IAdMobEvent) => { });
     }
 }
 ```
@@ -276,7 +339,7 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["stencil","angular"]ID:"capacitoronadopened"-->
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitoronadopened"-->
 <div class="code-sample" id="capacitoronadopened">
 <h4 class="hidden">Stencil</h4>
 <div class="code stencil hidden">
@@ -284,7 +347,7 @@ export class HomePage implements OnInit {
 ```typescript
 import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
-import { AdMobAdsPlugin } from 'admob-capacitor';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     tag: 'app-home',
@@ -297,7 +360,7 @@ export class HomePage {
 
     async componentWillLoad(): Promise<void> {
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        this.adMobAdsPlugin.addListener('onAdOpened', ad => {});
+        this.adMobAdsPlugin.addListener('onAdOpened', (ad: IAdMobEvent) => {});
     }
 }
 ```
@@ -306,22 +369,47 @@ export class HomePage {
 <div class="code angular hidden">
 
 ```typescript
-import { Admob } from '@ionic-native/admob';
 import { Component } from '@angular/core';
 import { Plugins } from '@capacitor/core';
-
-const { AdMobAds } = Plugins;
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     selector: 'app-home-page',
     templateUrl: 'home.page.html',
 })
 export class HomePage implements OnInit {
-    constructor(private platform: Platform) { }
+
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
     async ngOnInit(): Promise<void> {
-        await this.platform.ready();
-        AdMobAds.addListener('onAdOpened', ad => {});
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onAdOpened', (ad: IAdMobEvent) => {});
+    }
+}
+```
+</div>
+<h4 class="hidden">React</h4>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+
+    constructor(props: any) {
+        super(props);
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin.addListener!('onAdOpened', (ad: IAdMobEvent) => {});
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```
@@ -352,19 +440,18 @@ document.addEventListener(window.admob.events.onAdClosed, ad => { });
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { Platform } from 'ionic-angular';
-import { Admob } from '@ionic-native/admob';
+import { Admob, IAdMobEvent } from '@ionic-native/admob';
 
 @Component({
-    selector: 'app-home-page',
+    selector: 'app-home',
     templateUrl: 'home.page.html',
-    styleUrls: ['home.page.scss'],
 })
 export class HomePage implements OnInit {
     constructor(private admob: Admob, private platform: Platform) { }
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        this.admob.onAdClosed().subscribe(() => { });
+        this.admob.onAdClosed().subscribe((ad: IAdMobEvent) => { });
     }
 }
 ```
@@ -372,7 +459,7 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["stencil","angular"]ID:"capacitoronadclosed"-->
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitoronadclosed"-->
 <div class="code-sample" id="capacitoronadclosed">
 <h4 class="hidden">Stencil</h4>
 <div class="code stencil hidden">
@@ -380,7 +467,7 @@ export class HomePage implements OnInit {
 ```typescript
 import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
-import { AdMobAdsPlugin } from 'admob-capacitor';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     tag: 'app-home',
@@ -393,7 +480,7 @@ export class HomePage {
 
     async componentWillLoad(): Promise<void> {
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        this.adMobAdsPlugin.addListener('onAdClosed', ad => {});
+        this.adMobAdsPlugin.addListener('onAdClosed', (ad: IAdMobEvent) => {});
     }
 }
 ```
@@ -402,22 +489,47 @@ export class HomePage {
 <div class="code angular hidden">
 
 ```typescript
-import { Admob } from '@ionic-native/admob';
 import { Component } from '@angular/core';
 import { Plugins } from '@capacitor/core';
-
-const { AdMobAds } = Plugins;
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     selector: 'app-home-page',
     templateUrl: 'home.page.html',
 })
 export class HomePage implements OnInit {
-    constructor(private platform: Platform) { }
+
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
     async ngOnInit(): Promise<void> {
-        await this.platform.ready();
-        AdMobAds.addListener('onAdClosed', ad => {});
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onAdClosed', (ad: IAdMobEvent) => {});
+    }
+}
+```
+</div>
+<h4 class="hidden">React</h4>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+
+    constructor(props: any) {
+        super(props);
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin.addListener!('onAdClosed', (ad: IAdMobEvent) => {});
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```
@@ -447,19 +559,18 @@ document.addEventListener(window.admob.events.onAdLeftApplication, ad => { });
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { Platform } from 'ionic-angular';
-import { Admob } from '@ionic-native/admob';
+import { Admob, IAdMobEvent } from '@ionic-native/admob';
 
 @Component({
-    selector: 'app-home-page',
+    selector: 'app-home',
     templateUrl: 'home.page.html',
-    styleUrls: ['home.page.scss'],
 })
 export class HomePage implements OnInit {
     constructor(private admob: Admob, private platform: Platform) { }
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        this.admob.onAdLeftApplication().subscribe(() => { });
+        this.admob.onAdLeftApplication().subscribe((ad: IAdMobEvent) => { });
     }
 }
 ```
@@ -467,7 +578,7 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["stencil","angular"]ID:"capacitoronadleftapplication"-->
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitoronadleftapplication"-->
 <div class="code-sample" id="capacitoronadleftapplication">
 <h4 class="hidden">Stencil</h4>
 <div class="code stencil hidden">
@@ -475,7 +586,7 @@ export class HomePage implements OnInit {
 ```typescript
 import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
-import { AdMobAdsPlugin } from 'admob-capacitor';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     tag: 'app-home',
@@ -488,29 +599,56 @@ export class HomePage {
 
     async componentWillLoad(): Promise<void> {
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        this.adMobAdsPlugin.addListener('onAdLeftApplication', ad => {});
+        this.adMobAdsPlugin.addListener('onAdLeftApplication', (ad: IAdMobEvent) => {});
     }
 }
 ```
+</div>
 <h4 class="hidden">Angular</h4>
 <div class="code angular hidden">
 
 ```typescript
-import { Admob } from '@ionic-native/admob';
 import { Component } from '@angular/core';
 import { Plugins } from '@capacitor/core';
-
-const { AdMobAds } = Plugins;
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     selector: 'app-home-page',
     templateUrl: 'home.page.html',
 })
 export class HomePage implements OnInit {
-    constructor(private platform: Platform) { }
+
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
     async ngOnInit(): Promise<void> {
-        AdMobAds.addListener('onAdLeftApplication', ad => {});
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onAdLeftApplication', (ad: IAdMobEvent) => {});
+    }
+}
+```
+</div>
+<h4 class="hidden">React</h4>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+
+    constructor(props: any) {
+        super(props);
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin.addListener!('onAdLeftApplication', (ad: IAdMobEvent) => {});
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```
@@ -540,19 +678,18 @@ document.addEventListener(window.admob.events.onRewardedAd, ad => { });
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { Platform } from 'ionic-angular';
-import { Admob } from '@ionic-native/admob';
+import { Admob, IAdMobEvent } from '@ionic-native/admob';
 
 @Component({
-    selector: 'app-home-page',
+    selector: 'app-home',
     templateUrl: 'home.page.html',
-    styleUrls: ['home.page.scss'],
 })
 export class HomePage implements OnInit {
     constructor(private admob: Admob, private platform: Platform) { }
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        this.admob.onRewardedAd().subscribe(() => { });
+        this.admob.onRewardedAd().subscribe((ad: IAdMobEvent) => { });
     }
 }
 ```
@@ -560,7 +697,7 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["stencil","angular"]ID:"capacitoronrewardedad"-->
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitoronrewardedad"-->
 <div class="code-sample" id="capacitoronrewardedad">
 <h4 class="hidden">Stencil</h4>
 <div class="code stencil hidden">
@@ -568,7 +705,7 @@ export class HomePage implements OnInit {
 ```typescript
 import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
-import { AdMobAdsPlugin } from 'admob-capacitor';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     tag: 'app-home',
@@ -581,30 +718,56 @@ export class HomePage {
 
     async componentWillLoad(): Promise<void> {
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        this.adMobAdsPlugin.addListener('onRewardedAd', ad => {});
+        this.adMobAdsPlugin.addListener('onRewardedAd', (ad: IAdMobEvent) => {});
     }
 }
 ```
+</div>
 <h4 class="hidden">Angular</h4>
 <div class="code angular hidden">
 
 ```typescript
-import { Admob } from '@ionic-native/admob';
 import { Component } from '@angular/core';
 import { Plugins } from '@capacitor/core';
-
-const { AdMobAds } = Plugins;
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     selector: 'app-home-page',
     templateUrl: 'home.page.html',
 })
 export class HomePage implements OnInit {
-    constructor(private platform: Platform) { }
+
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
     async ngOnInit(): Promise<void> {
-        await this.platform.ready();
-        AdMobAds.addListener('onRewardedAd', ad => {});
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onRewardedAd', (ad: IAdMobEvent) => {});
+    }
+}
+```
+</div>
+<h4 class="hidden">React</h4>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+
+    constructor(props: any) {
+        super(props);
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin.addListener!('onRewardedAd', (ad: IAdMobEvent) => {});
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```
@@ -634,19 +797,18 @@ document.addEventListener(window.admob.events.onRewardedAdVideoStarted, ad => { 
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { Platform } from 'ionic-angular';
-import { Admob } from '@ionic-native/admob';
+import { Admob, IAdMobEvent } from '@ionic-native/admob';
 
 @Component({
-    selector: 'app-home-page',
+    selector: 'app-home',
     templateUrl: 'home.page.html',
-    styleUrls: ['home.page.scss'],
 })
 export class HomePage implements OnInit {
     constructor(private admob: Admob, private platform: Platform) { }
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        this.admob.onRewardedAdVideoStarted().subscribe(() => { });
+        this.admob.onRewardedAdVideoStarted().subscribe((ad: IAdMobEvent) => { });
     }
 }
 ```
@@ -654,7 +816,7 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["stencil","angular"]ID:"capacitoronrewardedadvideostarted"-->
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitoronrewardedadvideostarted"-->
 <div class="code-sample" id="capacitoronrewardedadvideostarted">
 <h4 class="hidden">Stencil</h4>
 <div class="code stencil hidden">
@@ -662,7 +824,7 @@ export class HomePage implements OnInit {
 ```typescript
 import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
-import { AdMobAdsPlugin } from 'admob-capacitor';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     tag: 'app-home',
@@ -675,29 +837,56 @@ export class HomePage {
 
     async componentWillLoad(): Promise<void> {
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        this.adMobAdsPlugin.addListener('onRewardedAdVideoStarted', ad => {});
+        this.adMobAdsPlugin.addListener('onRewardedAdVideoStarted', (ad: IAdMobEvent) => {});
     }
 }
 ```
+</div>
 <h4 class="hidden">Angular</h4>
 <div class="code angular hidden">
 
 ```typescript
-import { Admob } from '@ionic-native/admob';
 import { Component } from '@angular/core';
 import { Plugins } from '@capacitor/core';
-
-const { AdMobAds } = Plugins;
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     selector: 'app-home-page',
     templateUrl: 'home.page.html',
 })
 export class HomePage implements OnInit {
-    constructor(private platform: Platform) { }
+
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
     ngOnInit(): Promise<void> {
-        AdMobAds.addListener('onRewardedAdVideoStarted', ad => {});
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onRewardedAdVideoStarted', (ad: IAdMobEvent) => {});
+    }
+}
+```
+</div>
+<h4 class="hidden">React</h4>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+
+    constructor(props: any) {
+        super(props);
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin.addListener!('onRewardedAdVideoStarted', (ad: IAdMobEvent) => {});
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```
@@ -727,19 +916,18 @@ document.addEventListener(window.admob.events.onRewardedAdVideoCompleted, ad => 
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { Platform } from 'ionic-angular';
-import { Admob } from '@ionic-native/admob';
+import { Admob, IAdMobEvent } from '@ionic-native/admob';
 
 @Component({
-    selector: 'app-home-page',
+    selector: 'app-home',
     templateUrl: 'home.page.html',
-    styleUrls: ['home.page.scss'],
 })
 export class HomePage implements OnInit {
     constructor(private admob: Admob, private platform: Platform) { }
 
     async ngOnInit(): Promise<void> {
         await this.platform.ready();
-        this.admob.onRewardedAdVideoCompleted().subscribe(() => { });
+        this.admob.onRewardedAdVideoCompleted().subscribe((ad: IAdMobEvent) => { });
     }
 }
 ```
@@ -747,7 +935,7 @@ export class HomePage implements OnInit {
 </div>
 
 ### Capacitor
-<!--CODE-TABS:["stencil","angular"]ID:"capacitoronrewardedadvideocompleted"-->
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitoronrewardedadvideocompleted"-->
 <div class="code-sample" id="capacitoronrewardedadvideocompleted">
 <h4 class="hidden">Stencil</h4>
 <div class="code stencil hidden">
@@ -755,7 +943,7 @@ export class HomePage implements OnInit {
 ```typescript
 import { Component } from '@stencil/core';
 import { Plugins } from '@capacitor/core';
-import { AdMobAdsPlugin } from 'admob-capacitor';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     tag: 'app-home',
@@ -768,7 +956,7 @@ export class HomePage {
 
     async componentWillLoad(): Promise<void> {
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        this.adMobAdsPlugin.addListener('onRewardedAdVideoCompleted', ad => {});
+        this.adMobAdsPlugin.addListener('onRewardedAdVideoCompleted', (ad: IAdMobEvent) => {});
     }
 }
 ```
@@ -776,22 +964,47 @@ export class HomePage {
 <div class="code angular hidden">
 
 ```typescript
-import { Admob } from '@ionic-native/admob';
 import { Component } from '@angular/core';
 import { Plugins } from '@capacitor/core';
-
-const { AdMobAds } = Plugins;
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
 
 @Component({
     selector: 'app-home-page',
     templateUrl: 'home.page.html',
 })
 export class HomePage implements OnInit {
-    constructor(private platform: Platform) { }
+
+    private adMobAdsPlugin: AdMobAdsPlugin;
 
     async ngOnInit(): Promise<void> {
-        await this.platform.ready();
-        AdMobAds.addListener('onRewardedAdVideoCompleted', ad => {});
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.adMobAdsPlugin.addListener('onRewardedAdVideoCompleted', (ad: IAdMobEvent) => {});
+    }
+}
+```
+</div>
+<h4 class="hidden">React</h4>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin, IAdMobEvent } from 'admob-capacitor';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+
+    constructor(props: any) {
+        super(props);
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    async componentWillLoad(): Promise<void> {
+        this.adMobAdsPlugin.addListener!('onRewardedAdVideoCompleted', (ad: IAdMobEvent) => {});
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```

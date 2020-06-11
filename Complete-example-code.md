@@ -49,11 +49,11 @@ function setIsDevice() {
 
 function initAds() {
     admob.setOptions({
-        bannerAdId:      admobid.bannerAdId,
-        interstitialAdId: admobid.interstitialAdId,
-        tappxIdiOS:       "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
-        tappxIdAndroid:   "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
-        tappxShare:       0.5
+        bannerAdId:         admobid.bannerAdId,
+        interstitialAdId:   admobid.interstitialAdId,
+        tappxIdiOS:         "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
+        tappxIdAndroid:     "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
+        tappxShare:         0.5
     });
     registerAdEvents();
 }
@@ -151,10 +151,8 @@ export class HomePage implements OnInit {
 
     async showBanner() {
         const options = {
-            isTesting: true,
             bannerAdId: this.currentAdIds.banner,
             interstitialAdId: this.currentAdIds.interstitialAdId,
-            autoShowInterstitial: true,
         };
         await this.admob.createBannerView(options);
         await this.admob.requestInterstitialAd(options);
@@ -165,7 +163,7 @@ export class HomePage implements OnInit {
 </div>
 
 ## Capacitor
-<!--CODE-TABS:["stencil","angular"]ID:"capacitorcompleteexamplecode"-->
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitorcompleteexamplecode"-->
 <div class="code-sample" id="capacitorcompleteexamplecode">
 <h3 class="hidden">Stencil</h3>
 <div class="code stencil hidden">
@@ -182,8 +180,6 @@ import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions } from 'admob-capacitor';
     shadow: false,
 })
 export class HomePage {
-
-    @State() isDevice: boolean = true;
 
     private adMobAdsPlugin: AdMobAdsPlugin;
     private options: IAdMobAdsOptions;
@@ -205,10 +201,8 @@ export class HomePage {
     setOptions() {
         const ids = this.getDeviceAdIds();
         this.options = {
-            isTesting: true,
             bannerAdId: ids.bannerAdId,
             interstitialAdId: ids.interstitialAdId,
-            autoShowInterstitial: true,
         };
     }
 
@@ -218,14 +212,17 @@ export class HomePage {
         } else if(/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
             return this.adIds.ios;
         } else {
-            this.isDevice = false;
             return this.adIds.web;
         }
     }
 
+    getIsDevice() {
+        return /(android)/i.test(navigator.userAgent) || /iPad|iPhone|iPod/i.test(navigator.userAgent);
+    }
+
     async componentWillLoad() {
         this.setOptions();
-        if (!this.isDevice) {
+        if (!this.getIsDevice()) {
             Plugins.AdMobAds = AdMobAds;
         }
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
@@ -295,13 +292,85 @@ export class HomePage implements OnInit {
 
     async showBanner() {
         const options = {
-            isTesting: true,
             bannerAdId: this.currentAdIds.banner,
             interstitialAdId: this.currentAdIds.interstitialAdId,
-            autoShowInterstitial: true,
         };
         await this.adMobAdsPlugin.createBannerView(options);
         await this.adMobAdsPlugin.requestInterstitialAd(options);
+    }
+}
+```
+</div>
+<h3 class="hidden">React</h3>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { AdMobAdsPlugin, AdMobAds, IAdMobAdsOptions } from 'admob-capacitor';
+import { Plugins } from '@capacitor/core';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+    private options: IAdMobAdsOptions | undefined;
+    private adIds = {
+        ios: {
+            bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+            interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+        },
+        android: {
+            bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/android",
+            interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+        },
+        web: {
+            bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/web",
+            interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+        }
+    };
+
+    constructor(props: any) {
+        super(props);
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    getDeviceAdIds() {
+        if (/(android)/i.test(navigator.userAgent)){
+            return this.adIds.android;
+        } else if(/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
+            return this.adIds.ios;
+        } else {
+            return this.adIds.web;
+        }
+    }
+
+    setOptions() {
+        const ids = this.getDeviceAdIds();
+        this.options = {
+            isTesting: true,
+            bannerAdId: ids.bannerAdId,
+            interstitialAdId: ids.interstitialAdId,
+        };
+        console.log('options', this.options);
+    }
+
+    getIsDevice() {
+        return /(android)/i.test(navigator.userAgent) || /iPad|iPhone|iPod/i.test(navigator.userAgent);
+    }
+
+    async componentDidMount() {
+        this.setOptions();
+        if (!this.getIsDevice()) {
+            this.adMobAdsPlugin = AdMobAds;
+        }
+        
+        try {
+            await this.adMobAdsPlugin.createBannerView(this.options);
+        } catch (err) {
+            console.log('createBannerView error', err);
+        }
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```

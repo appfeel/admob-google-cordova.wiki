@@ -10,8 +10,8 @@ contributors:
 ---
 
 # First steps
-To use the plugin see the implementations:
-<!--CODE-TABS:["stencil","angular"]ID:"capacitorfirststeps"-->
+To use the plugin see the following implementations. Keep in mind that the ids used in the example are for Android dev tests. If you do not replace them use the [isTest option](./setOptions#admoboptions).
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitorfirststeps"-->
 <div class="code-sample" id="capacitorfirststeps">
 <h3 class="hidden">Stencil</h3>
 <div class="code stencil hidden">
@@ -32,7 +32,7 @@ export class HomePage {
 
     async componentWillLoad() {
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        await adMobAdsPlugin.createBannerView({ bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
+        await this.adMobAdsPlugin.createBannerView({ bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
     }
 }
 ```
@@ -55,7 +55,33 @@ export class HomePage implements OnInit {
 
     async ngOnInit() {
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        await this.adMobAdsPlugin.createBannerView( { bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
+        await this.adMobAdsPlugin.createBannerView({ bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
+    }
+}
+```
+</div>
+<h3 class="hidden">React</h3>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { AdMobAdsPlugin } from 'admob-capacitor';
+import { Plugins } from '@capacitor/core';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+
+    constructor(props: any) {
+        super(props);
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    async componentDidMount() {
+        await this.adMobAdsPlugin.createBannerView({ bannerAdId: 'ca-app-pub-3940256099942544/6300978111' });
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```
