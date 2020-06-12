@@ -22,10 +22,12 @@ try {
 * options: setup options (see [options](#admoboptions)).
 
 ## Options object
-A JSON object whith the following fields:
+A JSON object describing the plugin configuration options. Depending on the platform the required properties will change. Check its fields:
 
-* ***bannerAdId***: (Required) Your publisher id code from your AdMob account. [You can get it from AdMob](https://apps.admob.com/admob/signup). Set it to `"NONE"` (or whatever non blank) if you don't want to request AdMob ads. In previous versions this was called 'publisherId', which is deprecated.
-* **interstitialAdId**: (Optional) Your interstitial id code from your AdMob account. Defaults to `bannerAdId`.
+* **bannerAdId**: (Required if using a device platform like Android or IOS) Your banner ad id code from your AdMob account. [You can get it from AdMob](https://apps.admob.com). Set it to `"NONE"` (or whatever non blank) if you don't want to request AdMob ads. In previous versions of this plugin this was called 'publisherId', which is now only used for browser.
+* **interstitialAdId**: (Optional) Your interstitial ad id code from your AdMob account. Defaults to `bannerAdId`.
+* **rewardedAdId**: (Optional) Your rewarded ad id code from your AdMob account. Defaults to `bannerAdId`.
+* **publisherId**: (Required if using web) Your publisher id code from your AdSence account. [You can get it from AdSense](https://support.google.com/adsense/answer/105516). In previous versions this was also used in device platforms, which is deprecated.
 * **tappxIdiOS**: (Optional) Your tappx id for iOS apps. **[You can get it from tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6)**. If Admob is configured, it is also used to backfill your lost inventory (when there are no Admob ads available).
 * **tappxIdAndroid**: (Optional) Your tappx id for Android apps. **[You can get it from tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6)**. If Admob is configured, it is also used to backfill your lost inventory (when there are no Admob ads available).
 * **tappxShare**: (Optional) If any of tappxId is present, it tells the percentage of traffic diverted to tappx. Defaults to 50% (0.5).
@@ -44,22 +46,42 @@ Available values are (see [Google Docs](https://developers.google.com/mobile%2Da
 * **autoShowBanner**: (Optional) Auto show banners ad when available (`admob.events.onAdLoaded` event is called). Default `true`.
 * **autoShowInterstitial**: (Optional) Auto show interstitials ad when available (`admob.events.onAdLoaded` event is called). Default `true`.
 
-*Example (those are also the default options, except tappxId's, which are empty by default):*
+## Device example
+Example for device options (those are also the default options, except tappxId's, which are empty by default):
 ```typescript
-{
-	bannerAdId:			  "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-	interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
-	tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
-	tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
-	tappxShare:           0.5,
-	adSize:               admob.AD_SIZE.SMART_BANNER,
-	bannerAtTop:          false,
-	overlap:              false,
-	offsetStatusBar:      false,
-	isTesting:            false,
-	adExtras :            {},
-	autoShowBanner:       true,
-	autoShowInterstitial: true
+const options: IAdMobAdsOptions = {
+	bannerAdId:             'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',   // AdMob banner ad id
+    interstitialAdId:       'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',   // AdMob interstitial ad id
+    rewardedAdId:           'ca-app-pub-XXXXXXXXXXXXXXXX/RRRRRRRRRR',   // AdMob rewarded ad id
+	tappxIdiOS:             '/XXXXXXXXX/Pub-XXXX-iOS-IIII',
+	tappxIdAndroid:         '/XXXXXXXXX/Pub-XXXX-Android-AAAA',
+	tappxShare:             0.5,
+	adSize:                 admob.AD_SIZE.SMART_BANNER,
+	bannerAtTop:            false,
+	overlap:                false,
+	offsetStatusBar:        false,
+	isTesting:              false,
+	adExtras :              {},
+	autoShowBanner:         true,
+    autoShowInterstitial:   true,
+    autoShowRewarded:       true,
+}
+```
+
+## Web browser example
+Example for browser options (note that the interface used here *IAdMobAdsWebOptions* is different than the previous one):
+```typescript
+const options: IAdMobAdsWebOptions = {
+    publisherId:                    'ca-app-pub-XXXXXXXXXXXXXXXX'; // AdSense Publisher ID
+    adSlot:                         'AAAAAAAAAA';
+	interstitialAdId:               'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
+    bannerAtTop:                    false,
+    isTesting:                      false,
+    autoShowBanner:                 true,
+    autoShowInterstitial:           true,
+    secondsToShowCloseButton:       10,
+    secondsToCloseInterstitial:     10,
+    interstitialShowCloseButton:    true,
 }
 ```
 
@@ -69,15 +91,15 @@ Using either Cordova or Capacitor, you can optionally configure AdMob plugin wit
 
 ```typescript
 const bannerOptions = {
-	bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"
+	bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB'
 };
 
 admob.createBannerView();
 ```
 ```typescript
 const interstitialOptions = {
-	bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-	interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+	bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',
+	interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
 	autoShowInterstitial: true
 };
 
