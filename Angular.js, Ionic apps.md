@@ -32,11 +32,11 @@ var app = angular.module('myApp', ['admobModule']);
 app.config(['admobSvcProvider', function (admobSvcProvider) {
     // Optionally you can configure the options here:
     admobSvcProvider.setOptions({
-        bannerId:          "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
-        interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
-        tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",            // Optional
-        tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",        // Optional
-        tappxShare:           0.5                                        // Optional
+        bannerAdId:         "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
+        interstitialAdId:   "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
+        tappxIdiOS:         "/XXXXXXXXX/Pub-XXXX-iOS-IIII",            // Optional
+        tappxIdAndroid:     "/XXXXXXXXX/Pub-XXXX-Android-AAAA",        // Optional
+        tappxShare:         0.5                                        // Optional
     });
 
     // Optionally configure the events prefix (by default set to 'admob:')
@@ -86,14 +86,14 @@ And here it goes an example on how to manage interstitials:
 angular.module('myApp', ['admobModule'])
 
     .constant('AdmobConfig', {
-        bannerId: /(android)/i.test(navigator.userAgent) ? "ca-app-pub-XXXXXXXXXXXXXXXX/ANDROID_BANNER_ID" : "ca-app-pub-XXXXXXXXXXXXXXXX/IOS_BANNER_ID",
-        interstitialId: /(android)/i.test(navigator.userAgent) ? "ca-app-pub-XXXXXXXXXXXXXXXX/ANDROID_INTERSTITIAL_ID" : "ca-app-pub-XXXXXXXXXXXXXXXX/IOS_INTERSTITIAL_ID",
+        bannerAdId: /(android)/i.test(navigator.userAgent) ? "ca-app-pub-XXXXXXXXXXXXXXXX/ANDROID_BANNER_ID" : "ca-app-pub-XXXXXXXXXXXXXXXX/IOS_BANNER_ID",
+        interstitialAdId: /(android)/i.test(navigator.userAgent) ? "ca-app-pub-XXXXXXXXXXXXXXXX/ANDROID_INTERSTITIAL_ID" : "ca-app-pub-XXXXXXXXXXXXXXXX/IOS_INTERSTITIAL_ID",
     })
 
     .config(function (admobSvcProvider, AdmobConfig) {
         admobSvcProvider.setOptions({
-            bannerId: AdmobConfig.bannerId,
-            interstitialAdId: AdmobConfig.interstitialId,
+            bannerAdId: AdmobConfig.bannerAdId,
+            interstitialAdId: AdmobConfig.interstitialAdId,
             autoShowInterstitial: false,
         });
     })

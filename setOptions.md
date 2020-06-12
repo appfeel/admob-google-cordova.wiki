@@ -9,28 +9,23 @@ contributors:
   - miqmago
 ---
 # Ads Configuration
-This function requires an `AdmobOptions` object as a first parameter and returns a promise.
-
-## Cordova ##
-Set the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
+This function requires an `AdmobOptions` object as a first parameter and returns a promise. It sets the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
 
 ```typescript
-admob.setOptions(options);
+try {
+    await admob.setOptions(options);
+} catch (err) {
+    console.log('Error creating banner:', err);
+}
 ```
 
 * options: setup options (see [options](#admoboptions)).
 
-## Capacitor ## 
-
-```typescript
-AdMobAds.setOptions(options);
-```
-
 ## Options object
 A JSON object whith the following fields:
 
-* ***bannerId***: (Required) Your publisher id code from your AdMob account. [You can get it from AdMob](https://apps.admob.com/admob/signup). Set it to `"NONE"` (or whatever non blank) if you don't want to request AdMob ads. In previous versions this was called 'publisherId', which is deprecated.
-* **interstitialAdId**: (Optional) Your interstitial id code from your AdMob account. Defaults to `bannerId`.
+* ***bannerAdId***: (Required) Your publisher id code from your AdMob account. [You can get it from AdMob](https://apps.admob.com/admob/signup). Set it to `"NONE"` (or whatever non blank) if you don't want to request AdMob ads. In previous versions this was called 'publisherId', which is deprecated.
+* **interstitialAdId**: (Optional) Your interstitial id code from your AdMob account. Defaults to `bannerAdId`.
 * **tappxIdiOS**: (Optional) Your tappx id for iOS apps. **[You can get it from tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6)**. If Admob is configured, it is also used to backfill your lost inventory (when there are no Admob ads available).
 * **tappxIdAndroid**: (Optional) Your tappx id for Android apps. **[You can get it from tappx](http://www.tappx.com/?h=dec334d63287772de859bdb4e977fce6)**. If Admob is configured, it is also used to backfill your lost inventory (when there are no Admob ads available).
 * **tappxShare**: (Optional) If any of tappxId is present, it tells the percentage of traffic diverted to tappx. Defaults to 50% (0.5).
@@ -52,7 +47,7 @@ Available values are (see [Google Docs](https://developers.google.com/mobile%2Da
 *Example (those are also the default options, except tappxId's, which are empty by default):*
 ```typescript
 {
-	bannerId:			  "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+	bannerAdId:			  "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
 	interstitialAdId:     "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
 	tappxIdiOS:           "/XXXXXXXXX/Pub-XXXX-iOS-IIII",
 	tappxIdAndroid:       "/XXXXXXXXX/Pub-XXXX-Android-AAAA",
@@ -74,14 +69,14 @@ Using either Cordova or Capacitor, you can optionally configure AdMob plugin wit
 
 ```typescript
 const bannerOptions = {
-	bannerId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"
+	bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB"
 };
 
 admob.createBannerView();
 ```
 ```typescript
 const interstitialOptions = {
-	bannerId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
+	bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
 	interstitialAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
 	autoShowInterstitial: true
 };

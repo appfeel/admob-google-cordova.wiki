@@ -10,6 +10,9 @@ contributors:
 ---
 
 # Setup
+## Requirements
+Before following the setup make sure you have [Capacitor](https://capacitor.ionicframework.com/) in your project and you have added the corresponding platform (check the [official docs](https://capacitor.ionicframework.com/docs/getting%2Dstarted)).
+
 ## Install
 To install the plugin with Capacitor follow the next command lines:
 ```sh
@@ -96,35 +99,49 @@ In your app's Info.plist file, add a GADApplicationIdentifier key with a string 
 If you are willing to use this plugin in browser using Capacitor, make sure you register the plugin as a web plugin using '**registerWebPlugin()**'.
 Note that working on web, the '**deviceready**' event will not fire, therefore the functionality can be used from the beginning.
 
-<!--CODE-TABS:["javascript","angular"]ID:"capacitorfirststeps"-->
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitorfirststeps"-->
 <div class="code-sample" id="capacitorfirststeps">
-    <h3 class="hidden">Javascript</h3>
-    <div class="code javascript hidden">
+<h3 class="hidden">Stencil</h3>
+<div class="code stencil hidden">
 
 ```typescript
-import { Plugins, registerWebPlugin } from '@capacitor/core';
-let adMobAdsPlugin;
-async function showBanner() {
-    const options = {
-        isTesting: true,
-        bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // Android official test
-        isBannerAutoShow: true,
-    };
-    await adMobAdsPlugin.createBannerView(options);
-}
+import { Component, State } from '@stencil/core';
+import { Plugins } from '@capacitor/core';
+import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions } from 'admob-capacitor';
 
-let isDevice = true;
-if (!(/(android)/i.test(navigator.userAgent)) && !(/iPad|iPhone|iPod/i.test(navigator.userAgent))) {
-    isDevice = false;
-}
+@Component({
+    tag: 'app-home',
+    styleUrl: 'app-home.css',
+    shadow: false,
+})
+export class HomePage {
 
-if (isDevice) {
-    adMobAdsPlugin = Plugins.AdMobAds;
-    document.addEventListener('deviceready', async () => await showBanner(), false);
-} else {
-    registerWebPlugin(AdMobAds);
-    adMobAdsPlugin = Plugins.AdMobAds;
-    await showBanner();
+    @State() isDevice: boolean = true;
+
+    private adMobAdsPlugin: AdMobAdsPlugin;
+    private options: IAdMobAdsOptions;
+
+    setIsDevice() {
+        if (!(/(android)/i.test(navigator.userAgent)) && !(/iPad|iPhone|iPod/i.test(navigator.userAgent))) {
+            this.isDevice = false;
+        }
+    }
+
+    async componentWillLoad() {
+        this.setIsDevice();
+        if (!this.isDevice) {
+            Plugins.AdMobAds = AdMobAds;
+        }
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        this.options = {
+            bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // Android official test
+        };
+        try {
+            await this.adMobAdsPlugin.createBannerView(this.options);
+        } catch (err) {
+            console.log('createBannerView error', err);
+        }
+    }
 }
 ```
 </div>
@@ -162,13 +179,52 @@ export class HomePage implements OnInit {
 
     async showBanner() {
         const options = {
-            isTesting: true,
             bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // Android official test
-            isBannerAutoShow: true,
         };
         await this.adMobAdsPlugin.createBannerView(options);
     }
 }
 ```
 </div>
+<h3 class="hidden">React</h3>
+<div class="code react hidden">
+
+```typescript
+import React, { Component } from 'react';
+import { AdMobAdsPlugin, AdMobAds, IAdMobAdsOptions } from 'admob-capacitor';
+import { Plugins } from '@capacitor/core';
+
+export default class HomePage extends Component {
+    private adMobAdsPlugin: AdMobAdsPlugin;
+    private options: IAdMobAdsOptions;
+
+    constructor(props: any) {
+        super(props);
+        this.options = {
+            bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // Android official test
+        };
+        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+    }
+
+    getIsDevice() {
+        return /(android)/i.test(navigator.userAgent) || /iPad|iPhone|iPod/i.test(navigator.userAgent);
+    }
+
+    async componentDidMount() {
+        if (!this.getIsDevice()) {
+            this.adMobAdsPlugin = AdMobAds;
+        }
+        
+        try {
+            await this.adMobAdsPlugin.createBannerView(this.options);
+        } catch (err) {
+            console.log('createBannerView error', err);
+        }
+    }
+
+    render() {
+        return 'your page content';
+    }
+}
+```
 </div>
