@@ -148,6 +148,7 @@ export class HomePage {
 import { Component, OnInit } from '@angular/core';
 import { Plugins, registerWebPlugin } from '@capacitor/core';
 import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
+import { Platform } from '@ionic/angular';
 
 @Component({
     selector: 'app-home',
@@ -155,31 +156,32 @@ import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions } from 
 })
 export class HomePage implements OnInit {
 
-    private adMobAdsPlugin: AdMobAdsPlugin;
-    private options: IAdMobAdsOptions | IAdMobAdsWebOptions;
-
-    constructor() { }
+    constructor(private platform: Platform) { }
 
     async ngOnInit() {
+        let options: IAdMobAdsOptions | IAdMobAdsWebOptions;
         if (this.platform.is('ios') || this.platform.is('android')) {
             // Running on a mobile device
-            this.options = {
+            options = {
                 bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // AdMob Android official test
             };
         } else {
             // Running on a web browser
             registerWebPlugin(AdMobAds);
-            this.options = {
+            options = {
                 publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
                 adSlot: 'BBBBBBBBBB', // AdSense
             };
         }
-        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        await this.adMobAdsPlugin.createBannerView(this.options);
-        await this.adMobAdsPlugin.showBannerAd({ show: true });
+        const adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        try {
+            await adMobAdsPlugin.createBannerView(options);
+            await adMobAdsPlugin.showBannerAd({ show: true });
+        } catch (err) {
+            console.log('createBannerView error', err);
+        }
     }
 }
-
 ```
 </div>
 <h3 class="hidden">React</h3>
