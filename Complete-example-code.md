@@ -22,10 +22,10 @@ var admob = window.admob;
 var admobid;
 var adIds = {
     ios: {
-        bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',
+        bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB', // AdMob
     },
     android: {
-        bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',
+        bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB', // AdMob
     },
     web: {
         publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
@@ -36,12 +36,12 @@ var adIds = {
 function getOptions() {
     if (/android/i.test(navigator.userAgent)) {
         return adIds.android;
-    } else if (/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
-        return adIds.ios;
-    } else {
-        // Running on a web browser
-        return adIds.web;
     }
+    if (/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
+        return adIds.ios;
+    }
+    // Running on a web browser
+    return adIds.web;
 }
 
 async function onDeviceReady() {
@@ -76,31 +76,26 @@ initAds();
 
 ```typescript
 import { Component, OnInit } from '@angular/core';
-import { Plugins, registerWebPlugin } from '@capacitor/core';
-import { Platform } from '@ionic/angular';
+import { Platform } from 'ionic-angular';
 import { Admob } from '@ionic-native/admob';
 
 @Component({
     selector: 'app-home',
-    templateUrl: 'home.page.html',
+    templateUrl: 'home.html',
 })
 export class HomePage implements OnInit {
 
-    private adMobAdsPlugin: AdMobAdsPlugin;
-    private currentAdIds: any;
     private adIds = {
         ios: {
-            banner: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',
-            interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
+            bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB', // AdMob
         },
         android: {
-            banner: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',
-            interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
+            bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB', // AdMob
         },
         web: {
-            banner: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',
-            interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
-        }
+            publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
+            adSlot: 'BBBBBBBBBB', // AdSense
+        },
     };
 
     constructor(
@@ -108,28 +103,25 @@ export class HomePage implements OnInit {
         private admob: Admob,
     ) { }
 
-    async ngOnInit() {
-        await this.platform.ready();
-
-        // Select corresponding ads configuration depending on platform
+    getOptions() {
         if (this.platform.is('ios')) {
-            this.currentAdIds = adIds.ios;
-        } else if (this.platform.is('android')) {
-            this.currentAdIds = adIds.android;
-        } else {
-            this.currentAdIds = adIds.web;
+            return this.adIds.ios;
         }
-
-        await this.showBanner();
+        if (this.platform.is('android')) {
+            return this.adIds.android;
+        }
+        return this.adIds.web;
     }
 
-    async showBanner() {
-        const options = {
-            bannerAdId: this.currentAdIds.banner,
-            interstitialAdId: this.currentAdIds.interstitialAdId,
-        };
-        await this.admob.createBannerView(options);
-        await this.admob.requestInterstitialAd(options);
+    async ngOnInit() {
+        await this.platform.ready();
+        try {
+            await this.admob.setOptions(this.getOptions());
+            // display a banner at startup
+            await this.admob.createBannerView();
+        } catch (err) {
+            console.log('admob error', err);
+        }
     }
 }
 ```
@@ -171,12 +163,12 @@ export class HomePage {
     getOptions() {
         if (/android/i.test(navigator.userAgent)) {
             return this.adIds.android;
-        } else if (/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
-            return this.adIds.ios;
-        } else {
-            // Running on a web browser
-            return this.adIds.web;
         }
+        if (/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
+            return this.adIds.ios;
+        }
+        // Running on a web browser
+        return this.adIds.web;
     }
 
     getIsDevice() {
@@ -296,12 +288,12 @@ export default class HomePage extends Component {
     getOptions() {
         if (/android/i.test(navigator.userAgent)) {
             return this.adIds.android;
-        } else if (/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
-            return this.adIds.ios;
-        } else {
-            // Running on a web browser
-            return this.adIds.web;
         }
+        if (/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
+            return this.adIds.ios;
+        }
+        // Running on a web browser
+        return this.adIds.web;
     }
     
     getIsDevice() {
