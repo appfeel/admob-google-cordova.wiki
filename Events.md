@@ -16,7 +16,7 @@ AdMobAds Cordova library will use the same events for Android as for iOS (the iO
 Called when an ad is received.
 
 * event: JSON object.  
-*Example:* `{ adType : "banner" }`  
+*Example:* `{ adType : 'banner' }`  
   * adType can be `admob.AD_TYPE.BANNER` or `admob.AD_TYPE.INTERSTITIAL`
 
 ### Cordova
@@ -301,7 +301,7 @@ Called when an ad opens an overlay that covers the screen.
 Please note that `onPause` event is raised when an interstitial is shown.
 
 * event: JSON object.  
-*Example:* `{ adType : "banner" }`  
+*Example:* `{ adType : 'banner' }`  
   * adType can be `admob.AD_TYPE.BANNER` or `admob.AD_TYPE.INTERSTITIAL`
 
 ### Cordova
@@ -421,7 +421,7 @@ Called when the user is about to return to the application after clicking on an 
 Please note that `onResume` event is raised when an interstitial is closed.
 
 * event: JSON object.  
-*Example:* `{ adType : "banner" }`  
+*Example:* `{ adType : 'banner' }`  
   * adType can be `admob.AD_TYPE.BANNER` or `admob.AD_TYPE.INTERSTITIAL`
 
 ### Cordova
@@ -540,7 +540,7 @@ export default class HomePage extends Component {
 Called when the user has clicked an ad and lefts the current application.
 
 * event: JSON object.  
-*Example:* `{ adType : "banner" }`  
+*Example:* `{ adType : 'banner' }`  
   * adType can be `admob.AD_TYPE.BANNER`, `admob.AD_TYPE.INTERSTITIAL` or `admob.AD_TYPE.AD_TYPE_REWARDED`
 
 ### Cordova
@@ -659,7 +659,7 @@ export default class HomePage extends Component {
 Called when the user has earn the reward from a rewarded ad.
 
 * event: JSON object.  
-*Example:* `{ adType : "banner" }`  
+*Example:* `{ adType : 'banner' }`  
   * adType is `admob.AD_TYPE.AD_TYPE_REWARDED`
 
 ### Cordova
@@ -778,7 +778,7 @@ export default class HomePage extends Component {
 Called when the rewarded video ad has started.
 
 * event: JSON object.  
-*Example:* `{ adType : "banner" }`  
+*Example:* `{ adType : 'banner' }`  
   * adType is `admob.AD_TYPE.AD_TYPE_REWARDED`
 
 ### Cordova
@@ -897,7 +897,7 @@ export default class HomePage extends Component {
 Called when the rewarded video ad has been completed.
 
 * event: JSON object.  
-*Example:* `{ adType : "banner" }`  
+*Example:* `{ adType : 'banner' }`  
   * adType is `admob.AD_TYPE.AD_TYPE_REWARDED`
 
 ### Cordova

@@ -22,10 +22,10 @@ function onDeviceReady() {
 
     // Set AdMobAds options:
     admob.setOptions({
-        bannerAdId:         "YOUR_ADMOB_BANNER_ID",      // Required
-        interstitialAdId:   "YOUR_ADMOB_INTERSTITIAL_ID",   // Optional
-        tappxIdiOS:         "YOUR_TAPPX_IOS_ID",            // Optional
-        tappxIdAndroid:     "YOUR_TAPPX_ANDROID_ID",        // Optional
+        bannerAdId:         'YOUR_ADMOB_BANNER_ID',         // Required
+        interstitialAdId:   'YOUR_ADMOB_INTERSTITIAL_ID',   // Optional
+        tappxIdiOS:         'YOUR_TAPPX_IOS_ID',            // Optional
+        tappxIdAndroid:     'YOUR_TAPPX_ANDROID_ID',        // Optional
         tappxShare:         0.8                             // Optional
     });
 
@@ -36,7 +36,7 @@ function onDeviceReady() {
     admob.requestInterstitial();
 }
 
-document.addEventListener("deviceready", onDeviceReady, false);
+document.addEventListener('deviceready', onDeviceReady, false);
 ```
 
 If you don't specify tappxId, no tappx ad requests will be placed (even if you specify a tappxShare).
