@@ -48,4 +48,4 @@ Check here the source code for the <a href="https://github.com/appfeel/admob%2Dg
 
 ## Docs and Wiki
 <!--TODO: change https://api.control-live.bitgenoma.com/ for the real domain -->
-Check our plugin docs at <a href="https://github.com/appfeel/admob%2Dgoogle%2Dcordova/wiki" target="_blank">github wiki</a> and <a href="https://api.control%2Dlive.bitgenoma.com/" target="_blank">AdMobAds plugin website</a>.
+Check our plugin docs at <a href="https://api.control%2Dlive.bitgenoma.com/" target="_blank">our AdMobAds plugin website</a> and <a href="https://github.com/appfeel/admob%2Dgoogle%2Dcordova/wiki" target="_blank">github wiki</a>.
