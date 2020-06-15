@@ -50,7 +50,7 @@ function onAdLoaded(e) {
     if (e.adType === admob.AD_TYPE.INTERSTITIAL) {
         admob.showInterstitialAd();
         // Show an interstitial every 2 minutes
-        showNextInterstitial = setTimeout(function () {
+        setTimeout(function () {
             admob.requestInterstitialAd();
         }, 2 * 60 * 1000);
     }
@@ -140,12 +140,21 @@ export class HomePage implements OnInit {
             options = adIds.web;
         }
 
-        this.admob.onAdLoaded().subscribe(() => {
+        this.admob.onAdLoaded().subscribe(e => this.onAdLoaded(e));
 
-        })
-        await this.admob.createBannerView(options);
-        await this.admob.requestInterstitialAd(options);
+        this.admob.setOptions(options);
+        await this.admob.createBannerView();
+        await this.admob.requestInterstitialAd();
     }
+
+    onAdLoaded(e) {
+        if (e.adType === this.admob.AD_TYPE.INTERSTITIAL) {
+            this.admob.showInterstitialAd();
+            // Show an interstitial every 2 minutes
+            setTimeout(() => this.admob.requestInterstitialAd(), 2 * 60 * 1000);
+        }
+    }
+
 }
 ```
 </div>
@@ -175,14 +184,16 @@ export class HomePage {
     private adIds = {
         ios: {
             bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB', // AdMob
+            interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
         },
         android: {
             bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB', // AdMob
+            interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
         },
         web: {
-            publisherId: 'ca-pub-XXXXXXXXXXXXXXXX', // AdSense
+            publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
             adSlot: 'BBBBBBBBBB', // AdSense
-        }
+        },
     };
 
     getOptions() {
@@ -200,19 +211,34 @@ export class HomePage {
         return /android|iPad|iPhone|iPod/i.test(navigator.userAgent);
     }
 
+    onAdLoaded(e: IAdMobEvent) {
+        if (e.adType === this.adMobAdsPlugin.AD_TYPE.INTERSTITIAL) {
+            this.adMobAdsPlugin.showInterstitialAd();
+            // Show an interstitial every 2 minutes
+            setTimeout(() => this.adMobAdsPlugin.requestInterstitialAd(), 2 * 60 * 1000);
+        }
+    }
+
     async componentWillLoad() {
         const options: IAdMobAdsOptions | IAdMobAdsWebOptions = this.getOptions();
         if (!this.getIsDevice()) {
+            // Needs to be called manually, see https://github.com/ionic-team/capacitor/discussions/1985
             registerWebPlugin(AdMobAds);
         }
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+
         try {
+            this.adMobAdsPlugin.addListener('onAdLoaded', (e) => this.onAdLoaded(e));
             await this.adMobAdsPlugin.setOptions(options);
             await this.adMobAdsPlugin.createBannerView();
-            await this.adMobAdsPlugin.showBannerAd({ show: true });
+            await this.admob.requestInterstitialAd();
         } catch (err) {
             console.log('creating banner error', err);
         }
+    }
+
+    render() {
+        return 'your page content';
     }
 }
 ```
@@ -236,14 +262,16 @@ export class HomePage implements OnInit {
     private adIds = {
         ios: {
             bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB', // AdMob
+            interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
         },
         android: {
             bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB', // AdMob
+            interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
         },
         web: {
-            publisherId: 'ca-pub-XXXXXXXXXXXXXXXX', // AdSense
+            publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
             adSlot: 'BBBBBBBBBB', // AdSense
-        }
+        },
     };
 
     constructor(private platform: Platform) { }
@@ -264,16 +292,26 @@ export class HomePage implements OnInit {
         return this.platform.is('android') || this.platform.is('ios');
     }
 
+    onAdLoaded(e: IAdMobEvent) {
+        if (e.adType === this.adMobAdsPlugin.AD_TYPE.INTERSTITIAL) {
+            this.adMobAdsPlugin.showInterstitialAd();
+            // Show an interstitial every 2 minutes
+            setTimeout(() => this.adMobAdsPlugin.requestInterstitialAd(), 2 * 60 * 1000);
+        }
+    }
+
     async ngOnInit() {
         const options: IAdMobAdsOptions | IAdMobAdsWebOptions = await this.getOptions();
         if (!this.getIsDevice()) {
+            // Needs to be called manually, see https://github.com/ionic-team/capacitor/discussions/1985
             registerWebPlugin(AdMobAds);
         }
         this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
         try {
+            this.adMobAdsPlugin.addListener('onAdLoaded', (e) => this.onAdLoaded(e));
             await this.adMobAdsPlugin.setOptions(options);
             await this.adMobAdsPlugin.createBannerView();
-            await this.adMobAdsPlugin.showBannerAd({ show: true });
+            await this.admob.requestInterstitialAd();
         } catch (err) {
             console.log('creating banner error', err);
         }
@@ -295,14 +333,16 @@ export default class HomePage extends Component {
     private adIds = {
         ios: {
             bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB', // AdMob
+            interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
         },
         android: {
             bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB', // AdMob
+            interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
         },
         web: {
-            publisherId: 'ca-pub-XXXXXXXXXXXXXXXX', // AdSense
+            publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
             adSlot: 'BBBBBBBBBB', // AdSense
-        }
+        },
     };
 
     constructor(props: any) {
@@ -325,16 +365,26 @@ export default class HomePage extends Component {
         return /android|iPad|iPhone|iPod/i.test(navigator.userAgent);
     }
 
+    onAdLoaded(e: IAdMobEvent) {
+        if (e.adType === this.adMobAdsPlugin.AD_TYPE.INTERSTITIAL) {
+            this.adMobAdsPlugin.showInterstitialAd();
+            // Show an interstitial every 2 minutes
+            setTimeout(() => this.adMobAdsPlugin.requestInterstitialAd(), 2 * 60 * 1000);
+        }
+    }
+
     async componentDidMount() {
         const options: IAdMobAdsOptions | IAdMobAdsWebOptions = this.getOptions();
         if (!this.getIsDevice()) {
+            // Needs to be called manually, see https://github.com/ionic-team/capacitor/discussions/1985
             registerWebPlugin(AdMobAds);
             this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
         }
         try {
+            this.adMobAdsPlugin.addListener('onAdLoaded', (e) => this.onAdLoaded(e));
             await this.adMobAdsPlugin.setOptions(options);
             await this.adMobAdsPlugin.createBannerView();
-            await this.adMobAdsPlugin.showBannerAd({ show: true });
+            await this.admob.requestInterstitialAd();
         } catch (err) {
             console.log('creating banner error', err);
         }
