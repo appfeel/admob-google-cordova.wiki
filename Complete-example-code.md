@@ -200,7 +200,7 @@ export class HomePage {
         if (/android/i.test(navigator.userAgent)) {
             return this.adIds.android;
         }
-        if (/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
+        if (/ipad|iphone|ipod/i.test(navigator.userAgent)) {
             return this.adIds.ios;
         }
         // Running on a web browser
@@ -208,7 +208,7 @@ export class HomePage {
     }
 
     getIsDevice() {
-        return /android|iPad|iPhone|iPod/i.test(navigator.userAgent);
+        return /android|ipad|iphone|ipod/i.test(navigator.userAgent);
     }
 
     onAdLoaded(e: IAdMobEvent) {
@@ -354,7 +354,7 @@ export default class HomePage extends Component {
         if (/android/i.test(navigator.userAgent)) {
             return this.adIds.android;
         }
-        if (/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
+        if (/ipad|iphone|ipod/i.test(navigator.userAgent)) {
             return this.adIds.ios;
         }
         // Running on a web browser
@@ -362,7 +362,7 @@ export default class HomePage extends Component {
     }
     
     getIsDevice() {
-        return /android|iPad|iPhone|iPod/i.test(navigator.userAgent);
+        return /android|ipad|iphone|ipod/i.test(navigator.userAgent);
     }
 
     onAdLoaded(e: IAdMobEvent) {
