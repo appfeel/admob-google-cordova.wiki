@@ -11,7 +11,7 @@ contributors:
 
 # Setup
 ## Requirements
-Before following the setup make sure you have [Capacitor](https://capacitor.ionicframework.com/) in your project and you have added the corresponding platform (check the [official docs](https://capacitor.ionicframework.com/docs/getting%2Dstarted)).
+Before following the setup make sure you have <a href="https://capacitor.ionicframework.com/" target="_blank">Capacitor</a> in your project and you have added the corresponding platform (check the <a href="https://capacitor.ionicframework.com/docs/getting%2Dstarted" target="_blank">official docs</a>).
 
 ## Install
 To install the plugin with Capacitor follow the next command lines:
@@ -27,7 +27,7 @@ ionic cap sync
 
 ## Android
 ### Register to Capacitor
-Register plugin to your capacitor APP by editing your MainAcitivity.java (at path yourProject/android/app/src/main/java) to look like the following ([see official docs](https://capacitor.ionicframework.com/docs/plugins/android#export%2Dto%2Dcapacitor)):
+Register plugin to your capacitor APP by editing your MainAcitivity.java (at path yourProject/android/app/src/main/java) to look like the following (<a href="https://capacitor.ionicframework.com/docs/plugins/android#export%2Dto%2Dcapacitor" target="_blank">see official docs</a>):
 ```java
 package io.ionic.starter; // Mantain your own package here
 
@@ -51,7 +51,7 @@ public class MainActivity extends BridgeActivity {
 ```
 
 ### Google AdMob configuration
-Add your application id from AdMob in your AndroidManifest.xml (at path yourApp/android/app/src) inside the manifest tag ([see official docs](https://developers.google.com/admob/android/quick%2Dstart#update_your_androidmanifestxml)):
+Add your application id from AdMob in your AndroidManifest.xml (at path yourApp/android/app/src) inside the manifest tag (<a href="https://developers.google.com/admob/android/quick%2Dstart#update_your_androidmanifestxml" target="_blank">see official docs</a>):
 ```xml
 <meta-data
     android:name="com.google.android.gms.ads.APPLICATION_ID"
@@ -89,7 +89,7 @@ Therefore AndroidManifest.xml should look more or less like this:
 ## IOS
 ### Update your Info.plist
 In your app's Info.plist file, add a GADApplicationIdentifier key with a string value of your AdMob app ID (identified in the AdMob UI)
-([see the official docs](https://developers.google.com/admob/ios/quick%2Dstart)):
+(<a href="https://developers.google.com/admob/ios/quick%2Dstart" target="_blank">see the official docs</a>):
 ```xml
 <key>GADApplicationIdentifier</key>
 <string>ca-app-pub-3940256099942544~1458002511</string>
@@ -98,7 +98,7 @@ In your app's Info.plist file, add a GADApplicationIdentifier key with a string 
 ## Web
 If you are willing to use this plugin in browser using Capacitor, make sure you register the plugin as a web plugin using '**registerWebPlugin()**'.
 Note that working on web, the '**deviceready**' event will not fire, therefore the functionality can be used from the beginning.<br>
-In browser we need to use [AdSense](https://support.google.com/adsense/answer/7328564) instead of [AdMob](https://support.google.com/admob/answer/7356219). Make sure your options are adapted, like this:
+In browser we need to use <a href="https://support.google.com/adsense/answer/7328564" target="_blank">AdSense</a> instead of <a href="https://support.google.com/admob/answer/7356219" target="_blank">AdMob</a>. Make sure your options are adapted, like this:
 
 <!--CODE-TABS:["stencil","angular","react"]ID:"capacitorfirststeps"-->
 <div class="code-sample" id="capacitorfirststeps">
