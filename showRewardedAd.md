@@ -99,20 +99,20 @@ function registerAdEvents() {
     document.addEventListener(admob.events.onRewardedAdVideoCompleted, onRewardedAdVideoCompleted);
     document.addEventListener(admob.events.onAdClosed, onAdClosed);
 
-    document.addEventListener("pause", onPause, false);
-    document.addEventListener("resume", onResume, false);
+    document.addEventListener('pause', onPause, false);
+    document.addEventListener('resume', onResume, false);
 }
 
 async function initAds() {
     if (admob) {
         var adIds = {
             ios : {
-                bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-                rewarded: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+                bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',
+                rewarded: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
             },
             android : {
-                bannerAdId: "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",
-                rewarded: "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+                bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',
+                rewarded: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
             }
         };
 
@@ -146,5 +146,5 @@ async function onDeviceReady() {
     }
 }
 
-document.addEventListener("deviceready", onDeviceReady, false);
+document.addEventListener('deviceready', onDeviceReady, false);
 ```

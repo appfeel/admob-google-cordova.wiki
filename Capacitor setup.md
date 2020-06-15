@@ -11,23 +11,25 @@ contributors:
 
 # Setup
 ## Requirements
-Before following the setup make sure you have [Capacitor](https://capacitor.ionicframework.com/) in your project and you have added the corresponding platform (check the [official docs](https://capacitor.ionicframework.com/docs/getting%2Dstarted)).
+Make sure you have <a href="https://capacitor.ionicframework.com/" target="_blank">Capacitor</a> properly configured with the corresponding android or ios platform (see <a href="https://capacitor.ionicframework.com/docs/getting%2Dstarted" target="_blank">official docs</a>).
 
 ## Install
-To install the plugin with Capacitor follow the next command lines:
+
+Install the plugin as a standard npm package:
+
 ```sh
 npm install admob-capacitor
 ```
 
-*Note that depending on how you installed capacitor, you will access it by using one of the following commands:
+Depending on how you installed Capacitor, sync the project using the corresponding instruction:
 ```sh
 npx cap sync
 ionic cap sync
 ```
 
 ## Android
-### Register to Capacitor
-Register plugin to your capacitor APP by editing your MainAcitivity.java (at path yourProject/android/app/src/main/java) to look like the following ([see official docs](https://capacitor.ionicframework.com/docs/plugins/android#export%2Dto%2Dcapacitor)):
+### Initialize the plugin
+Register the plugin in Android app by editing the `MainAcitivity.java`, located at `yourProject/android/app/src/main/java`. It should look like the following one (<a href="https://capacitor.ionicframework.com/docs/plugins/android#export%2Dto%2Dcapacitor" target="_blank">see official docs</a>):
 ```java
 package io.ionic.starter; // Mantain your own package here
 
@@ -42,25 +44,28 @@ public class MainActivity extends BridgeActivity {
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
 
-// Initializes the Bridge
+    // Initializes the Bridge
     this.init(savedInstanceState, new ArrayList<Class<? extends Plugin>>() {{
-      add(AdMobAds.class); // Add AdMobAds as a Capacitor Plugin
+      add(AdMobAds.class); // Add AdMobAds Capacitor Plugin
     }});
   }
 }
 ```
 
 ### Google AdMob configuration
-Add your application id from AdMob in your AndroidManifest.xml (at path yourApp/android/app/src) inside the manifest tag ([see official docs](https://developers.google.com/admob/android/quick%2Dstart#update_your_androidmanifestxml)):
+Add AdMob application id inside `AndroidManifest.xml`, located at `yourApp/android/app/src`.
+
+See how to get your app id <a href="https://support.google.com/admob/answer/7356431" target="_blank">here</a>. If you don't have an admob account yet, you can use the official android demo application ID: `ca-app-pub-3940256099942544~3347511713`.
+
+Place it inside `meta-data` tag (<a href="https://developers.google.com/admob/android/quick%2Dstart#update_your_androidmanifestxml" target="_blank">see official docs</a>):
+
 ```xml
 <meta-data
     android:name="com.google.android.gms.ads.APPLICATION_ID"
     android:value="ca-app-pub-3940256099942544~3347511713"/>
 ```
 
-If you don't have any admob account and want to test it use the official android demo application ID: "ca-app-pub-3940256099942544~3347511713" used in the sample code.
-
-Therefore AndroidManifest.xml should look more or less like this:
+At the end, `AndroidManifest.xml` should look like this:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <application
@@ -87,17 +92,23 @@ Therefore AndroidManifest.xml should look more or less like this:
 ```
 
 ## IOS
-### Update your Info.plist
-In your app's Info.plist file, add a GADApplicationIdentifier key with a string value of your AdMob app ID (identified in the AdMob UI)
-([see the official docs](https://developers.google.com/admob/ios/quick%2Dstart)):
+### Update Info.plist
+Add `GADApplicationIdentifier` key with the AdMob app id as string value inside `Info.plist`
+(<a href="https://developers.google.com/admob/ios/quick%2Dstart" target="_blank">see the official docs</a>).
+
+See how to get your app id <a href="https://support.google.com/admob/answer/7356431" target="_blank">here</a>. If you don't have an admob account yet, you can use the official android demo application ID: `ca-app-pub-3940256099942544~3347511713`.
+
 ```xml
 <key>GADApplicationIdentifier</key>
 <string>ca-app-pub-3940256099942544~1458002511</string>
 ```
 
+
 ## Web
-If you are willing to use this plugin in browser using Capacitor, make sure you register the plugin as a web plugin using '**registerWebPlugin()**'.
-Note that working on web, the '**deviceready**' event will not fire, therefore the functionality can be used from the beginning.
+If you are willing to use this plugin in browser using Capacitor, make sure to register the plugin as a web plugin using `registerWebPlugin()`.
+Note that the `deviceready` event will not be fired in browsers and the plugin will be immediately available after page loaded.
+
+In browser it is required to use <a href="https://support.google.com/adsense/answer/7328564" target="_blank">AdSense</a> instead of <a href="https://support.google.com/admob/answer/7356219" target="_blank">AdMob</a>. Make sure to properly configure it:
 
 <!--CODE-TABS:["stencil","angular","react"]ID:"capacitorfirststeps"-->
 <div class="code-sample" id="capacitorfirststeps">
@@ -105,9 +116,9 @@ Note that working on web, the '**deviceready**' event will not fire, therefore t
 <div class="code stencil hidden">
 
 ```typescript
-import { Component, State } from '@stencil/core';
-import { Plugins } from '@capacitor/core';
-import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions } from 'admob-capacitor';
+import { Component } from '@stencil/core';
+import { Plugins, registerWebPlugin } from '@capacitor/core';
+import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
 
 @Component({
     tag: 'app-home',
@@ -116,28 +127,23 @@ import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions } from 'admob-capacitor';
 })
 export class HomePage {
 
-    @State() isDevice: boolean = true;
-
-    private adMobAdsPlugin: AdMobAdsPlugin;
-    private options: IAdMobAdsOptions;
-
-    setIsDevice() {
-        if (!(/(android)/i.test(navigator.userAgent)) && !(/iPad|iPhone|iPod/i.test(navigator.userAgent))) {
-            this.isDevice = false;
-        }
-    }
-
     async componentWillLoad() {
-        this.setIsDevice();
-        if (!this.isDevice) {
-            Plugins.AdMobAds = AdMobAds;
+        let options: IAdMobAdsOptions | IAdMobAdsWebOptions;
+        if (/android|iPad|iPhone|iPod/i.test(navigator.userAgent)) {
+            options = {
+                bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // AdMob Android official test
+            };
+        } else {
+            registerWebPlugin(AdMobAds);
+            options = {
+                publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
+                adSlot: 'BBBBBBBBBB', // AdSense
+            };
         }
-        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        this.options = {
-            bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // Android official test
-        };
+        const adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
         try {
-            await this.adMobAdsPlugin.createBannerView(this.options);
+            await adMobAdsPlugin.createBannerView(options);
+            await adMobAdsPlugin.showBannerAd({ show: true });
         } catch (err) {
             console.log('createBannerView error', err);
         }
@@ -151,37 +157,39 @@ export class HomePage {
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { Plugins, registerWebPlugin } from '@capacitor/core';
+import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
 import { Platform } from '@ionic/angular';
-import { AdMobAds } from 'admob-capacitor';
 
 @Component({
     selector: 'app-home',
-    templateUrl: 'home.page.html',
+    templateUrl: 'home.html',
 })
 export class HomePage implements OnInit {
-
-    private adMobAdsPlugin: AdMobAdsPlugin | any;
 
     constructor(private platform: Platform) { }
 
     async ngOnInit() {
+        let options: IAdMobAdsOptions | IAdMobAdsWebOptions;
         if (this.platform.is('ios') || this.platform.is('android')) {
             // Running on a mobile device
-            this.adMobAdsPlugin = Plugins.AdMobAds;
-            await this.platform.ready();
+            options = {
+                bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // AdMob Android official test
+            };
         } else {
             // Running on a web browser
             registerWebPlugin(AdMobAds);
-            this.adMobAdsPlugin = Plugins.AdMobAds;
+            options = {
+                publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
+                adSlot: 'BBBBBBBBBB', // AdSense
+            };
         }
-        await this.showBanner();
-    }
-
-    async showBanner() {
-        const options = {
-            bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // Android official test
-        };
-        await this.adMobAdsPlugin.createBannerView(options);
+        const adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
+        try {
+            await adMobAdsPlugin.createBannerView(options);
+            await adMobAdsPlugin.showBannerAd({ show: true });
+        } catch (err) {
+            console.log('createBannerView error', err);
+        }
     }
 }
 ```
@@ -191,32 +199,28 @@ export class HomePage implements OnInit {
 
 ```typescript
 import React, { Component } from 'react';
-import { AdMobAdsPlugin, AdMobAds, IAdMobAdsOptions } from 'admob-capacitor';
-import { Plugins } from '@capacitor/core';
+import { AdMobAdsPlugin, AdMobAds, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
+import { Plugins, registerWebPlugin } from '@capacitor/core';
 
 export default class HomePage extends Component {
-    private adMobAdsPlugin: AdMobAdsPlugin;
-    private options: IAdMobAdsOptions;
-
-    constructor(props: any) {
-        super(props);
-        this.options = {
-            bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // Android official test
-        };
-        this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-    }
-
-    getIsDevice() {
-        return /(android)/i.test(navigator.userAgent) || /iPad|iPhone|iPod/i.test(navigator.userAgent);
-    }
 
     async componentDidMount() {
-        if (!this.getIsDevice()) {
-            this.adMobAdsPlugin = AdMobAds;
+        let options: IAdMobAdsOptions | IAdMobAdsWebOptions;
+        if (/android|iPad|iPhone|iPod/i.test(navigator.userAgent)) {
+            options = {
+                bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // AdMob Android official test
+            };
+        } else {
+            registerWebPlugin(AdMobAds);
+            options = {
+                publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
+                adSlot: 'BBBBBBBBBB', // AdSense
+            };
         }
-        
+        const adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
         try {
-            await this.adMobAdsPlugin.createBannerView(this.options);
+            await adMobAdsPlugin.createBannerView(options);
+            await adMobAdsPlugin.showBannerAd({ show: true });
         } catch (err) {
             console.log('createBannerView error', err);
         }

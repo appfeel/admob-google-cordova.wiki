@@ -37,5 +37,5 @@
     * [Promise VS Callback](./Promise%20vs%20Callback)
     * [Contribution Log](./Change%20Log)
     * [Angular.js, Ionic apps](./Angular.js,%20Ionic%20apps)
-    * [Ionic 2 example](./ionic2)
+    * [Ionic 2 example](./Ionic2)
     * [Contributing](./Contributing)

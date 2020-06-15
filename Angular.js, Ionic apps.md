@@ -12,7 +12,7 @@ contributors:
 AngularJS (also known as Angular 1) is the prior version of Angular 2 and forward versions.
 This plugin also supports Ionic apps which still use Angular.js in three simple steps (doesn't need ngCordova):
 
-- Install the plugin as usual ([see here](./Setup)):
+- Install the plugin as usual ([see here](./cordova%2Dsetup)):
 
 ```
 ionic plugin add cordova-admob
@@ -32,10 +32,10 @@ var app = angular.module('myApp', ['admobModule']);
 app.config(['admobSvcProvider', function (admobSvcProvider) {
     // Optionally you can configure the options here:
     admobSvcProvider.setOptions({
-        bannerAdId:         "ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB",  // Required
-        interstitialAdId:   "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",  // Optional
-        tappxIdiOS:         "/XXXXXXXXX/Pub-XXXX-iOS-IIII",            // Optional
-        tappxIdAndroid:     "/XXXXXXXXX/Pub-XXXX-Android-AAAA",        // Optional
+        bannerAdId:         'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',  // Required
+        interstitialAdId:   'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',  // Optional
+        tappxIdiOS:         '/XXXXXXXXX/Pub-XXXX-iOS-IIII',            // Optional
+        tappxIdAndroid:     '/XXXXXXXXX/Pub-XXXX-Android-AAAA',        // Optional
         tappxShare:         0.5                                        // Optional
     });
 
@@ -86,8 +86,8 @@ And here it goes an example on how to manage interstitials:
 angular.module('myApp', ['admobModule'])
 
     .constant('AdmobConfig', {
-        bannerAdId: /(android)/i.test(navigator.userAgent) ? "ca-app-pub-XXXXXXXXXXXXXXXX/ANDROID_BANNER_ID" : "ca-app-pub-XXXXXXXXXXXXXXXX/IOS_BANNER_ID",
-        interstitialAdId: /(android)/i.test(navigator.userAgent) ? "ca-app-pub-XXXXXXXXXXXXXXXX/ANDROID_INTERSTITIAL_ID" : "ca-app-pub-XXXXXXXXXXXXXXXX/IOS_INTERSTITIAL_ID",
+        bannerAdId: /(android)/i.test(navigator.userAgent) ? 'ca-app-pub-XXXXXXXXXXXXXXXX/ANDROID_BANNER_ID' : 'ca-app-pub-XXXXXXXXXXXXXXXX/IOS_BANNER_ID',
+        interstitialAdId: /(android)/i.test(navigator.userAgent) ? 'ca-app-pub-XXXXXXXXXXXXXXXX/ANDROID_INTERSTITIAL_ID' : 'ca-app-pub-XXXXXXXXXXXXXXXX/IOS_INTERSTITIAL_ID',
     })
 
     .config(function (admobSvcProvider, AdmobConfig) {
