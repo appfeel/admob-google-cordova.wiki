@@ -95,12 +95,12 @@ See how to get your app id <a href="https://support.google.com/admob/answer/7356
 
 ## Web
 If you are willing to use this plugin in browser using Capacitor, make sure to register the plugin as a web plugin using `registerWebPlugin()`.
-Note that the `deviceready` event will not be fired in browsers and the plugin will be immediately available after page loaded.
+Note that the `deviceready` event will not be fired in browsers and the plugin will be immediately available after page has loaded.
 
-In browser it is required to use <a href="https://support.google.com/adsense/answer/7328564" target="_blank">AdSense</a> instead of <a href="https://support.google.com/admob/answer/7356219" target="_blank">AdMob</a>. Make sure to properly configure it:
+In browser it is required to use <a href="https://support.google.com/adsense/answer/7328564" target="_blank">AdSense</a> instead of <a href="https://support.google.com/admob/answer/7356219" target="_blank">AdMob</a>. Make sure to properly configure it like the following:
 
-<!--CODE-TABS:["stencil","angular","react"]ID:"capacitorfirststeps"-->
-<div class="code-sample" id="capacitorfirststeps">
+<!--CODE-TABS:["stencil","angular","react"]ID:"capacitorsetup"-->
+<div class="code-sample" id="capacitorsetup">
 <h3 class="hidden">Stencil</h3>
 <div class="code stencil hidden">
 
@@ -132,7 +132,6 @@ export class HomePage {
         const adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
         try {
             await adMobAdsPlugin.createBannerView(options);
-            await adMobAdsPlugin.showBannerAd({ show: true });
         } catch (err) {
             console.log('createBannerView error', err);
         }
@@ -175,7 +174,6 @@ export class HomePage implements OnInit {
         const adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
         try {
             await adMobAdsPlugin.createBannerView(options);
-            await adMobAdsPlugin.showBannerAd({ show: true });
         } catch (err) {
             console.log('createBannerView error', err);
         }
@@ -188,8 +186,8 @@ export class HomePage implements OnInit {
 
 ```typescript
 import React, { Component } from 'react';
-import { AdMobAdsPlugin, AdMobAds, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
 import { Plugins, registerWebPlugin } from '@capacitor/core';
+import { AdMobAdsPlugin, AdMobAds, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
 
 export default class HomePage extends Component {
 
@@ -209,7 +207,6 @@ export default class HomePage extends Component {
         const adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
         try {
             await adMobAdsPlugin.createBannerView(options);
-            await adMobAdsPlugin.showBannerAd({ show: true });
         } catch (err) {
             console.log('createBannerView error', err);
         }
