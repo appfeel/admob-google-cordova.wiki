@@ -105,8 +105,8 @@ In browser it is required to use <a href="https://support.google.com/adsense/ans
 <div class="code stencil hidden">
 
 ```typescript
-import { Component } from '@stencil/core';
 import { Plugins, registerWebPlugin } from '@capacitor/core';
+import { Component } from '@stencil/core';
 import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
 
 @Component({
@@ -117,24 +117,17 @@ import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions } from 
 export class HomePage {
 
     async componentWillLoad() {
-        let options: IAdMobAdsOptions | IAdMobAdsWebOptions;
-        if (/android|iPad|iPhone|iPod/i.test(navigator.userAgent)) {
-            options = {
-                bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // AdMob Android official test
-            };
-        } else {
-            registerWebPlugin(AdMobAds);
-            options = {
-                publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
-                adSlot: 'BBBBBBBBBB', // AdSense
-            };
-        }
+        registerWebPlugin(AdMobAds);
         const adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        try {
-            await adMobAdsPlugin.createBannerView(options);
-        } catch (err) {
-            console.log('createBannerView error', err);
-        }
+        let options: IAdMobAdsOptions | IAdMobAdsWebOptions = {
+            publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
+            adSlot: 'BBBBBBBBBB', // AdSense
+        };
+        await adMobAdsPlugin.createBannerView(options);
+    }
+
+    render() {
+        return 'Awesome monetized content';
     }
 }
 ```
@@ -146,7 +139,6 @@ export class HomePage {
 import { Component, OnInit } from '@angular/core';
 import { Plugins, registerWebPlugin } from '@capacitor/core';
 import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
-import { Platform } from '@ionic/angular';
 
 @Component({
     selector: 'app-home',
@@ -154,29 +146,16 @@ import { Platform } from '@ionic/angular';
 })
 export class HomePage implements OnInit {
 
-    constructor(private platform: Platform) { }
+    constructor() { }
 
     async ngOnInit() {
-        let options: IAdMobAdsOptions | IAdMobAdsWebOptions;
-        if (this.platform.is('ios') || this.platform.is('android')) {
-            // Running on a mobile device
-            options = {
-                bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // AdMob Android official test
-            };
-        } else {
-            // Running on a web browser
-            registerWebPlugin(AdMobAds);
-            options = {
-                publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
-                adSlot: 'BBBBBBBBBB', // AdSense
-            };
-        }
+        registerWebPlugin(AdMobAds);
         const adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        try {
-            await adMobAdsPlugin.createBannerView(options);
-        } catch (err) {
-            console.log('createBannerView error', err);
-        }
+        let options: IAdMobAdsOptions | IAdMobAdsWebOptions = {
+            publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
+            adSlot: 'BBBBBBBBBB', // AdSense
+        };
+        await adMobAdsPlugin.createBannerView(options);
     }
 }
 ```
@@ -192,28 +171,17 @@ import { AdMobAdsPlugin, AdMobAds, IAdMobAdsOptions, IAdMobAdsWebOptions } from 
 export default class HomePage extends Component {
 
     async componentDidMount() {
-        let options: IAdMobAdsOptions | IAdMobAdsWebOptions;
-        if (/android|iPad|iPhone|iPod/i.test(navigator.userAgent)) {
-            options = {
-                bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // AdMob Android official test
-            };
-        } else {
-            registerWebPlugin(AdMobAds);
-            options = {
-                publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
-                adSlot: 'BBBBBBBBBB', // AdSense
-            };
-        }
+        registerWebPlugin(AdMobAds);
         const adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
-        try {
-            await adMobAdsPlugin.createBannerView(options);
-        } catch (err) {
-            console.log('createBannerView error', err);
-        }
+        let options: IAdMobAdsOptions | IAdMobAdsWebOptions = {
+            publisherId: 'ca-app-pub-XXXXXXXXXXXXXXXX', // AdSense
+            adSlot: 'BBBBBBBBBB', // AdSense
+        };
+        await adMobAdsPlugin.createBannerView(options);
     }
 
     render() {
-        return 'your page content';
+        return 'Awesome monetized content';
     }
 }
 ```

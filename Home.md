@@ -1,14 +1,14 @@
 # Getting started
-Welcome to Google AdMob plugin. It allows you to **MONETIZE** your apps easily. It is easy to install and fast to implement.
+Welcome to Google AdMob plugin. It allows you to **MONETIZE** Cordova, Phonegap, Ionic, Capacitor HTML5 hybrid apps easily. It is easy to install and fast to implement.
 
 ## Compatibility
 This plugin is compatible with
 - [**Capacitor**](./capacitor-first-steps)
 - [**Cordova & Phonegap**](./cordova-first-steps)
 
-It is available for **Android**, **IOS** and **Web apps**, using the same methods in every platform.
-<br>
-You can use it with plain Javascript, or along with frameworks like **Angular**, **React**, **Stencil**, **Vue** and any other you can name!
+It is available for **Android**, **iOS** and **Web apps**, using the same methods in every platform.
+
+You can use it with plain **Javascript**, or along with frameworks like **Angular**, **React**, **Stencil**, **Vue** and any other you can name!
 
 ## Easy to use
 With this plugin you can show AdMob ads as easy as:
