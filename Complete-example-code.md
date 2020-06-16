@@ -19,6 +19,7 @@ contributors:
 
 ```typescript
 var admob = window.admob;
+var options;
 var adIds = {
     ios: {
         bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB',
@@ -35,6 +36,22 @@ var adIds = {
 };
 
 function onDeviceReady() {
+    var admobIds;
+    if (/android/i.test(navigator.userAgent)) {
+        admobIds = adIds.android;
+    } else if (/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
+        admobIds = adIds.ios;
+    } else {
+        // Running on a web browser
+        admobIds = adIds.web;
+    }
+
+    options = Object.assign(admobIds, {
+        autoShowInterstitial: true,
+    });
+
+    admob.setOptions(options);
+    registerAdEvents();
     document.removeEventListener('deviceready', onDeviceReady, false);
     if (admob) {
         // display a banner at startup
@@ -65,21 +82,6 @@ function registerAdEvents() {
 }
 
 function initAds() {
-    var admobIds;
-    if (/android/i.test(navigator.userAgent)) {
-        admobIds = adIds.android;
-    } else if (/iPad|iPhone|iPod/i.test(navigator.userAgent)) {
-        admobIds = adIds.ios;
-    } else {
-        // Running on a web browser
-        admobIds = adIds.web;
-    }
-    var options = Object.assign(admobIds, {
-        autoShowInterstitial: true,
-    });
-    admob.setOptions(options);
-    registerAdEvents();
-
     if (/android|iPad|iPhone|iPod/i.test(navigator.userAgent)) {
         // mobile platform
         document.addEventListener('deviceready', onDeviceReady, false);
@@ -133,11 +135,11 @@ export class HomePage implements OnInit {
 
         // Select corresponding ads configuration depending on platform
         if (this.platform.is('ios')) {
-            options = adIds.ios;
+            options = this.adIds.ios;
         } else if (this.platform.is('android')) {
-            options = adIds.android;
+            options = this.adIds.android;
         } else {
-            options = adIds.web;
+            options = this.adIds.web;
         }
 
         this.admob.onAdLoaded().subscribe(e => this.onAdLoaded(e));
