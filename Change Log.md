@@ -1,14 +1,3 @@
----
-title: Change Log
-description: Change Log
-url: /change-log
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
-
 # Change log
 ## Jan-2019 ##
 

@@ -1,13 +1,3 @@
----
-title: AngularJS & Ionic apps
-description: AngularJS, Ionic apps
-url: /angular-ionic
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # AngularJS APP support
 AngularJS (also known as Angular 1) is the prior version of Angular 2 and forward versions.
 This plugin also supports Ionic apps which still use Angular.js in three simple steps (doesn't need ngCordova):

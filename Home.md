@@ -1,13 +1,3 @@
----
-title: Google AdMob Plugin for Capacitor & Cordova
-description: Google AdMob Plugin for Capacitor & Cordova
-url: /Home
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # Getting started
 Welcome to Google AdMob plugin. It allows you to **MONETIZE** your apps easily. It is easy to install and fast to implement.
 

@@ -1,0 +1,255 @@
+{
+    "Angular.js, Ionic apps.md": {
+        "title": "AngularJS, Ionic apps",
+        "description": "AngularJS, Ionic apps",
+        "url": "/angular-ionic",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Capacitor first steps.md": {
+        "title": "Capacitor first steps",
+        "description": "Capacitor first steps",
+        "url": "/capacitor-first-steps",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Capacitor setup.md": {
+        "title": "Capacitor Setup",
+        "description": "Capacitor Setup",
+        "url": "/capacitor-setup",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Change Log.md": {
+        "title": "Change Log",
+        "description": "Change Log",
+        "url": "/change-log",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Complete-example-code.md": {
+        "title": "AdMob complete example code",
+        "description": "AdMob complete example code",
+        "url": "/complete-example-code",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Contributing.md": {
+        "title": "Contributing",
+        "description": "Contributing",
+        "url": "/contributing",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Cordova first steps.md": {
+        "title": "Cordova-Phonegap first steps",
+        "description": "Cordova-Phonegap first steps",
+        "url": "/cordova-first-steps",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Cordova setup.md": {
+        "title": "Cordova - Phonegap Setup",
+        "description": "Cordova - Phonegap Setup",
+        "url": "/cordova-setup",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "createBannerView.md": {
+        "title": "Create banner view",
+        "description": "Create banner view",
+        "url": "/create-banner-view",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "destroyBannerView.md": {
+        "title": "Destroy banner view",
+        "description": "Destroy banner view",
+        "url": "/destroy-banner-view",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Events.md": {
+        "title": "Events",
+        "description": "Events",
+        "url": "/Events",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Home.md": {
+        "title": "Google AdMob Plugin for Capacitor & Cordova",
+        "description": "Google AdMob Plugin for Capacitor & Cordova",
+        "url": "/Home",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Ionic2.md": {
+        "title": "Ionic 2 example using Cordova",
+        "description": "Ionic 2 example using Cordova",
+        "url": "/ionic2",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Promise vs Callback.md": {
+        "title": "Promise vs Callback",
+        "description": "Promise vs Callback",
+        "url": "/promise-vs-callback",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "requestInterstitialAd.md": {
+        "title": "Request interstitial ad",
+        "description": "Request interstitial ad",
+        "url": "/request-interstitial-ad",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "requestRewardedAd.md": {
+        "title": "Request rewarded ad",
+        "description": "Request rewarded ad",
+        "url": "/request-rewarded-ad",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Screenshots.md": {
+        "title": "Screenshots",
+        "description": "Screenshots",
+        "url": "/screenshots",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "setOptions.md": {
+        "title": "Set options",
+        "description": "Set options",
+        "url": "/set-options",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "showBannerAd.md": {
+        "title": "Show banner ad",
+        "description": "Show banner ad",
+        "url": "/show-banner-ad",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "showInterstitialAd.md": {
+        "title": "Show interstitial ad",
+        "description": "Show interstitial ad",
+        "url": "/show-interstitial-ad",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "showRewardedAd.md": {
+        "title": "Show rewarded ad",
+        "description": "Show rewarded ad",
+        "url": "/show-rewarded-ad",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Tappx-configuration.md": {
+        "title": "Tappx configuration",
+        "description": "Tappx configuration",
+        "url": "/tappx-configuration",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
+    "Testimonials.md": {
+        "title": "Testimonials",
+        "description": "Testimonials",
+        "url": "/testimonials",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    }
+}

@@ -1,13 +1,3 @@
----
-title: Show banner ad
-description: Show banner ad
-url: /show-banner-ad
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # showBannerAd()
 Show banner ads. You must call [createBannerView](./createBannerView) first, otherwise an exception will be thrown and no ads will be shown.
 

@@ -1,13 +1,3 @@
----
-title: Screenshots
-description: Screenshots
-url: /screenshots
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # Screenshots
 ## iPhone
 

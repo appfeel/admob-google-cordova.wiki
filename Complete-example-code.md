@@ -1,14 +1,3 @@
----
-title: AdMob complete example code
-description: AdMob complete example code
-url: /complete-example-code
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
-
 # Example code
 ## Cordova
 
@@ -173,7 +162,7 @@ export class HomePage implements OnInit {
 ```typescript
 import { Component } from '@stencil/core';
 import { Plugins, registerWebPlugin } from '@capacitor/core';
-import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
+import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions, IAdMobEvent, AD_TYPE } from 'admob-capacitor';
 
 @Component({
     tag: 'app-home',
@@ -214,7 +203,7 @@ export class HomePage {
     }
 
     onAdLoaded(e: IAdMobEvent) {
-        if (e.adType === this.adMobAdsPlugin.AD_TYPE.INTERSTITIAL) {
+        if (e.adType === AD_TYPE.INTERSTITIAL) {
             this.adMobAdsPlugin.showInterstitialAd();
             // Show an interstitial every 2 minutes
             setTimeout(() => this.adMobAdsPlugin.requestInterstitialAd(), 2 * 60 * 1000);
@@ -233,7 +222,7 @@ export class HomePage {
             this.adMobAdsPlugin.addListener('onAdLoaded', (e) => this.onAdLoaded(e));
             await this.adMobAdsPlugin.setOptions(options);
             await this.adMobAdsPlugin.createBannerView();
-            await this.admob.requestInterstitialAd();
+            await this.adMobAdsPlugin.requestInterstitialAd();
         } catch (err) {
             console.log('creating banner error', err);
         }
@@ -252,7 +241,7 @@ export class HomePage {
 import { Component, OnInit } from '@angular/core';
 import { Plugins, registerWebPlugin } from '@capacitor/core';
 import { Platform } from '@ionic/angular';
-import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
+import { AdMobAds, AdMobAdsPlugin, IAdMobAdsOptions, IAdMobAdsWebOptions, IAdMobEvent, AD_TYPE } from 'admob-capacitor';
 
 @Component({
     selector: 'app-home',
@@ -295,7 +284,7 @@ export class HomePage implements OnInit {
     }
 
     onAdLoaded(e: IAdMobEvent) {
-        if (e.adType === this.adMobAdsPlugin.AD_TYPE.INTERSTITIAL) {
+        if (e.adType === AD_TYPE.INTERSTITIAL) {
             this.adMobAdsPlugin.showInterstitialAd();
             // Show an interstitial every 2 minutes
             setTimeout(() => this.adMobAdsPlugin.requestInterstitialAd(), 2 * 60 * 1000);
@@ -313,7 +302,7 @@ export class HomePage implements OnInit {
             this.adMobAdsPlugin.addListener('onAdLoaded', (e) => this.onAdLoaded(e));
             await this.adMobAdsPlugin.setOptions(options);
             await this.adMobAdsPlugin.createBannerView();
-            await this.admob.requestInterstitialAd();
+            await this.adMobAdsPlugin.requestInterstitialAd();
         } catch (err) {
             console.log('creating banner error', err);
         }
@@ -326,7 +315,7 @@ export class HomePage implements OnInit {
 
 ```typescript
 import React, { Component } from 'react';
-import { AdMobAdsPlugin, AdMobAds, IAdMobAdsOptions, IAdMobAdsWebOptions } from 'admob-capacitor';
+import { AdMobAdsPlugin, AdMobAds, IAdMobAdsOptions, IAdMobAdsWebOptions, AD_TYPE, IAdMobEvent } from 'admob-capacitor';
 import { Plugins, registerWebPlugin } from '@capacitor/core';
 
 export default class HomePage extends Component {
@@ -362,13 +351,13 @@ export default class HomePage extends Component {
         // Running on a web browser
         return this.adIds.web;
     }
-    
+
     getIsDevice() {
         return /android|ipad|iphone|ipod/i.test(navigator.userAgent);
     }
 
     onAdLoaded(e: IAdMobEvent) {
-        if (e.adType === this.adMobAdsPlugin.AD_TYPE.INTERSTITIAL) {
+        if (e.adType === AD_TYPE.INTERSTITIAL) {
             this.adMobAdsPlugin.showInterstitialAd();
             // Show an interstitial every 2 minutes
             setTimeout(() => this.adMobAdsPlugin.requestInterstitialAd(), 2 * 60 * 1000);
@@ -383,10 +372,10 @@ export default class HomePage extends Component {
             this.adMobAdsPlugin = Plugins.AdMobAds as AdMobAdsPlugin;
         }
         try {
-            this.adMobAdsPlugin.addListener('onAdLoaded', (e) => this.onAdLoaded(e));
+            this.adMobAdsPlugin.addListener!('onAdLoaded', (e: IAdMobEvent) => this.onAdLoaded(e));
             await this.adMobAdsPlugin.setOptions(options);
             await this.adMobAdsPlugin.createBannerView();
-            await this.admob.requestInterstitialAd();
+            await this.adMobAdsPlugin.requestInterstitialAd();
         } catch (err) {
             console.log('creating banner error', err);
         }

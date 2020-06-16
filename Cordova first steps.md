@@ -1,14 +1,3 @@
----
-title: Cordova-Phonegap first steps
-description: First steps
-url: /cordova-first-steps
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
-
 # First steps
 When working on an android or ios device, keep in mind that the plugin will be available only after 'deviceready' event.
 The plugin is accessible from window object: `window.admob`.<br>

@@ -1,14 +1,3 @@
----
-title: Capacitor Setup
-description: Capacitor Setup
-url: /capacitor-setup
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
-
 # Setup
 ## Requirements
 Make sure you have <a href="https://capacitor.ionicframework.com/" target="_blank">Capacitor</a> properly configured with the corresponding android or ios platform (see <a href="https://capacitor.ionicframework.com/docs/getting%2Dstarted" target="_blank">official docs</a>).

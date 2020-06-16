@@ -1,13 +1,3 @@
----
-title: Request rewarded ad
-description: Request rewarded ad
-url: /request-rewarded-ad
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # requestRewardedAd()
 Request a rewarded ad. 
  

@@ -1,13 +1,3 @@
----
-title: Show interstitial ad
-description: Show interstitial ad
-url: /show-interstitial-ad
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # showInterstitialAd()
 Show an interstitial ad.  
 

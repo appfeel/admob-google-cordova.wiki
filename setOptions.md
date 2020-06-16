@@ -1,13 +1,3 @@
----
-title: Set options
-description: Set options
-url: /set-options
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # Ads Configuration
 This function requires an `AdmobOptions` object as a first parameter and returns a promise. It sets the options to start displaying ads. Although it is not required to call this method it is highly recommended. [See here](#other-ways) other ways to configure AdMob plugin.
 

@@ -1,14 +1,3 @@
----
-title: Events
-description: Events
-url: /Events
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
-
 # Events
 AdMobAds Cordova library will use the same events for Android as for iOS (the iOS ones are mapped to the Android ones). See <a href="https://developers.google.com/mobile%2Dads%2Dsdk/docs/admob/android/banner#adlistener" target="_blank">Google Docs</a> for more info.  
     

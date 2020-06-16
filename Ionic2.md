@@ -1,13 +1,3 @@
----
-title: Ionic 2 example
-description: Ionic 2 example using Cordova
-url: /ionic2
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # Ionic 2 example
 Monetize your apps and games with AdMob ads using latest Google AdMob SDK. With this plugin you can show AdMob ads easily!
 

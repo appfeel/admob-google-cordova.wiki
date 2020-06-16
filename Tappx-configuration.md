@@ -1,13 +1,3 @@
----
-title: Tappx configuration
-description: Tappx configuration
-url: /tappx-configuration
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # Tappx configuration
 Optionally, this plugin allows you to make requests to Tappx ads.
 

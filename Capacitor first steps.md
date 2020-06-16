@@ -1,14 +1,3 @@
----
-title: Capacitor first steps
-description: Capacitor first steps
-url: /capacitor-first-steps
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
-
 # First steps
 To use the plugin see the following implementations. Keep in mind that the ids used in the example are for Android dev tests. If you do not replace them use the [isTest option](./setOptions#admoboptions).
 <!--CODE-TABS:["stencil","angular","react"]ID:"capacitorfirststeps"-->

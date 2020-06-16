@@ -1,13 +1,3 @@
----
-title: Request interstitial ad
-description: Request interstitial ad
-url: /request-interstitial-ad
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # requestInterstitialAd()
 Request an interstitial ad. 
  

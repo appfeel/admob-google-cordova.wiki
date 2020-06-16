@@ -1,13 +1,3 @@
----
-title: Show rewarded ad
-description: Show rewarded ad
-url: /show-rewarded-ad
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
 # showRewardedAd()
 Show a rewarded ad.  
 

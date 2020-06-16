@@ -1,14 +1,3 @@
----
-title: Cordova - Phonegap Setup
-description: Cordova - Phonegap Setup
-url: /cordova-setup
-contributors:
-  - appfeel
-  - bitgenoma
-  - marcpascualsanchez
-  - miqmago
----
-
 # Setup
 ## Requirements
 
