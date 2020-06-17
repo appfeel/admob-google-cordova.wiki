@@ -2,6 +2,7 @@
     * [Home](./Home)
     * [Table of contents](./Table%20of%20contents)
     * [Complete example code](./Complete-example-code)
+    * [Demo APPs](./Demo-apps)
 * Cordova-Phonegap
     * [Setup](./Cordova%20setup)
     * [First steps](./Cordova%20first%20steps)

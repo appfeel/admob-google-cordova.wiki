@@ -98,6 +98,17 @@
             "miqmago"
         ]
     },
+    "Demo-apps.md": {
+        "title": "Demo APPs",
+        "description": "Demo APPs",
+        "url": "/demo-apps",
+        "contributors": [
+            "appfeel",
+            "bitgenoma",
+            "marcpascualsanchez",
+            "miqmago"
+        ]
+    },
     "destroyBannerView.md": {
         "title": "Destroy banner view",
         "description": "Destroy banner view",
