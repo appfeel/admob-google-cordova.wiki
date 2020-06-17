@@ -5,16 +5,13 @@ We have created some basic applications which use our plugin. You can check them
 *Keep in mind that our plugin works with any framework, even if we have not made a demo using it*
 
 ## Cordova
-- [Ionic Angular quickstarter](https://github.com/appfeel/ionic%2admob%2analytics%2push%2quickstarter) (including Push plugin)
-- [Cordova/PhoneGap CLI](https://github.com/appfeel/admob%2Dgoogle%2Ddemo)
+- <a href="https://github.com/appfeel/ionic%2Dadmob%2Danalytics%2Dpush%2Dquickstarter" target="_blank">Ionic Angular quickstarter</a>
+- <a href="https://github.com/appfeel/admob%2Dgoogle%2Ddemo" target="_blank">Cordova/PhoneGap CLI</a>
 
 ## Capacitor
-- [Ionic Angular](https://github.com/appfeel/ionic%2admob%2analytics%2push%2quickstarter)
-- [Ionic React](https://github.com/appfeel/ionic%2admob%2analytics%2push%2quickstarter)
-- [Ionic Stencil](https://github.com/appfeel/ionic%2admob%2analytics%2push%2quickstarter)
+- <a href="https://github.com/appfeel/ionic%2Dadmob%2Danalytics%2Dpush%2Dquickstarter" target="_blank">Ionic Angular</a>
+- <a href="https://github.com/appfeel/ionic%2Dadmob%2Danalytics%2Dpush%2Dquickstarter" target="_blank">Ionic React</a>
+- <a href="https://github.com/appfeel/ionic%2Dadmob%2Danalytics%2Dpush%2Dquickstarter" target="_blank">Ionic Stencil</a>
 
 ## PhoneGap
-- [PhoneGap Build](https://github.com/appfeel/admob%2Dphonegap%2Dbuild%2Ddemo)
-
-## Intel XDK
-- [Intel XDK](https://github.com/appfeel/admob%2Dgoogle%2Dxdk)
+- <a href="https://github.com/appfeel/admob%2Dphonegap%2Dbuild%2Ddemo" target="_blank">PhoneGap Build</a>
