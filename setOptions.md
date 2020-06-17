@@ -35,6 +35,7 @@ Available values are (see <a href="https://developers.google.com/mobile%2Dads%2D
 * **adExtras**: (Options) A JSON object with additional {key: value} pairs (see <a href="https://developers.google.com/mobile%2Dads%2Dsdk/docs/admob/android/banner#color" target="_blank">Google Docs</a> for more info).
 * **autoShowBanner**: (Optional) Auto show banners ad when available (`admob.events.onAdLoaded` event is called). Default `true`.
 * **autoShowInterstitial**: (Optional) Auto show interstitials ad when available (`admob.events.onAdLoaded` event is called). Default `true`.
+* **customHTMLElement**: (Optional) HTML element which will be the banner ad container
 
 ## Device example
 Example for device options (those are also the default options, except tappxId's, which are empty by default):
@@ -72,6 +73,7 @@ const options: IAdMobAdsWebOptions = {
     secondsToShowCloseButton:       10,
     secondsToCloseInterstitial:     10,
     interstitialShowCloseButton:    true,
+    customHTMLElement:              document.querySelector('#my-custom-container');
 }
 ```
 
