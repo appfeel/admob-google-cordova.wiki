@@ -77,7 +77,7 @@ initAds();
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { Platform } from 'ionic-angular';
-import { Admob } from '@ionic-native/admob';
+import { Admob } from '@ionic-native/admob/ngx';
 
 @Component({
     selector: 'app-home',
