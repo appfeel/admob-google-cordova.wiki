@@ -16,7 +16,7 @@ cordova plugin add cordova-admob
 phonegap local plugin add cordova-admob
 ```
 
-## Phonegap puild
+## Phonegap build
 To use in <a href="https://build.phonegap.com" target="_blank">Phonegap Build</a>, place the following tag in your `config.xml` file:
 
 ```xml
